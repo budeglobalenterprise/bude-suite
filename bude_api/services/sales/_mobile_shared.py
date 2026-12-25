@@ -457,13 +457,31 @@ def _selling_doc(doctype: str, customer: str, items: list, **kwargs) -> dict:
     }
     if kwargs.get("company"):
         doc["company"] = kwargs["company"]
-    if kwargs.get("price_list"):
-        doc["selling_price_list"] = kwargs["price_list"]
+    price_list = kwargs.get("price_list") or _customer_price_list(doc["customer"])
+    if price_list:
+        doc["selling_price_list"] = price_list
     if kwargs.get("delivery_date"):
         doc["delivery_date"] = kwargs["delivery_date"]
     if kwargs.get("valid_till"):
         doc["valid_till"] = kwargs["valid_till"]
     return doc
+
+
+def _customer_price_list(customer: str) -> str | None:
+    """The customer's own price list, or their group's, as the desk form uses.
+
+    Without it a document saved through the API gets the site-wide price list.
+    """
+    row = frappe.db.get_value(
+        "Customer", customer, ["default_price_list", "customer_group"], as_dict=True
+    )
+    if not isinstance(row, dict):
+        return None
+    if row.get("default_price_list"):
+        return row["default_price_list"]
+    if not row.get("customer_group"):
+        return None
+    return frappe.db.get_value("Customer Group", row["customer_group"], "default_price_list")
 
 
 def _exists(doctype: str, name: str) -> bool:

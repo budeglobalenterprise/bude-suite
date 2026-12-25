@@ -16,6 +16,7 @@ except ImportError:
     frappe = None
 
 from ...utils.response import failure, success
+from .batches import batch_quantities, read_batches
 
 _ITEM_FIELDS = [
     "name",
@@ -937,8 +938,8 @@ def get_batches(
     if "disabled" in batch_fields:
         batch_filters.append(["disabled", "=", 0])
     try:
-        rows = frappe.get_list(
-            "Batch",
+        rows = read_batches(
+            frappe,
             filters=batch_filters,
             fields=batch_fields,
             order_by="expiry_date asc, manufacturing_date asc, name asc",
@@ -951,40 +952,10 @@ def get_batches(
 
     quantity_by_batch: dict[str, float] = {}
     if warehouse:
-        batch_names = [
-            str(row.get("name") or row.get("batch_id") or "")
-            for row in rows
-            if row.get("name") or row.get("batch_id")
-        ]
-        if not batch_names:
-            return success(empty)
-        ledger_fields = _existing_fields(
-            "Stock Ledger Entry",
-            ["batch_no", "is_cancelled"],
-        )
-        if "batch_no" not in ledger_fields:
-            return success(empty)
-        ledger_filters = [
-            ["item_code", "=", item_code],
-            ["warehouse", "=", warehouse],
-            ["batch_no", "in", batch_names],
-        ]
-        if "is_cancelled" in ledger_fields:
-            ledger_filters.append(["is_cancelled", "=", 0])
         try:
-            ledger_rows = frappe.get_list(
-                "Stock Ledger Entry",
-                filters=ledger_filters,
-                fields=["batch_no", "sum(actual_qty) as qty"],
-                group_by="batch_no",
-                limit_page_length=len(batch_names),
-            )
+            quantity_by_batch = batch_quantities(frappe, item_code, warehouse)
         except Exception:
             return success(empty)
-        quantity_by_batch = {
-            str(row.get("batch_no") or ""): float(row.get("qty") or 0)
-            for row in ledger_rows
-        }
 
     today = date.today()
     batches = []
@@ -2035,8 +2006,8 @@ def _expiring_batches(
         return []
     today = _today_date()
     horizon = today + timedelta(days=horizon_days)
-    rows = frappe.get_list(
-        "Batch",
+    rows = read_batches(
+        frappe,
         filters=[
             ["item", "=", item_code],
             ["disabled", "=", 0],
@@ -2051,19 +2022,7 @@ def _expiring_batches(
         limit_page_length=100,
     )
     if warehouse and rows:
-        available = set(
-            frappe.get_list(
-                "Stock Ledger Entry",
-                filters=[
-                    ["item_code", "=", item_code],
-                    ["warehouse", "=", warehouse],
-                    ["batch_no", "is", "set"],
-                    ["is_cancelled", "=", 0],
-                ],
-                pluck="batch_no",
-                limit_page_length=5000,
-            )
-        )
+        available = batch_quantities(frappe, item_code, warehouse)
         rows = [row for row in rows if (row.get("name") or row.get("batch_id")) in available]
     payload = []
     for row in rows:

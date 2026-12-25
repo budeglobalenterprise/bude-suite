@@ -187,3 +187,31 @@ def test_resent_queue_item_is_written_once(module, endpoint, args):
         getattr(api, endpoint)(*args, client_request_id="op-2")
         getattr(api, endpoint)(*args)
         assert write.call_count == 4
+
+
+@patch("bude_api.api.hr.frappe")
+def test_offline_punch_uses_the_shift_of_the_day_it_happened(mock):
+    _hr(mock, shift={"name": "Day"})
+    hr_api.check_in("IN", age=20 * HOUR, client_request_id="abc")
+    filters = next(
+        call.kwargs["filters"]
+        for call in mock.get_list.call_args_list
+        if call.args[0] == "Shift Assignment"
+    )
+    assert ["start_date", "<=", "2026-12-27"] in filters
+
+
+@patch("bude_api.api.hr.frappe")
+def test_travel_requests_without_permission_say_what_to_ask_for(mock):
+    _hr(mock)
+    employee = [{"name": "EMP-001", "user_id": "alice@example.com"}]
+
+    def get_list(doctype, **kwargs):
+        if doctype == "Travel Request":
+            raise mock.PermissionError
+        return employee
+
+    mock.get_list.side_effect = get_list
+    result = hr_api.travel_requests()
+    assert result["code"] == "PERMISSION_DENIED"
+    assert "Employee Self Service" in result["message"]

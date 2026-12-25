@@ -84,14 +84,18 @@ def test_projects_the_year_from_the_months_already_paid(mock_frappe):
 def test_only_income_tax_components_count_as_tax(mock_frappe):
     _wire(mock_frappe)
     _wire_lists(mock_frappe, [_slip(1, 10000)])
-    mock_frappe.get_all.return_value = [{"amount": 500}]
+    mock_frappe.get_all.side_effect = [["Income Tax"], [{"amount": 500}]]
 
     hr_api.salary_tax_projection(2026)
 
     # A loan repayment is a deduction too — filtering on the tax flag is what
     # keeps it out of the projection.
-    filters = mock_frappe.get_all.call_args.kwargs["filters"]
-    assert filters["is_income_tax_component"] == 1
+    # The flag is a Salary Component field; the slip rows have no such column.
+    components, details = mock_frappe.get_all.call_args_list
+    assert components.args == ("Salary Component",)
+    assert components.kwargs["filters"] == {"is_income_tax_component": 1}
+    filters = details.kwargs["filters"]
+    assert filters["salary_component"] == ["in", ["Income Tax"]]
     assert filters["parentfield"] == "deductions"
 
 

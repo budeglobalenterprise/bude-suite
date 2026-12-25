@@ -152,7 +152,7 @@ def _date_or_none(value) -> date | None:
     except Exception:
         return None
 
-def _validate_geofence(employee_name: str, latitude, longitude) -> dict | None:
+def _validate_geofence(employee_name: str, latitude, longitude, on_date: str | None = None) -> dict | None:
     """Validate against optional custom fields on Shift Type when configured.
 
     Expected custom fieldnames on Shift Type:
@@ -165,7 +165,7 @@ def _validate_geofence(employee_name: str, latitude, longitude) -> dict | None:
     missing = _require_doctypes("Shift Assignment", "Shift Type")
     if missing:
         return None
-    today = frappe.utils.today()
+    today = on_date or frappe.utils.today()
     assignments = frappe.get_list(
         "Shift Assignment",
         filters=[

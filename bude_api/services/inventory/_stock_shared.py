@@ -45,6 +45,10 @@ def _insert_and_submit(doc_data: dict, comment: str | None = None) -> dict:
             doc.add_comment("Comment", escape(comment).replace("\n", "<br>"))
     except frappe.ValidationError as exc:
         frappe.db.rollback()
+        # A count that matches the system: ERPNext has nothing to correct, and
+        # for the person who counted it that is a success, not an error.
+        if type(exc).__name__ == "EmptyStockReconciliationItemsError":
+            return success({"name": "", "docstatus": 0, "no_change": True})
         return failure(_erpnext_message(exc), code="VALIDATION_ERPNEXT")
     except frappe.PermissionError:
         frappe.db.rollback()

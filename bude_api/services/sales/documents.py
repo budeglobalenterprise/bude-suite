@@ -139,7 +139,8 @@ def commercial_preview(
         price_list=price_list,
     )
     try:
-        doc = frappe.get_doc(values)
+        # new_doc applies the default company and price list, as saving would.
+        doc = frappe.new_doc(values.pop("doctype"), **values)
         for method in ("set_missing_values", "calculate_taxes_and_totals"):
             try:
                 doc.run_method(method)
@@ -150,6 +151,7 @@ def commercial_preview(
         raw = doc.as_dict() if callable(getattr(doc, "as_dict", None)) else values
     except Exception as exc:
         return failure(_erpnext_message(exc), code="VALIDATION_ERPNEXT")
+    company = company or raw.get("company")
     net_total = float(raw.get("net_total") or raw.get("total") or 0)
     grand_total = float(raw.get("grand_total") or net_total)
     outstanding = float(_outstanding(customer) or 0)

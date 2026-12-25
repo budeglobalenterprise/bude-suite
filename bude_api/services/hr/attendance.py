@@ -194,7 +194,15 @@ def check_in(
         if earlier:
             return success({"name": earlier[0]["name"], "log_type": earlier[0]["log_type"]})
     offline = captured_age > LIVE_PUNCH_SECONDS
-    geofence_error = _validate_geofence(employee["name"], latitude, longitude)
+    punch_time = frappe.utils.now_datetime()
+    if offline:
+        punch_time -= timedelta(seconds=captured_age)
+    geofence_error = _validate_geofence(
+        employee["name"],
+        latitude,
+        longitude,
+        punch_time.date().isoformat() if offline else None,
+    )
     if geofence_error:
         return geofence_error
     try:
@@ -202,10 +210,8 @@ def check_in(
             "doctype": "Employee Checkin",
             "employee": employee["name"],
             "log_type": log_type,
-            "time": frappe.utils.now_datetime(),
+            "time": punch_time,
         }
-        if offline:
-            payload["time"] -= timedelta(seconds=captured_age)
         if request_id or offline:
             payload["device_id"] = device_ids[offline]
         if latitude is not None and longitude is not None:
@@ -466,4 +472,36 @@ def attendance_anomalies(
                     "reason": reason,
                 }
             )
+    if wanted in {"all", "synced_late"}:
+        anomalies.extend(_late_synced_punches(report_names, start, end))
+        anomalies.sort(key=lambda row: row["date"], reverse=True)
     return success(anomalies[page_offset : page_offset + page_limit])
+
+
+def _late_synced_punches(report_names: list, start: date, end: date) -> list[dict]:
+    """Punches the phone stored offline, so managers know the time is the phone's."""
+    rows = frappe.get_list(
+        "Employee Checkin",
+        filters=[
+            ["employee", "in", report_names],
+            ["device_id", "like", "bude-offline:%"],
+            ["time", ">=", start.isoformat()],
+            ["time", "<", (end + timedelta(days=1)).isoformat()],
+        ],
+        fields=["name", "employee", "employee_name", "log_type", "time", "creation"],
+        order_by="time desc",
+        limit_page_length=MAX_WIDE_PAGE_LIMIT,
+    )
+    return [
+        {
+            "type": "synced_late",
+            "name": row.get("name"),
+            "employee": row.get("employee"),
+            "employee_name": row.get("employee_name") or "",
+            "date": str(row.get("time") or "")[:10],
+            "status": row.get("log_type") or "",
+            "reason": f"Punched {row.get('log_type') or ''} offline at {str(row.get('time') or '')[11:16]}. "
+            f"Received {str(row.get('creation') or '')[:16]}.",
+        }
+        for row in rows
+    ]

@@ -286,12 +286,20 @@ def _income_tax_deducted(slips: list[dict]) -> float:
     """
     if not slips or not frappe.db.exists("DocType", "Salary Detail"):
         return 0.0
+    # The tax flag lives on Salary Component, not on the slip's rows.
+    components = frappe.get_all(
+        "Salary Component",
+        filters={"is_income_tax_component": 1},
+        pluck="name",
+    )
+    if not components:
+        return 0.0
     rows = frappe.get_all(
         "Salary Detail",
         filters={
             "parent": ["in", [slip["name"] for slip in slips]],
             "parentfield": "deductions",
-            "is_income_tax_component": 1,
+            "salary_component": ["in", components],
         },
         fields=["amount"],
         ignore_permissions=True,
