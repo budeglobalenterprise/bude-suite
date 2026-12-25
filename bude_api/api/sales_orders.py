@@ -10,6 +10,7 @@ try:
 except ImportError:
     frappe = None
 _PUBLIC_NAMES = {'list_open', 'get', 'create_delivery_note'}
+from ..services.common.idempotency import run_once
 from ..services.inventory import sales_orders as _service
 def _whitelist(methods=None, allow_guest: bool = False):
     if frappe is None:
@@ -55,5 +56,5 @@ def get(name: str):
     return _call("get", name)
 
 @_whitelist()
-def create_delivery_note(sales_order: str, source_warehouse: str, items: list, posting_date: str | None=None, company: str | None=None, source_location: str | None=None, pod_attachments: list | None=None):
-    return _call("create_delivery_note", sales_order, source_warehouse, items, posting_date, company, source_location, pod_attachments)
+def create_delivery_note(sales_order: str, source_warehouse: str, items: list, posting_date: str | None=None, company: str | None=None, source_location: str | None=None, pod_attachments: list | None=None, client_request_id: str | None=None):
+    return run_once(frappe, "bude_sales_orders:create_delivery_note", client_request_id, lambda: _call("create_delivery_note", sales_order, source_warehouse, items, posting_date, company, source_location, pod_attachments))

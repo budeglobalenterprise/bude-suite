@@ -156,7 +156,8 @@ def test_order_retry_with_same_request_id_creates_exactly_one_document(mock_frap
         if doctype == "Item":
             return [{"item_code": "ITEM-001"}]
         if doctype == "Integration Request":
-            return list(stored_requests)
+            # Only System Managers may read it, so staff lookups must not use get_list.
+            raise PermissionError("No permission for Integration Request")
         return []
 
     order = MagicMock()
@@ -173,6 +174,7 @@ def test_order_retry_with_same_request_id_creates_exactly_one_document(mock_frap
         return log
 
     mock_frappe.get_list.side_effect = get_list
+    mock_frappe.get_all.side_effect = lambda doctype, **kwargs: list(stored_requests)
     mock_frappe.get_doc.side_effect = get_doc
     payload = [{"item_code": "ITEM-001", "qty": 2}]
 
@@ -186,6 +188,8 @@ def test_order_retry_with_same_request_id_creates_exactly_one_document(mock_frap
     assert first["data"]["name"] == "SO-001"
     assert replay["data"]["name"] == "SO-001"
     order.insert.assert_called_once_with(ignore_permissions=False)
+    lookup = mock_frappe.get_all.call_args.kwargs["filters"]
+    assert ["owner", "=", mock_frappe.session.user] in lookup
 
 
 @patch("bude_api.api.sales_mobile.frappe")
@@ -546,6 +550,7 @@ def test_items_adds_price_and_stock(mock_frappe):
         return []
 
     mock_frappe.get_list.side_effect = get_list
+    mock_frappe.get_all.side_effect = get_list  # selling prices are read with get_all
     mock_frappe.db.count.return_value = 1
 
     result = sales_api.items(search="wid", price_list="Retail", warehouse="Stores - A")
@@ -772,6 +777,7 @@ def test_customer_item_pricing_classifies_validity(mock_frappe):
         return []
 
     mock_frappe.get_list.side_effect = get_list
+    mock_frappe.get_all.side_effect = get_list  # selling prices are read with get_all
     result = sales_api.customer_item_pricing("CUST-001")
 
     assert result["ok"] is True

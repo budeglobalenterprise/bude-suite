@@ -123,8 +123,8 @@ def collections_queue(search: str | None=None, overdue_only: bool=False, company
     return _call("collections_queue", search, overdue_only, company, limit, offset)
 
 @_whitelist(["POST"])
-def create_visit(customer: str, contact: str | None=None, notes: str | None=None, next_follow_up: str | None=None, latitude=None, longitude=None):
-    return _call("create_visit", customer, contact, notes, next_follow_up, latitude, longitude)
+def create_visit(customer: str, contact: str | None=None, notes: str | None=None, next_follow_up: str | None=None, latitude=None, longitude=None, age=0, client_request_id: str | None=None):
+    return _call("create_visit", customer, contact, notes, next_follow_up, latitude, longitude, age, client_request_id)
 
 @_whitelist(["POST"])
 def visit_check_in(customer: str, latitude, longitude, accuracy=None, client_request_id: str | None=None):

@@ -46,6 +46,7 @@ _PUBLIC_NAMES = {
     "agents",
     "masters",
 }
+from ..services.common.idempotency import run_once
 from ..services.helpdesk import tickets as _service
 
 
@@ -308,14 +309,14 @@ def ticket_activity(ticket_name: str, limit: int = 30):
 
 @_whitelist(["POST"])
 def create_ticket(
-    subject: str, description: str, priority: str | None = None, ticket_type: str | None = None
+    subject: str, description: str, priority: str | None = None, ticket_type: str | None = None, client_request_id: str | None=None
 ):
-    return _call("create_ticket", subject, description, priority, ticket_type)
+    return run_once(frappe, "bude_helpdesk:create_ticket", client_request_id, lambda: _call("create_ticket", subject, description, priority, ticket_type))
 
 
 @_whitelist(["POST"])
-def reply(ticket_name: str, content: str):
-    return _call("reply", ticket_name, content)
+def reply(ticket_name: str, content: str, client_request_id: str | None=None):
+    return run_once(frappe, "bude_helpdesk:reply", client_request_id, lambda: _call("reply", ticket_name, content))
 
 
 @_whitelist(["POST"])

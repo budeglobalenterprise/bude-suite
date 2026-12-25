@@ -2,6 +2,22 @@
 
 from ._stock_shared import *  # noqa: F401,F403
 
+def _count_variance(counts, warehouse) -> float:
+    """Total units by which the count differs from the current stock."""
+    difference: dict = {}
+    for row in counts:
+        difference[row["item_code"]] = difference.get(row["item_code"], 0) + float(row["qty"])
+    # Not limited by the operator's permissions: stock they can't read must not
+    # hide a variance from the limit.
+    for row in frappe.get_all(
+        "Bin",
+        filters=[["warehouse", "=", warehouse], ["item_code", "in", list(difference)]],
+        fields=["item_code", "actual_qty"],
+        limit_page_length=0,
+    ):
+        difference[row["item_code"]] -= float(row["actual_qty"] or 0)
+    return sum(abs(value) for value in difference.values())
+
 def create_reconciliation(
     counts: list,
     warehouse: str,
@@ -9,6 +25,7 @@ def create_reconciliation(
     company: str | None = None,
     location: str | None = None,
     unresolved_scans: list | None = None,
+    client_request_id: str | None = None,
 ) -> dict:
     """Submit a Stock Reconciliation that snapshots actual counted quantities.
 
@@ -18,11 +35,12 @@ def create_reconciliation(
     are rejected because counting cannot legitimately produce a negative).
     Each row may also carry a free-text `variance_reason` — the variance
     itself is already computed by ERPNext (counted vs. Bin balance); this
-    only supplies the *why*, folded into the document's `remarks`.
+    only supplies the *why*, added as a comment on the document. Stock
+    Reconciliation has no `remarks` field: anything put there is lost.
 
     `unresolved_scans` is an optional list of raw barcodes the operator
     scanned but chose to proceed past without resolving to an item; noted
-    in `remarks` so they aren't silently lost.
+    in the same comment so they aren't silently lost.
 
     Per ERPNext convention, current_qty is left for the server to compute at
     submit time from the latest Bin balance.
@@ -57,6 +75,16 @@ def create_reconciliation(
             code="VALIDATION_UNKNOWN_ITEM",
         )
 
+    approval_note, approval_error = check_approval(
+        frappe,
+        "count_variance",
+        lambda: _count_variance(counts, effective_warehouse),
+        client_request_id,
+        counts,
+    )
+    if approval_error is not None:
+        return approval_error
+
     erp_items = expand_stock_rows(
         frappe,
         counts,
@@ -79,14 +107,13 @@ def create_reconciliation(
     }
     if resolved_company:
         doc_data["company"] = resolved_company
-    remarks = _build_remarks(
+    comment = _build_remarks(
         [
             f"{row['item_code']}: {(row.get('variance_reason') or '').strip()}"
             for row in counts
             if (row.get("variance_reason") or "").strip()
         ]
         + _unresolved_scan_notes(unresolved_scans)
+        + [approval_note]
     )
-    if remarks:
-        doc_data["remarks"] = remarks
-    return _insert_and_submit(doc_data)
+    return _insert_and_submit(doc_data, comment)

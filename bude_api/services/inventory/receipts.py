@@ -10,6 +10,7 @@ def create_receipt(
     company: str | None = None,
     target_location: str | None = None,
     unresolved_scans: list | None = None,
+    client_request_id: str | None = None,
 ) -> dict:
     """Receive stock into [target_warehouse].
 
@@ -58,6 +59,16 @@ def create_receipt(
             code="VALIDATION_UNKNOWN_ITEM",
         )
 
+    approval_note, approval_error = check_approval(
+        frappe,
+        "rejected_qty",
+        lambda: sum(float(row.get("rejected_qty") or 0) for row in items),
+        client_request_id,
+        items,
+    )
+    if approval_error is not None:
+        return approval_error
+
     if against_po:
         rejected_warehouses = {
             (row.get("rejected_warehouse") or "").strip()
@@ -77,8 +88,9 @@ def create_receipt(
             posting_date,
             resolved_company,
             unresolved_scans,
+            approval_note,
         )
 
     return _create_material_receipt(
-        items, effective_target, posting_date, resolved_company, unresolved_scans
+        items, effective_target, posting_date, resolved_company, unresolved_scans, approval_note
     )

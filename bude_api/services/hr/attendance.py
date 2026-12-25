@@ -1,6 +1,11 @@
 """Grouped mobile endpoints: attendance."""
 
+from ..common.idempotency import age_seconds
 from ._mobile_shared import *  # noqa: F401,F403
+
+# Below this, a punch counts as live and gets the server's own time.
+LIVE_PUNCH_SECONDS = 120
+DEFAULT_OFFLINE_PUNCH_MAX_HOURS = 72
 
 def attendance_status() -> dict:
     employee, error = _employee_or_failure()
@@ -152,7 +157,14 @@ def check_in(
     latitude: float | None = None,
     longitude: float | None = None,
     accuracy: float | None = None,
+    age=0,
+    client_request_id: str | None = None,
 ) -> dict:
+    """Record a punch. ``age`` is how many seconds ago the phone captured it.
+
+    ``device_id`` keeps the phone's request id, so a retry returns the first
+    punch instead of adding another, and marks punches that synced late.
+    """
     employee, error = _employee_or_failure()
     if error:
         return error
@@ -162,6 +174,26 @@ def check_in(
     log_type = str(type or "").upper()
     if log_type not in {"IN", "OUT"}:
         return failure("type must be IN or OUT.", code="VALIDATION_BAD_TYPE")
+    max_hours = _offline_punch_max_hours()
+    captured_age = age_seconds(age, max_hours)
+    if captured_age is None:
+        return failure(
+            f"This punch is more than {max_hours:g} hours old. Ask HR to add it "
+            "with an attendance request.",
+            code="HR_PUNCH_TOO_OLD",
+        )
+    request_id = str(client_request_id or "").strip()[:100]
+    device_ids = [f"bude-live:{request_id}", f"bude-offline:{request_id}"]
+    if request_id:
+        earlier = frappe.get_list(
+            "Employee Checkin",
+            filters=[["employee", "=", employee["name"]], ["device_id", "in", device_ids]],
+            fields=["name", "log_type"],
+            limit_page_length=1,
+        )
+        if earlier:
+            return success({"name": earlier[0]["name"], "log_type": earlier[0]["log_type"]})
+    offline = captured_age > LIVE_PUNCH_SECONDS
     geofence_error = _validate_geofence(employee["name"], latitude, longitude)
     if geofence_error:
         return geofence_error
@@ -172,6 +204,10 @@ def check_in(
             "log_type": log_type,
             "time": frappe.utils.now_datetime(),
         }
+        if offline:
+            payload["time"] -= timedelta(seconds=captured_age)
+        if request_id or offline:
+            payload["device_id"] = device_ids[offline]
         if latitude is not None and longitude is not None:
             payload["latitude"] = latitude
             payload["longitude"] = longitude
@@ -187,6 +223,14 @@ def check_in(
         frappe.db.rollback()
         return failure(str(exc), code="VALIDATION_ERPNEXT")
     return success({"name": doc.name, "log_type": log_type})
+
+
+def _offline_punch_max_hours() -> float:
+    try:
+        return float(frappe.conf.get("bude_hr_offline_punch_max_hours") or DEFAULT_OFFLINE_PUNCH_MAX_HOURS)
+    except (TypeError, ValueError):
+        return DEFAULT_OFFLINE_PUNCH_MAX_HOURS
+
 
 def upload_checkin_selfie(checkin_name: str, file_name: str, content_base64: str) -> dict:
     extension = (file_name or "").rsplit(".", 1)[-1].lower()

@@ -9,6 +9,7 @@ try:
 except ImportError:
     frappe = None
 
+from ..services.common.approvals import approve
 from ..services.auth_service import AuthError, AuthService, default_warehouse_for
 from ..utils.response import failure, success
 
@@ -80,13 +81,7 @@ def session_info() -> dict:
 
 
 @_whitelist(allow_guest=False)
-def validate_supervisor(usr: str, pwd: str) -> dict:
+def validate_supervisor(usr: str, pwd: str, request_id: str | None = None, lines: list | None = None) -> dict:
     if frappe is None:
         return failure("Server unavailable.", code="AUTH_NO_SESSION")
-    from frappe.utils.password import check_password
-
-    try:
-        check_password(usr, pwd)
-    except frappe.AuthenticationError:
-        return failure("Invalid credentials.", code="AUTH_INVALID_CREDENTIALS")
-    return success({"user": usr, "is_supervisor": "Stock Manager" in frappe.get_roles(usr)})
+    return approve(frappe, usr, pwd, request_id, lines)

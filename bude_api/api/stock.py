@@ -10,6 +10,7 @@ try:
 except ImportError:
     frappe = None
 _PUBLIC_NAMES = {'create_material_request', 'create_transfer', 'create_receipt', 'create_reconciliation'}
+from ..services.common.idempotency import run_once
 from ..services.inventory import stock as _service
 def _whitelist(methods=None, allow_guest: bool = False):
     if frappe is None:
@@ -47,17 +48,17 @@ def _call(name, *args, **kwargs):
     _sync_service_globals()
     return getattr(_service, name)(*args, **kwargs)
 @_whitelist()
-def create_material_request(items: list, schedule_date: str | None=None, company: str | None=None):
-    return _call("create_material_request", items, schedule_date, company)
+def create_material_request(items: list, schedule_date: str | None=None, company: str | None=None, client_request_id: str | None=None):
+    return run_once(frappe, "bude_stock:create_material_request", client_request_id, lambda: _call("create_material_request", items, schedule_date, company))
 
 @_whitelist()
-def create_transfer(items: list, source_warehouse: str, target_warehouse: str, posting_date: str | None=None, company: str | None=None, source_location: str | None=None, target_location: str | None=None, unresolved_scans: list | None=None):
-    return _call("create_transfer", items, source_warehouse, target_warehouse, posting_date, company, source_location, target_location, unresolved_scans)
+def create_transfer(items: list, source_warehouse: str, target_warehouse: str, posting_date: str | None=None, company: str | None=None, source_location: str | None=None, target_location: str | None=None, unresolved_scans: list | None=None, client_request_id: str | None=None):
+    return run_once(frappe, "bude_stock:create_transfer", client_request_id, lambda: _call("create_transfer", items, source_warehouse, target_warehouse, posting_date, company, source_location, target_location, unresolved_scans, client_request_id))
 
 @_whitelist()
-def create_receipt(items: list, target_warehouse: str, against_po: str | None=None, posting_date: str | None=None, company: str | None=None, target_location: str | None=None, unresolved_scans: list | None=None):
-    return _call("create_receipt", items, target_warehouse, against_po, posting_date, company, target_location, unresolved_scans)
+def create_receipt(items: list, target_warehouse: str, against_po: str | None=None, posting_date: str | None=None, company: str | None=None, target_location: str | None=None, unresolved_scans: list | None=None, client_request_id: str | None=None):
+    return run_once(frappe, "bude_stock:create_receipt", client_request_id, lambda: _call("create_receipt", items, target_warehouse, against_po, posting_date, company, target_location, unresolved_scans, client_request_id))
 
 @_whitelist()
-def create_reconciliation(counts: list, warehouse: str, posting_date: str | None=None, company: str | None=None, location: str | None=None, unresolved_scans: list | None=None):
-    return _call("create_reconciliation", counts, warehouse, posting_date, company, location, unresolved_scans)
+def create_reconciliation(counts: list, warehouse: str, posting_date: str | None=None, company: str | None=None, location: str | None=None, unresolved_scans: list | None=None, client_request_id: str | None=None):
+    return run_once(frappe, "bude_stock:create_reconciliation", client_request_id, lambda: _call("create_reconciliation", counts, warehouse, posting_date, company, location, unresolved_scans, client_request_id))

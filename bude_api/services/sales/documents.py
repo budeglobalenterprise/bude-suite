@@ -1,7 +1,7 @@
 """Grouped mobile endpoints: documents."""
 
-import json
 
+from ..common.idempotency import run_once
 from ._mobile_shared import *  # noqa: F401,F403
 
 def create_quotation(
@@ -206,41 +206,4 @@ def commercial_preview(
 
 
 def _idempotent_sales(action_name, request_id, action):
-    request_id = str(request_id or "").strip()
-    if request_id:
-        try:
-            rows = frappe.get_list(
-                "Integration Request",
-                filters=[
-                    ["integration_request_service", "=", f"bude_sales:{action_name}"],
-                    ["request_id", "=", request_id],
-                ],
-                fields=["output"],
-                limit_page_length=1,
-            )
-        except Exception:
-            rows = []
-        if rows:
-            try:
-                return success(json.loads(rows[0].get("output") or "{}"))
-            except (TypeError, ValueError):
-                pass
-    result = action()
-    if not isinstance(result, dict) or result.get("ok") is not True:
-        return result
-    if request_id:
-        try:
-            log = frappe.get_doc(
-                {
-                    "doctype": "Integration Request",
-                    "integration_request_service": f"bude_sales:{action_name}",
-                    "status": "Completed",
-                    "request_id": request_id,
-                    "request_description": action_name,
-                    "output": json.dumps(result.get("data") or {}, default=str),
-                }
-            )
-            log.insert(ignore_permissions=True)
-        except Exception:
-            pass
-    return result
+    return run_once(frappe, f"bude_sales:{action_name}", request_id, action)
