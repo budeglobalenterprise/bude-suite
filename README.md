@@ -14,7 +14,7 @@ Copyright (C) 2026 [Bude Global Enterprises](https://www.budeglobal.in/). Licens
 Server-side extension for an ERPNext / Frappe site. Exposes whitelisted API methods that the Bude mobile app suite calls; it never edits ERPNext's own code. It adds a few custom fields to standard DocTypes, such as an RFID tag field on Item.
 
 Bude Suite is a mobile-first companion for ERPNext: four native Flutter apps
-(Inventory, HR, Sales, Helpdesk) covering RFID/barcode stock operations,
+(Inventory, HR, Sales, Helpdesk) covering barcode-based stock operations,
 attendance and leave, field sales and CRM, and ticketing — all working
 offline-first and syncing back to standard ERPNext documents. **This
 repository is the API layer those apps talk to.** Business data such as stock
@@ -29,7 +29,7 @@ entries, attendance and orders is saved in standard ERPNext records.
 
 ## Key Features
 
-- 📦 **Inventory** — RFID / barcode scanning, stock transfers, cycle counts, warehouse dashboards
+- 📦 **Inventory** — Barcode scanning, stock transfers, cycle counts, warehouse dashboards
 - 👥 **HR** — Attendance check-in/out, leave requests, team management
 - 💼 **Sales & CRM** — Provider-neutral CRM, offline field visits, order-to-cash, quotation workflows
 - 🎫 **Helpdesk** — Ticket queue, SLA tracking, assignment & notifications
@@ -45,7 +45,8 @@ Bude Suite delivers four focused native Flutter mobile apps built for field and 
 ### 📦 1. Bude Inventory
 - **Purpose:** Full-featured warehouse stock management for handhelds and smartphones.
 - **Key Capabilities:**
-  - Barcode and UHF RFID tag scanning (Chainway, Zebra, Urovo, and generic BLE readers via Hardware Abstraction Layer).
+  - Barcode scanning with the device camera.
+  - RFID (in progress): a demo mode works without a reader. The Chainway integration is written but not tested on a real device. Zebra, Urovo, Honeywell and generic readers don't work yet.
   - Inter-warehouse stock transfers with bin, rack, and shelf child warehouse selection.
   - Goods Receipt against open Purchase Orders or ad-hoc intake.
   - Physical cycle counting and stock reconciliation with automatic variance calculation.
@@ -98,7 +99,7 @@ power.*
 <tr>
 <td align="center" width="20%"><img src="docs/screenshots/inventory/01-dashboard-light.png" width="160"><br><sub>Dashboard</sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/inventory/02-stock-catalogue-light.png" width="160"><br><sub>Stock catalogue</sub></td>
-<td align="center" width="20%"><img src="docs/screenshots/inventory/03-rfid-scan-light.png" width="160"><br><sub>RFID scan</sub></td>
+<td align="center" width="20%"><img src="docs/screenshots/inventory/03-rfid-scan-light.png" width="160"><br><sub>RFID scan (in progress)</sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/inventory/04-stock-transfer-light.png" width="160"><br><sub>Stock transfer</sub></td>
 <td align="center" width="20%"><img src="docs/screenshots/inventory/05-cycle-count-light.png" width="160"><br><sub>Cycle count</sub></td>
 </tr>
@@ -421,7 +422,7 @@ for rollout, permissions, acceptance criteria, support, and packaging.
 - **ERPNext:** v15 or v16 on a Frappe bench
 - **Python:** 3.10+
 - **Mobile Apps:** Android APKs and web builds. The iOS builds are unsigned, so you must re-sign them before installing
-- **Hardware:** Optional RFID readers / barcode scanners for Inventory module
+- **Hardware:** A device with a camera for barcode scanning. No RFID reader has been tested on a real device yet
 - **Connectivity:** Offline-first; syncs when network is available
 
 ---

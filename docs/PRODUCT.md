@@ -9,14 +9,14 @@
 
 ## 1. Executive Summary
 
-Bude RFID Inventory is a mobile-first, offline-capable warehouse management companion built on **ERPNext / Frappe** with a native **Flutter** Android app. It extends standard ERPNext inventory workflows with barcode scanning, RFID-assisted lookup, and UHF RFID hardware support — while keeping stock data in standard ERPNext documents.
+Bude RFID Inventory is a mobile-first, offline-capable warehouse management companion built on **ERPNext / Frappe** with a native **Flutter** Android app. It extends standard ERPNext inventory workflows with barcode scanning — while keeping stock data in standard ERPNext documents.
 
 A warehouse operator can scan items, move stock between locations, receive goods against a purchase order, and count shelves — all from a handheld device, with or without network connectivity. Operations queue locally and sync to ERPNext the moment the connection returns.
 
 **What makes it different**
 
 - **Standard ERPNext records.** Stock operations write to standard ERPNext documents (`Stock Entry`, `Purchase Receipt`, `Stock Reconciliation`). The only custom DocTypes are four that control app screen permissions.
-- **Hardware-agnostic.** Chainway, Zebra, Urovo, Honeywell, and generic UHF BLE readers sit behind a single Hardware Abstraction Layer. Swap scanners without touching business logic.
+- **Built for different scanners.** All scanner code sits behind one Hardware Abstraction Layer, so a new reader can be added without touching business logic. Barcode scanning with the camera works today. RFID readers are in progress and not tested on real devices.
 - **Offline-first by design.** The sync queue persists operations locally in Hive; network is opportunistic. Operators are never blocked waiting for a signal.
 - **Enterprise-ready from day one.** Multilingual (EN/AR RTL), theming, role-scoped screens, analytics dashboards, and CSV export are not add-ons — they ship in core.
 - **ERP-connector architecture.** ERPNext is the first backend; Zoho, SAP B1, NetSuite, and Dynamics 365 connectors can be added without touching the mobile app.
@@ -27,9 +27,9 @@ A warehouse operator can scan items, move stock between locations, receive goods
 
 | # | Capability area | Status | Where to find it |
 |---|-----------------|--------|-----------------|
-| 1 | **Core Inventory** — item search, barcode/RFID lookup, stock transfer, receipt, reconciliation | ✅ Live | *Home* dashboard, scan screens |
+| 1 | **Core Inventory** — item search, barcode lookup, stock transfer, receipt, reconciliation | ✅ Live | *Home* dashboard, scan screens |
 | 2 | **Offline Sync** — Hive queue, SyncEngine, pending-ops viewer | ✅ Live | *Sync Queue* screen |
-| 3 | **Hardware Abstraction Layer** — barcode + RFID adapters, vendor stubs | ✅ Live | `lib/core/hardware/` |
+| 3 | **Hardware Abstraction Layer** — camera barcode adapter and demo RFID mode; vendor readers in progress | ✅ Live | `lib/core/hardware/` |
 | 4 | **Enterprise Foundation** — Material 3 theming, i18n EN/AR RTL, settings | ✅ Live | *Settings* screen |
 | 5 | **Operational Intelligence** — item ledger history, warehouse stock overview, bulk scan sessions | ✅ Live | *Warehouses*, *Item Detail* |
 | 6 | **Analytics & Reporting** — stock aging, variance dashboard, transfer throughput, CSV export | ✅ Live | *Analytics* screen |
@@ -138,15 +138,17 @@ All hardware-specific code lives in `lib/core/hardware/vendors/`. Business code 
 
 **RFID adapters** — `RfidAdapter` interface with a `startInventory()` stream of EPC strings. A development/demo adapter is available when no physical reader is present; real vendor validation remains blocked until reader hardware is available.
 
-**Device probe** — `AndroidDeviceProbe` interrogates the device at launch via `bude.hardware/probe` method channel and selects the correct adapters automatically. No manual configuration needed on Chainway, Zebra, or Urovo devices.
+**Device probe** — `AndroidDeviceProbe` interrogates the device at launch via `bude.hardware/probe` method channel and is designed to select the matching adapters automatically. This has not been tested on vendor devices.
+
+> **No vendor scanner or RFID reader has been tested on a real device yet.** "Placeholder" means the app recognises the vendor but the reader doesn't work.
 
 | Vendor | Barcode | RFID | Devices | Status |
 |--------|---------|------|---------|--------|
-| **Chainway** | ✅ Stub | ✅ Stub | C72, C66, R6 | 🔲 Real SDK — Phase 4 |
-| **Zebra** | ✅ Stub | ✅ Stub | TC-series + RFD40/RFID8500 | 🔲 Real SDK — Phase 4 |
-| **Urovo** | ✅ Stub | ✅ Stub | DT40 RFID, i9000s | 🔲 Real SDK — Phase 4 |
-| **Honeywell** | ✅ Stub | — | CT40, EDA52, EDA61k | 🔲 Real SDK — Phase 4 |
-| **Generic UHF** | — | ✅ Stub | BLE / USB / LLRP readers | 🔲 Real SDK — Phase 4 |
+| **Chainway** | Written | Written | C72, C66, R6 | 🔄 Not tested on a real device |
+| **Zebra** | Placeholder | Placeholder | TC-series + RFD40/RFID8500 | 🔲 Planned |
+| **Urovo** | Placeholder | Placeholder | DT40 RFID, i9000s | 🔲 Planned |
+| **Honeywell** | Placeholder | — | CT40, EDA52, EDA61k | 🔲 Planned |
+| **Generic UHF** | — | Placeholder | BLE / USB / LLRP readers | 🔲 Planned |
 | **Demo RFID** | — | ✅ Simulated | Dev / demo without reader | ✅ Live |
 
 ---
@@ -171,7 +173,7 @@ All hardware-specific code lives in `lib/core/hardware/vendors/`. Business code 
 | `branding` | `get` — feature flags from installed apps |
 | `health` | `ping` — version probe |
 
-All responses use a `{ success, data, message }` envelope. Errors return `success: false` with a human-readable `message`.
+All responses use an `{ ok, data, message }` envelope. Errors return `ok: false` with a human-readable `message` and a `code`.
 
 ---
 
@@ -238,7 +240,7 @@ Enable airplane mode. Submit a stock transfer. Open *Sync Queue* and confirm the
 
 - *"Zero new DocTypes."* — installs on any live ERPNext instance in minutes; no schema risk, no data migration.
 - *"Works without Wi-Fi."* — the sync queue means operators are never blocked on signal. Data posts to ERPNext when the connection returns.
-- *"One HAL, every scanner."* — Chainway, Zebra, Urovo, Honeywell, and generic UHF readers behind one interface. No rewrites when changing hardware.
+- *"Scan with the phone you have."* — Barcode scanning uses the device camera. RFID readers are in progress.
 - *"Enterprise i18n on day one."* — English and Arabic with full RTL layout; adding a new language is one ARB file.
 - *"ERP-agnostic tomorrow."* — the connector layer means Zoho, SAP B1, or NetSuite can be added without a mobile app rewrite.
 - *"Analytics you can share."* — stock aging, variance, and throughput export to CSV in two taps.
