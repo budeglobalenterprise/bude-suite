@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Setup help or a question
+    url: https://github.com/BUDEGlobalEnterprise/bude-suite/discussions
+    about: Ask here if you are stuck installing Bude Suite or connecting an app.

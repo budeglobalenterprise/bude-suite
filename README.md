@@ -11,14 +11,19 @@
 
 Copyright (C) 2026 [Bude Global Enterprises](https://www.budeglobal.in/). Licensed under the [GNU GPLv3](LICENSE). Developed by [Aravind Govindhasamy](https://aravind-govindhasamy.github.io/). See [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
-Server-side extension for an ERPNext / Frappe site. Exposes whitelisted API methods that the Bude mobile app suite calls; **never** modifies ERPNext standard DocTypes.
+Server-side extension for an ERPNext / Frappe site. Exposes whitelisted API methods that the Bude mobile app suite calls; it never edits ERPNext's own code. It adds a few custom fields to standard DocTypes, such as an RFID tag field on Item.
 
 Bude Suite is a mobile-first companion for ERPNext: four native Flutter apps
 (Inventory, HR, Sales, Helpdesk) covering RFID/barcode stock operations,
 attendance and leave, field sales and CRM, and ticketing — all working
 offline-first and syncing back to standard ERPNext documents. **This
-repository is the API layer those apps talk to.** No custom DocTypes, no
-proprietary data layer: every mutation lands on a standard ERPNext record.
+repository is the API layer those apps talk to.** Business data such as stock
+entries, attendance and orders is saved in standard ERPNext records.
+
+> [!NOTE]
+> **What is open source:** the backend in this repository (GPL-3.0). The source
+> of the four Flutter apps is not public. You can download the apps as builds
+> from [Releases](https://github.com/BUDEGlobalEnterprise/bude-suite/releases/latest).
 
 ---
 
@@ -29,13 +34,13 @@ proprietary data layer: every mutation lands on a standard ERPNext record.
 - 💼 **Sales & CRM** — Provider-neutral CRM, offline field visits, order-to-cash, quotation workflows
 - 🎫 **Helpdesk** — Ticket queue, SLA tracking, assignment & notifications
 - 🔌 **Offline-first** — Sync back to standard ERPNext documents when connectivity returns
-- 🔒 **Zero custom DocTypes** — All persistence through standard ERPNext entities
+- 🔒 **Standard ERPNext records** — Business data stays in ERPNext's own DocTypes; the only custom DocTypes control who can see which app screen
 
 ---
 
 ## The 4 Applications
 
-Bude Suite delivers four focused native Flutter mobile apps built for field and warehouse operations. Each app communicates with standard ERPNext entities through `bude_api` without requiring custom DocTypes:
+Bude Suite delivers four focused native Flutter mobile apps built for field and warehouse operations. Each app communicates with standard ERPNext entities through `bude_api`:
 
 ### 📦 1. Bude Inventory
 - **Purpose:** Full-featured warehouse stock management for handhelds and smartphones.
@@ -272,7 +277,15 @@ bench restart
 
 > [!NOTE]
 > Requires a running Frappe bench with ERPNext installed. The app registers
-> itself through `hooks.py` and does not create any custom DocTypes.
+> itself through `hooks.py`.
+
+> [!IMPORTANT]
+> Try it on a test site first. Installing `bude_api` adds:
+> - Four DocTypes for app screen permissions: `Mobile Application`,
+>   `Mobile App Screen`, `Mobile Screen Role Permission` and
+>   `Mobile Screen User Override`.
+> - Custom fields on some standard DocTypes, such as an RFID tag field on Item.
+> - Bude styling across the whole ERPNext Desk and website, for all users.
 
 ---
 
@@ -288,8 +301,8 @@ GET  /api/resource/Item?filters=[["disabled","=",0]]   # standard ERPNext REST
 
 ## Constraints
 
-- No custom DocTypes.
-- All persistence goes through ERPNext standard entities.
+- No custom DocTypes for business data. The only exceptions are the four that control app screen permissions.
+- Business data goes through ERPNext standard entities.
 - Connectors for SAP / Zoho / other ERPs land under a future `integrations/` package using the Adapter pattern.
 
 ---
@@ -385,11 +398,19 @@ for rollout, permissions, acceptance criteria, support, and packaging.
 
 ## System Requirements
 
-- **ERPNext:** v14 or later on a Frappe bench
+- **ERPNext:** v15 or v16 on a Frappe bench
 - **Python:** 3.10+
-- **Mobile Apps:** Flutter-built native apps (Android / iOS)
+- **Mobile Apps:** Android APKs and web builds. The iOS builds are unsigned, so you must re-sign them before installing
 - **Hardware:** Optional RFID readers / barcode scanners for Inventory module
 - **Connectivity:** Offline-first; syncs when network is available
+
+---
+
+## Help and contributing
+
+- **Stuck or have a question?** Ask in [Discussions](https://github.com/BUDEGlobalEnterprise/bude-suite/discussions).
+- **Found a bug or want a feature?** [Open an issue](https://github.com/BUDEGlobalEnterprise/bude-suite/issues/new/choose).
+- **Want to contribute?** Read [CONTRIBUTING.md](CONTRIBUTING.md). You can run the tests without a Frappe bench.
 
 ---
 

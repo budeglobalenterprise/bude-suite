@@ -9,13 +9,13 @@
 
 ## 1. Executive Summary
 
-Bude RFID Inventory is a mobile-first, offline-capable warehouse management companion built on **ERPNext / Frappe** with a native **Flutter** Android app. It extends standard ERPNext inventory workflows with barcode scanning, RFID-assisted lookup, and UHF RFID hardware support — without adding custom DocTypes or breaking existing processes.
+Bude RFID Inventory is a mobile-first, offline-capable warehouse management companion built on **ERPNext / Frappe** with a native **Flutter** Android app. It extends standard ERPNext inventory workflows with barcode scanning, RFID-assisted lookup, and UHF RFID hardware support — while keeping stock data in standard ERPNext documents.
 
 A warehouse operator can scan items, move stock between locations, receive goods against a purchase order, and count shelves — all from a handheld device, with or without network connectivity. Operations queue locally and sync to ERPNext the moment the connection returns.
 
 **What makes it different**
 
-- **Zero custom DocTypes.** Every operation writes to standard ERPNext documents (`Stock Entry`, `Purchase Receipt`, `Stock Reconciliation`). No proprietary data layer to migrate or maintain.
+- **Standard ERPNext records.** Stock operations write to standard ERPNext documents (`Stock Entry`, `Purchase Receipt`, `Stock Reconciliation`). The only custom DocTypes are four that control app screen permissions.
 - **Hardware-agnostic.** Chainway, Zebra, Urovo, Honeywell, and generic UHF BLE readers sit behind a single Hardware Abstraction Layer. Swap scanners without touching business logic.
 - **Offline-first by design.** The sync queue persists operations locally in Hive; network is opportunistic. Operators are never blocked waiting for a signal.
 - **Enterprise-ready from day one.** Multilingual (EN/AR RTL), theming, role-scoped screens, analytics dashboards, and CSV export are not add-ons — they ship in core.
@@ -153,7 +153,7 @@ All hardware-specific code lives in `lib/core/hardware/vendors/`. Business code 
 
 ## 8. Backend API (bude_api)
 
-`bude_api` is a lightweight Frappe app that sits on top of an existing ERPNext installation. It adds whitelisted API methods only — no custom DocTypes, no schema migrations beyond optional RFID EPC fields.
+`bude_api` is a lightweight Frappe app that sits on top of an existing ERPNext installation. It adds whitelisted API methods, four DocTypes for app screen permissions, custom fields on some standard DocTypes, and Bude styling for the ERPNext Desk and website.
 
 > **First-time setup:** run `bench migrate` after installing `bude_api` to create the `bude_epc` custom fields on Item and Stock Entry Detail.
 
@@ -177,7 +177,7 @@ All responses use a `{ success, data, message }` envelope. Errors return `succes
 
 ## 9. Architecture Principles
 
-- **No custom DocTypes** — reads and writes use standard ERPNext documents only, including Sales Orders and Delivery Notes for fulfillment.
+- **Standard ERPNext documents** — business data is read from and written to standard ERPNext documents, including Sales Orders and Delivery Notes for fulfillment.
 - **HAL isolation** — all hardware-specific code is confined to `lib/core/hardware/vendors/`.
 - **Offline-first** — every user operation is queued locally before any network attempt.
 - **Clean architecture** — each feature has independent `domain / data / presentation` layers. Cross-feature dependencies flow only through Riverpod providers.
