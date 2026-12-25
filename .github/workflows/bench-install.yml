@@ -43,12 +43,14 @@ jobs:
         with: { node-version: "${{ matrix.node }}" }
 
       - name: Create a bench with ERPNext
+        timeout-minutes: 12
         working-directory: /home/runner
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq redis-server mariadb-client
           npm install -g yarn
           pip install -q frappe-bench
+          exec < /dev/null; set -x
           bench init bench --frappe-branch version-${{ matrix.erpnext }} --python "$(which python)"
           cd bench
           bench get-app erpnext --branch version-${{ matrix.erpnext }} --skip-assets
@@ -79,7 +81,8 @@ jobs:
           python - <<'P'
           import json, urllib.request, os
           m = json.load(open("login.json"))["message"]
-          assert m["success"], m
+          ok = lambda m: isinstance(m, dict) and m.get("ok") is True
+          assert ok(m), {k: v for k, v in m.items() if k != "data"}
           d = m["data"]
           print("signed in:", d["user"], sorted(d["roles"]))
           H = {"Authorization": f"token {d['api_key']}:{d['api_secret']}"}
@@ -87,11 +90,11 @@ jobs:
           for p in ("auth.session_info", "items.search", "warehouses.list", "branding.get", "warehouse_tasks.list_open"):
               try:
                   r = json.load(urllib.request.urlopen(urllib.request.Request(f"{os.environ['URL']}/api/method/bude_api.api.{p}", headers=H)))
-                  ok = r["message"].get("success")
-                  print(p, "ok" if ok else r)
+                  good = ok(r["message"])
+                  print(p, "ok" if good else r)
               except urllib.error.HTTPError as e:
-                  ok = False; print(p, e.code, e.read()[-1500:].decode())
-              if not ok: bad.append(p)
+                  good = False; print(p, e.code, e.read()[-1500:].decode())
+              if not good: bad.append(p)
           assert not bad, bad
           P
 
