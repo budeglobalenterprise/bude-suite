@@ -243,21 +243,9 @@ def _is_read_only_user() -> bool:
     return getattr(frappe.session, "user", None) in READ_ONLY_USERS
 
 
-# Blocked outright on /api/resource/*, GET included -- financial and
-# account-security doctypes that happen to be reachable through a doctype
-# this account's roles can otherwise browse (e.g. HR User can normally read
-# Salary Slip for its company).
-_NO_READ_DOCTYPES = frozenset({
-    "Salary Slip",
-    "Salary Structure Assignment",
-    "Bank Account",
-    "Payment Entry",
-    "Payment Request",
-    "GL Entry",
-    "User",
-    "Role",
-    "Role Profile",
-})
+# The only DocTypes the apps read through /api/resource. Everything else
+# (contacts, employees, check-in locations, pay, ledgers) is refused.
+_READ_DOCTYPES = frozenset({"Item", "Warehouse", "Stock Entry"})
 
 
 def _deny():
@@ -287,7 +275,7 @@ def enforce():
         # .../api/resource/<Doctype> or .../api/resource/<Doctype>/<name>
         doctype = urllib.parse.unquote(path[len("/api/resource/"):].split("/", 1)[0])
         # `run_method` calls a document method, even on GET.
-        if doctype in _NO_READ_DOCTYPES or method != "GET" or frappe.form_dict.get("run_method"):
+        if doctype not in _READ_DOCTYPES or method != "GET" or frappe.form_dict.get("run_method"):
             _deny()
         return
 

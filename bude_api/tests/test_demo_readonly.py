@@ -40,6 +40,7 @@ def test_it_runs_after_token_sign_in():
         (READ, "POST", {}),
         ("/api/method/logout", "POST", {}),
         ("/api/resource/Item", "GET", {}),
+        ("/api/resource/Stock%20Entry/X", "GET", {}),
         ("/app", "GET", {}),
     ],
 )
@@ -58,6 +59,8 @@ def test_the_demo_account_can_read(path, method, form):
         ("/api/resource/ToDo", "POST", {}),
         ("/api/resource/Item/X", "GET", {"run_method": "save"}),
         ("/api/resource/User", "GET", {}),
+        ("/api/resource/Employee%20Checkin", "GET", {}),
+        ("/api/resource/Contact", "GET", {}),
         ("/", "POST", {"cmd": "bude_api.api.hr.check_in"}),
         (READ, "POST", {"cmd": "frappe.client.insert"}),
         ("/contact", "POST", {}),
