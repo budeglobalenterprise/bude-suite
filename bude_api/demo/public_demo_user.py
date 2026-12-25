@@ -3,7 +3,7 @@ the project README. Safe to re-run: an existing user just gets its role set
 and password refreshed rather than being duplicated.
 
 Roles are the real operational ones the mobile apps' client-side navigation
-recognises (Stock User, HR User, Sales User, Accounts User, Agent) -- never
+recognises (Employee, Stock User, HR User, Sales User, Accounts User, Agent) -- never
 System Manager or Administrator. Write/submit/delete access is independently
 stripped for this exact user via services/common/demo_readonly.py regardless
 of what these roles would otherwise allow; see that module for why, and add
@@ -16,7 +16,7 @@ from __future__ import annotations
 import frappe
 
 DEMO_USER = "demo@budeglobal.in"
-DEMO_ROLES = ["Stock User", "HR User", "Sales User", "Accounts User", "Agent"]
+DEMO_ROLES = ["Employee", "Stock User", "HR User", "Sales User", "Accounts User", "Agent"]
 
 
 def ensure(password: str) -> str:

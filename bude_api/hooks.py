@@ -40,7 +40,7 @@ _bump_version = "bude_api.services.mobile_permissions.versioning.bump_app_versio
 # of exact bude_api.api.* paths, GET-only on the generic REST API): a
 # has_permission hook was tried first and does not work for this, see that
 # module's docstring for why.
-before_request = "bude_api.services.common.demo_readonly.before_request"
+auth_hooks = ["bude_api.services.common.demo_readonly.enforce"]
 
 doc_events = {
     "Lead": {"on_update": "bude_api.services.sales_crm.reminders.on_crm_record_update"},

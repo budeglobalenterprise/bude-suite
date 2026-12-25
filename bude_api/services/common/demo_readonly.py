@@ -31,6 +31,7 @@ with Desk access.
 
 from __future__ import annotations
 
+import re
 import urllib.parse
 
 import frappe
@@ -46,6 +47,9 @@ READ_ONLY_USERS = frozenset({
 _ALWAYS_ALLOWED_METHODS = frozenset({
     "login",
     "logout",
+    "bude_api.api.auth.login",
+    "bude_api.api.auth.login_with_google",
+    "bude_api.api.auth.logout",
 })
 
 # Exact `bude_api.api.*` dotted paths a read-only user may call. Generated
@@ -80,6 +84,7 @@ ALLOWED_METHODS = frozenset({
     "bude_api.api.branding.get",
     "bude_api.api.cockpit.today",
     "bude_api.api.companies.list_companies",
+    "bude_api.api.exceptions.list_open",
     "bude_api.api.health.ping",
     "bude_api.api.helpdesk.my_tickets",
     "bude_api.api.helpdesk.support_pulse",
@@ -255,32 +260,43 @@ _NO_READ_DOCTYPES = frozenset({
 })
 
 
-def before_request():
-    """Registered in hooks.py's `before_request`. Runs before Frappe routes
-    the request to a handler or evaluates any DocType permission, so it is
-    not subject to the has_permission-hook gap described above.
+def _deny():
+    frappe.throw("This is a read-only demo account.", frappe.PermissionError)
+
+
+def enforce():
+    """Registered in hooks.py's `auth_hooks`: it runs on every request, after
+    Frappe knows who is asking and before it calls any handler.
+
+    It used to be a `before_request` hook. Those run before Frappe reads the
+    Authorization header, so a request signed with an API token (every request
+    from the mobile apps) still looked like Guest and was never restricted.
     """
     if not _is_read_only_user():
         return
 
-    path = frappe.request.path or ""
+    # `cmd` in the query or body runs that method whatever the path says.
+    cmd = frappe.form_dict.get("cmd")
+    if cmd and cmd not in _ALWAYS_ALLOWED_METHODS and cmd not in ALLOWED_METHODS:
+        _deny()
+
     method = (frappe.request.method or "GET").upper()
+    path = re.sub(r"^/api/v1/", "/api/", frappe.request.path or "")
 
     if path.startswith("/api/resource/"):
         # .../api/resource/<Doctype> or .../api/resource/<Doctype>/<name>
         doctype = urllib.parse.unquote(path[len("/api/resource/"):].split("/", 1)[0])
-        if doctype in _NO_READ_DOCTYPES or method != "GET":
-            frappe.throw(
-                "This is a read-only demo account.",
-                frappe.PermissionError,
-            )
+        # `run_method` calls a document method, even on GET.
+        if doctype in _NO_READ_DOCTYPES or method != "GET" or frappe.form_dict.get("run_method"):
+            _deny()
         return
 
     if path.startswith("/api/method/"):
-        rpc_method = path[len("/api/method/"):].split("?", 1)[0]
-        if rpc_method in _ALWAYS_ALLOWED_METHODS or rpc_method in ALLOWED_METHODS:
-            return
-        frappe.throw(
-            "This is a read-only demo account.",
-            frappe.PermissionError,
-        )
+        rpc_method = path[len("/api/method/"):].strip("/")
+        if rpc_method not in _ALWAYS_ALLOWED_METHODS and rpc_method not in ALLOWED_METHODS:
+            _deny()
+        return
+
+    # /api/v2 and anything added later; pages outside /api may only be read.
+    if path.startswith("/api") or method not in ("GET", "HEAD", "OPTIONS"):
+        _deny()
