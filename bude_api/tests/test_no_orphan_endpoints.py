@@ -32,6 +32,10 @@ ALLOWED_ORPHANS = {
 
 # endpoint -> why it intentionally has no mobile caller.
 ALLOWED_ENDPOINTS = {
+    "hr.manager_summary": (
+        "Called by HR apps up to v2026.12.1, which are still installed; newer "
+        "ones count the approval lists. Remove once those versions are gone."
+    ),
     "sales_crm.capture_intake": (
         "Signed server-to-server lead intake webhook for forms, Meta and other "
         "external channels; mobile devices must never hold its channel secret."

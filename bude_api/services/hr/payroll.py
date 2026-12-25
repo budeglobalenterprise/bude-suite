@@ -12,7 +12,7 @@ def salary_slips(limit: int = 24) -> dict:
     rows = frappe.get_list(
         "Salary Slip",
         filters=[["employee", "=", employee["name"]], ["docstatus", "=", 1]],
-        fields=["name", "start_date", "end_date", "net_pay"],
+        fields=["name", "start_date", "end_date", "net_pay", "currency"],
         order_by="start_date desc",
         limit_page_length=max(1, min(int(limit), 60)),
     )
@@ -39,6 +39,7 @@ def salary_slip_detail(name: str) -> dict:
             "gross_pay",
             "total_deduction",
             "net_pay",
+            "currency",
         ],
         limit_page_length=1,
     )
@@ -68,6 +69,7 @@ def salary_slip_detail(name: str) -> dict:
             "gross_pay": float(slip.get("gross_pay") or 0),
             "total_deduction": float(slip.get("total_deduction") or 0),
             "net_pay": float(slip.get("net_pay") or 0),
+            "currency": slip.get("currency") or "",
             "earnings": _by("earnings"),
             "deductions": _by("deductions"),
         }
@@ -107,19 +109,22 @@ def salary_ytd(year: int | str | None = None) -> dict:
             ["start_date", ">=", f"{target_year}-01-01"],
             ["start_date", "<=", f"{target_year}-12-31"],
         ],
-        fields=["name", "gross_pay", "total_deduction", "net_pay"],
+        fields=["name", "gross_pay", "total_deduction", "net_pay", "currency"],
         order_by="start_date asc",
         limit_page_length=60,
     )
     gross = sum(float(row.get("gross_pay") or 0) for row in rows)
     deductions = sum(float(row.get("total_deduction") or 0) for row in rows)
     net = sum(float(row.get("net_pay") or 0) for row in rows)
+    currencies = {row.get("currency") or "" for row in rows}
     return success(
         {
             "year": target_year,
             "gross_pay": gross,
             "total_deduction": deductions,
             "net_pay": net,
+            # Blank when the year mixes currencies: one symbol would be wrong.
+            "currency": currencies.pop() if len(currencies) == 1 else "",
             "slip_count": len(rows),
         }
     )

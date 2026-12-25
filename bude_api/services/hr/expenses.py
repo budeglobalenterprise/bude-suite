@@ -13,7 +13,10 @@ def expense_claims(limit: int = 50) -> dict:
     rows = frappe.get_list(
         "Expense Claim",
         filters=[["employee", "=", employee["name"]]],
-        fields=["name", "status", "total_claimed_amount", "posting_date"],
+        fields=_existing_fields(
+            "Expense Claim",
+            ["name", "status", "total_claimed_amount", "posting_date", "currency"],
+        ),
         order_by="modified desc",
         limit_page_length=page_limit,
     )
@@ -28,6 +31,7 @@ def expense_claims(limit: int = 50) -> dict:
                 "status": str(row.get("status") or ""),
                 "total_claimed_amount": float(row.get("total_claimed_amount") or 0),
                 "posting_date": str(row.get("posting_date") or ""),
+                "currency": row.get("currency") or "",
             }
             for row in rows
         ]
@@ -128,14 +132,18 @@ def expense_claim_detail(name: str) -> dict:
     rows = frappe.get_list(
         "Expense Claim",
         filters=[["name", "=", name], ["employee", "=", employee["name"]]],
-        fields=[
-            "name",
-            "status",
-            "approval_status",
-            "posting_date",
-            "total_claimed_amount",
-            "total_sanctioned_amount",
-        ],
+        fields=_existing_fields(
+            "Expense Claim",
+            [
+                "name",
+                "status",
+                "approval_status",
+                "posting_date",
+                "total_claimed_amount",
+                "total_sanctioned_amount",
+                "currency",
+            ],
+        ),
         limit_page_length=1,
     )
     if not rows:
@@ -154,6 +162,7 @@ def expense_claim_detail(name: str) -> dict:
             "status": claim.get("status"),
             "approval_status": claim.get("approval_status"),
             "posting_date": str(claim.get("posting_date") or ""),
+            "currency": claim.get("currency") or "",
             "total_claimed_amount": float(claim.get("total_claimed_amount") or 0),
             "total_sanctioned_amount": float(claim.get("total_sanctioned_amount") or 0),
             "expenses": [
@@ -245,16 +254,20 @@ def employee_advances(limit: int = 50) -> dict:
     rows = frappe.get_list(
         "Employee Advance",
         filters=[["employee", "=", employee["name"]]],
-        fields=[
-            "name",
-            "posting_date",
-            "purpose",
-            "advance_amount",
-            "paid_amount",
-            "claimed_amount",
-            "status",
-            "docstatus",
-        ],
+        fields=_existing_fields(
+            "Employee Advance",
+            [
+                "name",
+                "posting_date",
+                "purpose",
+                "advance_amount",
+                "paid_amount",
+                "claimed_amount",
+                "status",
+                "docstatus",
+                "currency",
+            ],
+        ),
         order_by="posting_date desc",
         limit_page_length=max(1, min(int(limit), 100)),
     )
@@ -267,6 +280,7 @@ def employee_advances(limit: int = 50) -> dict:
                 "advance_amount": float(row.get("advance_amount") or 0),
                 "paid_amount": float(row.get("paid_amount") or 0),
                 "claimed_amount": float(row.get("claimed_amount") or 0),
+                "currency": row.get("currency") or "",
                 "status": row.get("status") or "",
                 "docstatus": int(row.get("docstatus") or 0),
             }
@@ -321,13 +335,17 @@ def manager_pending_expenses(limit: int = 50) -> dict:
             ["expense_approver", "=", _current_user()],
             ["approval_status", "=", "Draft"],
         ],
-        fields=[
-            "name",
-            "employee",
-            "employee_name",
-            "total_claimed_amount",
-            "posting_date",
-        ],
+        fields=_existing_fields(
+            "Expense Claim",
+            [
+                "name",
+                "employee",
+                "employee_name",
+                "total_claimed_amount",
+                "posting_date",
+                "currency",
+            ],
+        ),
         order_by="posting_date asc",
         limit_page_length=max(1, min(int(limit), 100)),
     )
@@ -339,6 +357,7 @@ def manager_pending_expenses(limit: int = 50) -> dict:
                 "employee_name": row.get("employee_name"),
                 "total_claimed_amount": float(row.get("total_claimed_amount") or 0),
                 "posting_date": str(row.get("posting_date") or ""),
+                "currency": row.get("currency") or "",
             }
             for row in rows
         ]
