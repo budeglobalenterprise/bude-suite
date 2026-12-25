@@ -6,6 +6,7 @@ from collections.abc import Callable
 from math import isclose
 
 from ...utils.response import failure
+from .batches import read_batches
 
 _QTY_EPSILON = 0.000001
 
@@ -142,6 +143,9 @@ def expand_stock_rows(
                 erp_row["batch_no"] = batch_no
             if serial_nos:
                 erp_row["serial_no"] = "\n".join(serial_nos)
+            if batch_no or serial_nos:
+                # ERPNext 15+ ignores or rejects these two fields without it.
+                erp_row["use_serial_batch_fields"] = 1
             erp_row["qty"] = qty
             expanded.append(erp_row)
 
@@ -197,7 +201,14 @@ def _validate_batch(
                 f"Batch '{batch_no}' does not exist.",
                 code="VALIDATION_UNKNOWN_BATCH",
             )
-        _create_batch(frappe, item_code, batch_no, expiry_date)
+        try:
+            _create_batch(frappe, item_code, batch_no, expiry_date)
+        except frappe.PermissionError:
+            return failure(
+                f"Batch '{batch_no}' does not exist and you may not create it. "
+                "Ask an Item Manager to add it.",
+                code="VALIDATION_UNKNOWN_BATCH",
+            )
         return None
 
     if batch.get("item") != item_code:
@@ -219,8 +230,8 @@ def _validate_batch(
 
 
 def _batch(frappe, batch_no: str) -> dict | None:
-    rows = frappe.get_list(
-        "Batch",
+    rows = read_batches(
+        frappe,
         filters=[["name", "=", batch_no]],
         fields=["name", "batch_id", "item", "expiry_date", "disabled"],
         limit=1,

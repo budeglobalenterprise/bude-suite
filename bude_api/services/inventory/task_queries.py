@@ -14,13 +14,15 @@ def list_open(limit: int = 100, company: str | None = None) -> dict:
     company = (company or "").strip() or None
     try:
         todos = _todos_by_reference()
-        tasks = [
-            *_purchase_order_tasks(todos, company=company),
-            *_sales_order_tasks(todos, company=company),
-            *_asset_maintenance_tasks(todos, company=company),
-            *_cycle_count_tasks(todos),
-        ]
     except frappe.PermissionError:
         return permission_denied()
+    tasks = _cycle_count_tasks(todos)
+    # Few roles may read every source (Asset Maintenance needs a manufacturing
+    # role), so one the user can't open is left out instead of hiding the rest.
+    for source in (_purchase_order_tasks, _sales_order_tasks, _asset_maintenance_tasks):
+        try:
+            tasks.extend(source(todos, company=company))
+        except frappe.PermissionError:
+            continue
     tasks.sort(key=_task_sort_key)
     return success(tasks[:limit])

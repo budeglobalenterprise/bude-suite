@@ -10,6 +10,7 @@ try:
 except ImportError:
     frappe = None
 _PUBLIC_NAMES = {'report', 'list_open'}
+from ..services.common.idempotency import run_once
 from ..services.analytics import exceptions as _service
 def _whitelist(methods=None, allow_guest: bool = False):
     if frappe is None:
@@ -47,8 +48,8 @@ def _call(name, *args, **kwargs):
     _sync_service_globals()
     return getattr(_service, name)(*args, **kwargs)
 @_whitelist()
-def report(exception_type: str, item_code: str | None=None, qty=1, warehouse: str | None=None, damage_warehouse: str | None=None, counted_qty=None, barcode: str | None=None, note: str | None=None, allocated_to: str | None=None):
-    return _call("report", exception_type, item_code, qty, warehouse, damage_warehouse, counted_qty, barcode, note, allocated_to)
+def report(exception_type: str, item_code: str | None=None, qty=1, warehouse: str | None=None, damage_warehouse: str | None=None, counted_qty=None, barcode: str | None=None, note: str | None=None, allocated_to: str | None=None, client_request_id: str | None=None):
+    return run_once(frappe, "bude_exceptions:report", client_request_id, lambda: _call("report", exception_type, item_code, qty, warehouse, damage_warehouse, counted_qty, barcode, note, allocated_to))
 
 @_whitelist()
 def list_open(limit: int=100, offset: int=0):

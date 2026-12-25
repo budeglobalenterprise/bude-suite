@@ -19,6 +19,7 @@ from datetime import date, datetime, timedelta
 
 from ...utils.pagination import parse_page
 from ...utils.response import failure, success
+from ..common.idempotency import find_result, save_result
 from ..common.permissions import has_any_role, permission_denied, require_sales_role
 from .erpnext import ErpnextCrmProvider, _doc_dict
 from .frappe_crm import FrappeCrmProvider
@@ -1059,7 +1060,6 @@ class SalesCrmService:
             "capture_intake",
             f"intake:{channel}:{request_id}",
             action,
-            ignore_permissions=True,
         )
         if result.get("ok"):
             replayed = result.get("message") == "Request already completed."
@@ -1625,55 +1625,18 @@ class SalesCrmService:
         self._insert_note(provider, "deal", deal, f"Linked ERPNext Customer: {customer}", title="Customer")
         return customer
 
-    def _idempotent(
-        self,
-        action_name: str,
-        request_id: str | None,
-        action: Callable[[], dict],
-        *,
-        ignore_permissions: bool = False,
-    ) -> dict:
-        request_id = str(request_id or "").strip()
-        if request_id:
-            existing = self._safe_list(
-                "Integration Request",
-                ["name", "status", "output", "reference_doctype", "reference_docname"],
-                filters=[["integration_request_service", "=", f"bude_sales_crm:{action_name}"], ["request_id", "=", request_id]],
-                order_by="creation desc",
-                limit=1,
-            )
-            if existing:
-                output = existing[0].get("output")
-                try:
-                    data = json.loads(output) if isinstance(output, str) else output
-                except (TypeError, ValueError):
-                    data = None
-                if isinstance(data, dict):
-                    return success(data, message="Request already completed.")
+    def _idempotent(self, action_name: str, request_id: str | None, action: Callable[[], dict]) -> dict:
+        service = f"bude_sales_crm:{action_name}"
+        earlier = find_result(self.frappe, service, request_id)
+        if earlier is not None:
+            return success(earlier, message="Request already completed.")
         try:
             data = action()
         except Exception as exc:
             return self._exception(exc)
         if isinstance(data, dict) and data.get("ok") is False:
             return data
-        if request_id:
-            try:
-                reference = _first_reference(data)
-                log = self.frappe.get_doc(
-                    {
-                        "doctype": "Integration Request",
-                        "integration_request_service": f"bude_sales_crm:{action_name}",
-                        "status": "Completed",
-                        "request_id": request_id,
-                        "request_description": action_name,
-                        "output": json.dumps(data, default=str),
-                        "reference_doctype": reference[0] if reference else None,
-                        "reference_docname": reference[1] if reference else None,
-                    }
-                )
-                log.insert(ignore_permissions=ignore_permissions)
-            except Exception:
-                pass
+        save_result(self.frappe, service, request_id, data)
         return success(data)
 
     def _read_row(self, doctype, name, fields):
@@ -1915,13 +1878,3 @@ def _stage_type(value) -> str:
     if "lost" in lowered or lowered in {"closed", "do not contact"}:
         return "lost"
     return "open"
-
-
-def _first_reference(data):
-    if not isinstance(data, dict):
-        return None
-    for key, doctype in (("lead", "Lead"), ("deal", "Opportunity"), ("task", "ToDo"), ("quotation", "Quotation")):
-        value = data.get(key)
-        if isinstance(value, dict) and value.get("name"):
-            return doctype, value["name"]
-    return None

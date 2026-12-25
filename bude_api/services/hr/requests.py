@@ -9,21 +9,28 @@ def travel_requests(limit: int = 50) -> dict:
     missing = _require_doctypes("Travel Request")
     if missing:
         return missing
-    rows = frappe.get_list(
-        "Travel Request",
-        filters=[["employee", "=", employee["name"]]],
-        fields=[
-            "name",
-            "travel_type",
-            "travel_funding",
-            "purpose_of_travel",
-            "description",
-            "docstatus",
-            "creation",
-        ],
-        order_by="creation desc",
-        limit_page_length=max(1, min(int(limit), 100)),
-    )
+    try:
+        rows = frappe.get_list(
+            "Travel Request",
+            filters=[["employee", "=", employee["name"]]],
+            fields=[
+                "name",
+                "travel_type",
+                "travel_funding",
+                "purpose_of_travel",
+                "description",
+                "docstatus",
+                "creation",
+            ],
+            order_by="creation desc",
+            limit_page_length=max(1, min(int(limit), 100)),
+        )
+    except frappe.PermissionError:
+        return failure(
+            "Travel requests are not enabled for your account. Ask HR for the "
+            "Employee Self Service role.",
+            code="PERMISSION_DENIED",
+        )
     return success(
         [
             {

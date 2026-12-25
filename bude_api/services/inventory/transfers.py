@@ -11,6 +11,7 @@ def create_transfer(
     source_location: str | None = None,
     target_location: str | None = None,
     unresolved_scans: list | None = None,
+    client_request_id: str | None = None,
 ) -> dict:
     """Create + submit a Stock Entry of type Material Transfer.
 
@@ -80,6 +81,16 @@ def create_transfer(
             code="VALIDATION_UNKNOWN_ITEM",
         )
 
+    approval_note, approval_error = check_approval(
+        frappe,
+        "transfer_qty",
+        lambda: sum(float(row["qty"]) for row in items),
+        client_request_id,
+        items,
+    )
+    if approval_error is not None:
+        return approval_error
+
     erp_items = expand_stock_rows(
         frappe,
         items,
@@ -115,4 +126,4 @@ def create_transfer(
     )
     if remarks:
         doc_data["remarks"] = remarks
-    return _insert_and_submit(doc_data)
+    return _insert_and_submit(doc_data, approval_note)

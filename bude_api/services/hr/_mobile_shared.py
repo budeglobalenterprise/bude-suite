@@ -152,7 +152,7 @@ def _date_or_none(value) -> date | None:
     except Exception:
         return None
 
-def _validate_geofence(employee_name: str, latitude, longitude) -> dict | None:
+def _validate_geofence(employee_name: str, latitude, longitude, on_date: str | None = None) -> dict | None:
     """Validate against optional custom fields on Shift Type when configured.
 
     Expected custom fieldnames on Shift Type:
@@ -162,12 +162,10 @@ def _validate_geofence(employee_name: str, latitude, longitude) -> dict | None:
     - bude_geofence_radius_meters
     - bude_geofence_mode: Reject or Flag (Reject default)
     """
-    if latitude is None or longitude is None:
-        return None
     missing = _require_doctypes("Shift Assignment", "Shift Type")
     if missing:
         return None
-    today = frappe.utils.today()
+    today = on_date or frappe.utils.today()
     assignments = frappe.get_list(
         "Shift Assignment",
         filters=[
@@ -214,12 +212,20 @@ def _validate_geofence(employee_name: str, latitude, longitude) -> dict | None:
     radius = float(shift[0].get("bude_geofence_radius_meters") or 0)
     if center_lat in (None, "") or center_lng in (None, "") or radius <= 0:
         return None
+    flag_only = str(shift[0].get("bude_geofence_mode") or "Reject").lower() == "flag"
+    if latitude is None or longitude is None:
+        if flag_only:
+            return None
+        return failure(
+            "Your shift needs your location. Turn on location and try again.",
+            code="HR_LOCATION_REQUIRED",
+        )
     distance = _distance_meters(
         float(latitude), float(longitude), float(center_lat), float(center_lng)
     )
     if distance <= radius:
         return None
-    if str(shift[0].get("bude_geofence_mode") or "Reject").lower() == "flag":
+    if flag_only:
         return None
     return failure(
         "Attendance location is outside the assigned shift geofence.",

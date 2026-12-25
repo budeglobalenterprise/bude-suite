@@ -260,3 +260,22 @@ def test_complete_permission_error_returns_clean_envelope(mock_frappe):
     assert result["ok"] is False
     assert result["code"] == "PERMISSION_DENIED"
     mock_frappe.db.rollback.assert_called_once()
+
+
+@patch("bude_api.api.warehouse_tasks.frappe")
+def test_list_open_leaves_out_only_the_source_the_user_cannot_read(mock_frappe):
+    # Stock roles can't read Asset Maintenance Log; that must not empty the list.
+    _wire_exceptions(mock_frappe)
+    allowed = _get_list_side_effect()
+
+    def get_list(doctype, **kwargs):
+        if doctype == "Asset Maintenance Log":
+            raise _FakePermissionError("no read")
+        return allowed(doctype, **kwargs)
+
+    mock_frappe.get_list.side_effect = get_list
+
+    result = tasks_api.list_open()
+
+    assert result["ok"] is True
+    assert "receivePurchaseOrder" in {task["kind"] for task in result["data"]}

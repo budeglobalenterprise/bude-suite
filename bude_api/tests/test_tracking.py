@@ -52,7 +52,7 @@ def _warehouse_and_items(*, expired_batch=False):
 @patch("bude_api.api.tracking.frappe")
 def test_batch_endpoint_filters_expired_batches(mock_frappe):
     mock_frappe.utils.nowdate.return_value = "2026-06-28"
-    mock_frappe.get_list.return_value = [
+    mock_frappe.get_all.return_value = [
         {
             "name": "B-OLD",
             "batch_id": "B-OLD",
@@ -79,6 +79,7 @@ def test_batch_endpoint_filters_expired_batches(mock_frappe):
 def test_receipt_creates_new_batch_and_maps_allocation(mock_frappe):
     _grant_stock_role(mock_frappe)
     mock_frappe.get_list.side_effect = _warehouse_and_items()
+    mock_frappe.get_all.side_effect = _warehouse_and_items()
     batch_doc = MagicMock()
     receipt_doc = MagicMock()
     receipt_doc.name = "STE-001"
@@ -113,6 +114,7 @@ def test_receipt_creates_new_batch_and_maps_allocation(mock_frappe):
     }
     assert receipt_payload["items"][0]["batch_no"] == "B-NEW"
     assert receipt_payload["items"][0]["qty"] == 5.0
+    assert receipt_payload["items"][0]["use_serial_batch_fields"] == 1
 
 
 @patch("bude_api.api.stock.frappe")
@@ -120,6 +122,7 @@ def test_transfer_rejects_expired_outbound_batch(mock_frappe):
     _grant_stock_role(mock_frappe)
     mock_frappe.utils.nowdate.return_value = "2026-06-28"
     mock_frappe.get_list.side_effect = _warehouse_and_items(expired_batch=True)
+    mock_frappe.get_all.side_effect = _warehouse_and_items(expired_batch=True)
 
     result = stock_api.create_transfer(
         source_warehouse="Stores - A",
@@ -177,3 +180,83 @@ def test_transfer_rejects_wrong_serial_count(mock_frappe):
 
     assert result["ok"] is False
     assert result["code"] == "VALIDATION_SERIAL_COUNT_MISMATCH"
+
+
+@patch("bude_api.api.tracking.frappe")
+def test_batches_need_a_readable_item_not_the_batch_permission(mock_frappe):
+    # A Stock User may not open the Batch list in ERPNext.
+    mock_frappe.get_list.return_value = []
+
+    result = tracking_api.batches("HIDDEN")
+
+    assert result["code"] == "PERMISSION_DENIED"
+    mock_frappe.get_all.assert_not_called()
+
+
+@patch("bude_api.api.tracking.frappe")
+def test_batches_in_a_warehouse_come_from_erpnext_batch_stock(mock_frappe):
+    mock_frappe.utils.nowdate.return_value = "2026-06-28"
+    mock_frappe.get_all.return_value = [{"name": "B-1"}, {"name": "B-EMPTY"}]
+    mock_frappe.get_attr.return_value.return_value = [{"batch_no": "B-1", "qty": 4}]
+    mock_frappe.get_list.side_effect = lambda doctype, **kw: [{"name": "x"}]
+
+    result = tracking_api.batches("BATCHED", warehouse="Stores - A")
+    assert [row["batch_no"] for row in result["data"]] == ["B-1"]
+
+    # A warehouse the user can't see shows nothing.
+    mock_frappe.get_list.side_effect = lambda doctype, **kw: (
+        [] if doctype == "Warehouse" else [{"name": "x"}]
+    )
+    assert tracking_api.batches("BATCHED", warehouse="Secret - A")["data"] == []
+
+
+@patch("bude_api.api.stock.frappe")
+def test_receipt_with_a_new_batch_explains_a_missing_permission(mock_frappe):
+    _grant_stock_role(mock_frappe)
+    mock_frappe.PermissionError = PermissionError
+    mock_frappe.get_list.side_effect = _warehouse_and_items()
+    mock_frappe.get_all.side_effect = _warehouse_and_items()
+    mock_frappe.get_doc.return_value.insert.side_effect = PermissionError
+
+    result = stock_api.create_receipt(
+        target_warehouse="Stores - A",
+        items=[
+            {
+                "item_code": "BATCHED",
+                "qty": 5,
+                "allocations": [{"batch_no": "B-NEW", "qty": 5}],
+            }
+        ],
+    )
+
+    assert result["code"] == "VALIDATION_UNKNOWN_BATCH"
+
+
+@patch("bude_api.api.stock.frappe")
+def test_a_count_that_matches_the_system_is_a_success(mock_frappe):
+    class EmptyStockReconciliationItemsError(ValueError):
+        pass
+
+    _grant_stock_role(mock_frappe)
+    mock_frappe.ValidationError = ValueError
+    mock_frappe.get_list.side_effect = _warehouse_and_items()
+    mock_frappe.get_all.side_effect = _warehouse_and_items()
+    mock_frappe.conf = {}
+    mock_frappe.get_doc.return_value.insert.side_effect = EmptyStockReconciliationItemsError(
+        "None of the items have any change in quantity or value."
+    )
+
+    result = stock_api.create_reconciliation(
+        counts=[
+            {
+                "item_code": "BATCHED",
+                "qty": 3,
+                "counted_qty": 3,
+                "allocations": [{"batch_no": "B-OLD", "qty": 3}],
+            }
+        ],
+        warehouse="Stores - A",
+    )
+
+    assert result["ok"] is True, result
+    assert result["data"]["no_change"] is True

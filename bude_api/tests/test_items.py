@@ -203,6 +203,7 @@ def test_get_planning_joins_reorder_rules_bins_and_batch_expiry(mock_frappe):
         return []
 
     mock_frappe.get_list.side_effect = get_list
+    mock_frappe.get_all.side_effect = get_list
 
     result = items_api.get_planning("ITEM-1")
 
@@ -639,14 +640,17 @@ def test_get_batches_returns_fefo_availability_and_source(mock_frappe):
                     "stock_uom": "Nos",
                 },
             ]
-        if doctype == "Stock Ledger Entry":
-            return [
-                {"batch_no": "BATCH-SOON", "qty": 5},
-                {"batch_no": "BATCH-LATER", "qty": 8},
-            ]
+        if doctype == "Warehouse":
+            return [{"name": "Stores - A"}]
         return []
 
     mock_frappe.get_list.side_effect = get_list
+    mock_frappe.get_all.side_effect = get_list
+    batch_qty = mock_frappe.get_attr.return_value
+    batch_qty.return_value = [
+        {"batch_no": "BATCH-SOON", "qty": 5},
+        {"batch_no": "BATCH-LATER", "qty": 8},
+    ]
     result = items_api.get_batches("ITEM-1", warehouse="Stores - A")
 
     assert result["ok"] is True
@@ -654,13 +658,7 @@ def test_get_batches_returns_fefo_availability_and_source(mock_frappe):
     assert result["data"]["batches"][0]["batch_no"] == "BATCH-SOON"
     assert result["data"]["batches"][0]["quantity"] == 5
     assert result["data"]["batches"][0]["supplier"] == "SUP-001"
-    ledger_call = next(
-        call
-        for call in mock_frappe.get_list.call_args_list
-        if call.args and call.args[0] == "Stock Ledger Entry"
-    )
-    assert ledger_call.kwargs["group_by"] == "batch_no"
-    assert ["warehouse", "=", "Stores - A"] in ledger_call.kwargs["filters"]
+    assert batch_qty.call_args.kwargs["warehouse"] == "Stores - A"
 
 
 @patch("bude_api.api.items.frappe")

@@ -10,6 +10,7 @@ try:
 except ImportError:
     frappe = None
 _PUBLIC_NAMES = {'list_assets', 'get_asset', 'get_asset_movements', 'list_locations', 'list_asset_categories', 'set_epc', 'create_asset_movement', 'create_asset_repair', 'list_maintenance_logs', 'complete_maintenance_log'}
+from ..services.common.idempotency import run_once
 from ..services.inventory import assets as _service
 def _whitelist(methods=None, allow_guest: bool = False):
     if frappe is None:
@@ -71,17 +72,17 @@ def set_epc(doctype: str, name: str, epc: str):
     return _call("set_epc", doctype, name, epc)
 
 @_whitelist(methods=["POST"])
-def create_asset_movement(assets: list, purpose: str, target_location: str | None=None, to_employee: str | None=None, transaction_date: str | None=None):
-    return _call("create_asset_movement", assets, purpose, target_location, to_employee, transaction_date)
+def create_asset_movement(assets: list, purpose: str, target_location: str | None=None, to_employee: str | None=None, transaction_date: str | None=None, client_request_id: str | None=None):
+    return run_once(frappe, "bude_assets:create_asset_movement", client_request_id, lambda: _call("create_asset_movement", assets, purpose, target_location, to_employee, transaction_date))
 
 @_whitelist(methods=["POST"])
-def create_asset_repair(asset: str, failure_date: str | None=None, description: str | None=None, repair_cost: float | None=None):
-    return _call("create_asset_repair", asset, failure_date, description, repair_cost)
+def create_asset_repair(asset: str, failure_date: str | None=None, description: str | None=None, repair_cost: float | None=None, client_request_id: str | None=None):
+    return run_once(frappe, "bude_assets:create_asset_repair", client_request_id, lambda: _call("create_asset_repair", asset, failure_date, description, repair_cost))
 
 @_whitelist(methods=["GET", "POST"])
 def list_maintenance_logs(asset: str | None=None, status: str='Planned', limit: int=50):
     return _call("list_maintenance_logs", asset, status, limit)
 
 @_whitelist(methods=["POST"])
-def complete_maintenance_log(log: str, completion_date: str | None=None):
-    return _call("complete_maintenance_log", log, completion_date)
+def complete_maintenance_log(log: str, completion_date: str | None=None, client_request_id: str | None=None):
+    return run_once(frappe, "bude_assets:complete_maintenance_log", client_request_id, lambda: _call("complete_maintenance_log", log, completion_date))

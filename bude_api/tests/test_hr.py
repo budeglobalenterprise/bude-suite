@@ -1553,17 +1553,30 @@ def test_attendance_anomalies_flags_absent_late_and_missing_checkout(mock_frappe
                 "out_time": None,
             },
         ],
+        [
+            {
+                "name": "CHK-1",
+                "employee": "EMP-002",
+                "employee_name": "Bob",
+                "log_type": "IN",
+                "time": "2026-07-01 09:05:00",
+                "creation": "2026-07-01 14:30:00",
+            }
+        ],
     ]
 
     result = hr_api.attendance_anomalies(
         from_date="2026-07-01",
         to_date="2026-07-03",
-        limit=2,
+        limit=3,
         offset=1,
     )
 
     assert result["ok"] is True
-    assert [row["type"] for row in result["data"]] == ["late", "missing_checkout"]
+    assert [row["type"] for row in result["data"]] == ["late", "absent", "synced_late"]
+    assert result["data"][2]["reason"] == (
+        "Punched IN offline at 09:05. Received 2026-07-01 14:30."
+    )
     _, kwargs = mock_frappe.get_list.call_args
     assert ["employee", "in", ["EMP-002"]] in kwargs["filters"]
 

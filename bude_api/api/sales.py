@@ -10,6 +10,7 @@ try:
 except ImportError:
     frappe = None
 _PUBLIC_NAMES = {'item_price', 'list_customers', 'create_order', 'my_orders', 'create_invoice', 'record_payment'}
+from ..services.common.idempotency import run_once
 from ..services.sales import legacy as _service
 def _whitelist(methods=None, allow_guest: bool = False):
     if frappe is None:
@@ -55,8 +56,8 @@ def list_customers(search: str | None=None, limit: int | None=None, offset: int=
     return _call("list_customers", search, limit, offset)
 
 @_whitelist()
-def create_order(customer: str, items: list, delivery_date: str | None=None, company: str | None=None, price_list: str | None=None):
-    return _call("create_order", customer, items, delivery_date, company, price_list)
+def create_order(customer: str, items: list, delivery_date: str | None=None, company: str | None=None, price_list: str | None=None, client_request_id: str | None=None):
+    return run_once(frappe, "bude_sales:create_order", client_request_id, lambda: _call("create_order", customer, items, delivery_date, company, price_list))
 
 @_whitelist()
 def my_orders(limit: int | None=None, offset: int=0):

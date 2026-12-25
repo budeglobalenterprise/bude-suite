@@ -1187,7 +1187,7 @@ def test_create_reconciliation_happy_path_assembles_doc(mock_frappe):
 
 
 @patch("bude_api.api.stock.frappe")
-def test_create_reconciliation_folds_variance_reason_and_scans_into_remarks(
+def test_create_reconciliation_adds_variance_reason_and_scans_as_comment(
     mock_frappe,
 ):
     _grant_stock_role(mock_frappe)
@@ -1216,6 +1216,7 @@ def test_create_reconciliation_folds_variance_reason_and_scans_into_remarks(
 
     assert result["ok"] is True
     payload = mock_frappe.get_doc.call_args[0][0]
-    assert payload["remarks"] == (
-        "A: found in wrong bin\nUnresolved scan: 4445556"
+    assert "remarks" not in payload  # Stock Reconciliation has no such field
+    doc.add_comment.assert_called_once_with(
+        "Comment", "A: found in wrong bin<br>Unresolved scan: 4445556"
     )

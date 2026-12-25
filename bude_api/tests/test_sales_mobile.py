@@ -156,7 +156,8 @@ def test_order_retry_with_same_request_id_creates_exactly_one_document(mock_frap
         if doctype == "Item":
             return [{"item_code": "ITEM-001"}]
         if doctype == "Integration Request":
-            return list(stored_requests)
+            # Only System Managers may read it, so staff lookups must not use get_list.
+            raise PermissionError("No permission for Integration Request")
         return []
 
     order = MagicMock()
@@ -173,6 +174,7 @@ def test_order_retry_with_same_request_id_creates_exactly_one_document(mock_frap
         return log
 
     mock_frappe.get_list.side_effect = get_list
+    mock_frappe.get_all.side_effect = lambda doctype, **kwargs: list(stored_requests)
     mock_frappe.get_doc.side_effect = get_doc
     payload = [{"item_code": "ITEM-001", "qty": 2}]
 
@@ -186,6 +188,8 @@ def test_order_retry_with_same_request_id_creates_exactly_one_document(mock_frap
     assert first["data"]["name"] == "SO-001"
     assert replay["data"]["name"] == "SO-001"
     order.insert.assert_called_once_with(ignore_permissions=False)
+    lookup = mock_frappe.get_all.call_args.kwargs["filters"]
+    assert ["owner", "=", mock_frappe.session.user] in lookup
 
 
 @patch("bude_api.api.sales_mobile.frappe")
@@ -1160,3 +1164,27 @@ def test_customer_warranty_claims_return_coverage_and_resolution(mock_frappe):
     assert claim["coverage"] == "Under Warranty"
     assert claim["serial_no"] == "SN-001"
     assert claim["warranty_expiry_date"] == "2027-01-01"
+
+
+@patch("bude_api.api.sales_mobile.frappe")
+def test_preview_prices_like_a_saved_order(mock_frappe):
+    # A preview is never saved, so new_doc must supply the site's defaults, and
+    # the customer group's price list beats the site-wide one.
+    mock_frappe.session.user = "rep@example.com"
+    mock_frappe.get_roles.return_value = ["Sales User"]
+    mock_frappe.get_list.side_effect = lambda doctype, **kwargs: (
+        [{"name": "CUST-001", "item_code": "ITEM-1"}]
+        if doctype in {"Customer", "Item"}
+        else []
+    )
+    mock_frappe.db.get_value.side_effect = [
+        {"default_price_list": None, "customer_group": "Wholesale"},
+        "Wholesale Prices",
+    ]
+    mock_frappe.new_doc.return_value.as_dict.return_value = {"grand_total": 20}
+
+    result = sales_api.commercial_preview("CUST-001", [{"item_code": "ITEM-1", "qty": 2}])
+
+    assert result["data"]["grand_total"] == 20
+    assert mock_frappe.new_doc.call_args.args == ("Sales Order",)
+    assert mock_frappe.new_doc.call_args.kwargs["selling_price_list"] == "Wholesale Prices"

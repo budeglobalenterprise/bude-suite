@@ -2,9 +2,13 @@
 
 import json
 import math
-from datetime import datetime
+from datetime import datetime, timedelta
 
+from ..common.idempotency import age_seconds, find_result, save_result
 from ._mobile_shared import *  # noqa: F401,F403
+
+MAX_VISIT_NOTE_AGE_HOURS = 14 * 24
+
 
 def create_visit(
     customer: str,
@@ -13,22 +17,39 @@ def create_visit(
     next_follow_up: str | None = None,
     latitude=None,
     longitude=None,
+    age=0,
+    client_request_id: str | None = None,
 ) -> dict:
+    """Log a visit. ``age`` is how many seconds ago the phone captured it."""
     denied = require_sales_role(frappe)
     if denied:
         return denied
+    captured_age = age_seconds(age, MAX_VISIT_NOTE_AGE_HOURS)
+    if captured_age is None:
+        return failure("This visit is too old to sync.", code="VALIDATION_TOO_OLD")
     customer = (customer or "").strip()
     if not customer:
         return failure("customer is required.", code="VALIDATION_REQUIRED")
     if not _exists("Customer", customer):
         return failure("Customer not found.", code="VALIDATION_UNKNOWN_CUSTOMER")
+    return _idempotent_visit(
+        "note",
+        client_request_id,
+        lambda: _create_visit(
+            customer, contact, notes, next_follow_up, latitude, longitude, captured_age
+        ),
+    )
+
+
+def _create_visit(customer, contact, notes, next_follow_up, latitude, longitude, captured_age):
+    now = frappe.utils.now_datetime()
     event = _insert_doc(
         {
             "doctype": "Event",
             "subject": f"Customer visit - {customer}",
             "event_type": "Private",
             "description": _visit_description(notes, latitude, longitude),
-            "starts_on": frappe.utils.now_datetime() if frappe else None,
+            "starts_on": now - timedelta(seconds=captured_age) if captured_age else now,
             "event_participants": [{"reference_doctype": "Customer", "reference_docname": customer}],
         }
     )
@@ -47,7 +68,7 @@ def create_visit(
                 "status": "Open",
             }
         )
-    return success({"event": event["data"], "follow_up": todo.get("data") if todo else None, "contact": contact})
+    return {"event": event["data"], "follow_up": todo.get("data") if todo else None, "contact": contact}
 
 
 def visit_check_in(
@@ -251,41 +272,12 @@ def _location_line(label, coordinates, accuracy, verification):
 
 
 def _idempotent_visit(action_name, request_id, action):
-    request_id = str(request_id or "").strip()
-    if request_id:
-        try:
-            rows = frappe.get_list(
-                "Integration Request",
-                filters=[
-                    ["integration_request_service", "=", f"bude_sales_visit:{action_name}"],
-                    ["request_id", "=", request_id],
-                ],
-                fields=["output"],
-                limit_page_length=1,
-            )
-        except Exception:
-            rows = []
-        if rows:
-            try:
-                return success(json.loads(rows[0].get("output") or "{}"))
-            except (TypeError, ValueError):
-                pass
+    service = f"bude_sales_visit:{action_name}"
+    earlier = find_result(frappe, service, request_id)
+    if earlier is not None:
+        return success(earlier)
     result = action()
     if isinstance(result, dict) and result.get("ok") is False:
         return result
-    if request_id:
-        try:
-            log = frappe.get_doc(
-                {
-                    "doctype": "Integration Request",
-                    "integration_request_service": f"bude_sales_visit:{action_name}",
-                    "status": "Completed",
-                    "request_id": request_id,
-                    "request_description": action_name,
-                    "output": json.dumps(result, default=str),
-                }
-            )
-            log.insert(ignore_permissions=True)
-        except Exception:
-            pass
+    save_result(frappe, service, request_id, result)
     return success(result)

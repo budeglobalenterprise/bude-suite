@@ -10,6 +10,8 @@ except ImportError:
     frappe = None
 
 from ...utils.response import failure, success
+from ..common.permissions import permission_denied
+from .batches import batch_quantities, can_read_item, read_batches
 
 
 def _whitelist(allow_guest: bool = False):
@@ -39,10 +41,12 @@ def batches(
     except (TypeError, ValueError):
         return failure("limit must be an integer.", code="VALIDATION_BAD_LIMIT")
 
+    if not can_read_item(frappe, item_code):
+        return permission_denied()
     filters: list = [["item", "=", item_code], ["disabled", "=", 0]]
 
-    rows = frappe.get_list(
-        "Batch",
+    rows = read_batches(
+        frappe,
         filters=filters,
         fields=["name", "batch_id", "item", "expiry_date", "disabled"],
         order_by="expiry_date asc, name asc",
@@ -56,17 +60,7 @@ def batches(
         ]
 
     if warehouse:
-        available = set(frappe.get_list(
-            "Stock Ledger Entry",
-            filters=[
-                ["item_code", "=", item_code],
-                ["warehouse", "=", warehouse],
-                ["batch_no", "is", "set"],
-                ["is_cancelled", "=", 0],
-            ],
-            pluck="batch_no",
-            limit=5000,
-        ))
+        available = batch_quantities(frappe, item_code, warehouse)
         rows = [row for row in rows if _batch_no(row) in available]
 
     return success([_batch_payload(row) for row in rows])

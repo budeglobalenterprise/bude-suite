@@ -10,6 +10,7 @@ try:
 except ImportError:
     frappe = None
 _PUBLIC_NAMES = {'profile', 'employee_documents', 'attendance_status', 'attendance_history', 'attendance_summary', 'check_in', 'upload_checkin_selfie', 'shift_status', 'shift_roster', 'shift_requests', 'apply_shift_request', 'manager_pending_shift_requests', 'decide_shift_request', 'attendance_calendar', 'attendance_requests', 'apply_attendance_request', 'leave_balances', 'holidays', 'apply_leave', 'leave_requests', 'leave_request_detail', 'upload_leave_attachment', 'leave_attachments', 'cancel_leave', 'comp_off_requests', 'apply_comp_off', 'expense_claims', 'submit_expense_claim', 'expense_types', 'expense_claim_detail', 'upload_expense_attachment', 'expense_attachments', 'employee_advances', 'apply_employee_advance', 'travel_requests', 'apply_travel_request', 'todo_requests', 'submit_todo_request', 'grievances', 'submit_grievance', 'salary_slips', 'salary_slip_detail', 'salary_slip_pdf_url', 'salary_ytd', 'tax_declarations', 'submit_tax_declaration', 'appraisals', 'training_events', 'notifications', 'notification_detail', 'mark_notification_read', 'register_push_token', 'clear_push_token', 'manager_pending_leaves', 'manager_pending_expenses', 'manager_summary', 'manager_direct_reports', 'manager_team_attendance_exceptions', 'manager_report_profile', 'manager_team_calendar', 'manager_today', 'attendance_anomalies', 'timesheets', 'submit_timesheet', 'onboarding_checklists', 'complete_onboarding_activity', 'decide_leave', 'decide_expense', 'export_history', 'salary_tax_projection'}
+from ..services.common.idempotency import run_once
 from ..services.hr import mobile as _service
 def _whitelist(methods=None, allow_guest: bool = False):
     if frappe is None:
@@ -67,8 +68,8 @@ def attendance_summary(days: int=30):
     return _call("attendance_summary", days)
 
 @_whitelist(["POST"])
-def check_in(type: str='IN', latitude: float | None=None, longitude: float | None=None, accuracy: float | None=None):
-    return _call("check_in", type, latitude, longitude, accuracy)
+def check_in(type: str='IN', latitude: float | None=None, longitude: float | None=None, accuracy: float | None=None, age=0, client_request_id: str | None=None):
+    return _call("check_in", type, latitude, longitude, accuracy, age, client_request_id)
 
 @_whitelist(["POST"])
 def upload_checkin_selfie(checkin_name: str, file_name: str, content_base64: str):
@@ -87,8 +88,8 @@ def shift_requests(limit: int=50, offset: int=0):
     return _call("shift_requests", limit, offset)
 
 @_whitelist(["POST"])
-def apply_shift_request(shift_type: str, from_date: str, to_date: str, reason: str | None=None):
-    return _call("apply_shift_request", shift_type, from_date, to_date, reason)
+def apply_shift_request(shift_type: str, from_date: str, to_date: str, reason: str | None=None, client_request_id: str | None=None):
+    return run_once(frappe, "bude_hr:apply_shift_request", client_request_id, lambda: _call("apply_shift_request", shift_type, from_date, to_date, reason))
 
 @_whitelist(["GET", "POST"])
 def manager_pending_shift_requests(limit: int=50, offset: int=0):
@@ -119,8 +120,8 @@ def holidays(from_date: str | None=None, to_date: str | None=None, limit: int=10
     return _call("holidays", from_date, to_date, limit)
 
 @_whitelist(["POST"])
-def apply_leave(leave_type: str, from_date: str, to_date: str, reason: str | None=None, half_day: bool=False, half_day_date: str | None=None):
-    return _call("apply_leave", leave_type, from_date, to_date, reason, half_day, half_day_date)
+def apply_leave(leave_type: str, from_date: str, to_date: str, reason: str | None=None, half_day: bool=False, half_day_date: str | None=None, client_request_id: str | None=None):
+    return run_once(frappe, "bude_hr:apply_leave", client_request_id, lambda: _call("apply_leave", leave_type, from_date, to_date, reason, half_day, half_day_date))
 
 @_whitelist(["GET", "POST"])
 def leave_requests(limit: int=50):
@@ -155,8 +156,8 @@ def expense_claims(limit: int=50):
     return _call("expense_claims", limit)
 
 @_whitelist(["POST"])
-def submit_expense_claim(expense_type: str, amount: float, description: str | None=None, posting_date: str | None=None):
-    return _call("submit_expense_claim", expense_type, amount, description, posting_date)
+def submit_expense_claim(expense_type: str, amount: float, description: str | None=None, posting_date: str | None=None, client_request_id: str | None=None):
+    return run_once(frappe, "bude_hr:submit_expense_claim", client_request_id, lambda: _call("submit_expense_claim", expense_type, amount, description, posting_date))
 
 @_whitelist(["GET", "POST"])
 def expense_types():
@@ -179,24 +180,24 @@ def employee_advances(limit: int=50):
     return _call("employee_advances", limit)
 
 @_whitelist(["POST"])
-def apply_employee_advance(amount: float, purpose: str, posting_date: str | None=None):
-    return _call("apply_employee_advance", amount, purpose, posting_date)
+def apply_employee_advance(amount: float, purpose: str, posting_date: str | None=None, client_request_id: str | None=None):
+    return run_once(frappe, "bude_hr:apply_employee_advance", client_request_id, lambda: _call("apply_employee_advance", amount, purpose, posting_date))
 
 @_whitelist(["GET", "POST"])
 def travel_requests(limit: int=50):
     return _call("travel_requests", limit)
 
 @_whitelist(["POST"])
-def apply_travel_request(travel_type: str, purpose: str, description: str | None=None, travel_funding: str | None=None):
-    return _call("apply_travel_request", travel_type, purpose, description, travel_funding)
+def apply_travel_request(travel_type: str, purpose: str, description: str | None=None, travel_funding: str | None=None, client_request_id: str | None=None):
+    return run_once(frappe, "bude_hr:apply_travel_request", client_request_id, lambda: _call("apply_travel_request", travel_type, purpose, description, travel_funding))
 
 @_whitelist(["GET", "POST"])
 def todo_requests(limit: int=50, offset: int=0):
     return _call("todo_requests", limit, offset)
 
 @_whitelist(["POST"])
-def submit_todo_request(subject: str, description: str | None=None, priority: str='Medium'):
-    return _call("submit_todo_request", subject, description, priority)
+def submit_todo_request(subject: str, description: str | None=None, priority: str='Medium', client_request_id: str | None=None):
+    return run_once(frappe, "bude_hr:submit_todo_request", client_request_id, lambda: _call("submit_todo_request", subject, description, priority))
 
 @_whitelist(["GET", "POST"])
 def grievances(limit: int=50):
@@ -227,8 +228,8 @@ def tax_declarations(limit: int=50, offset: int=0):
     return _call("tax_declarations", limit, offset)
 
 @_whitelist(["POST"])
-def submit_tax_declaration(payroll_period: str, amount: float, exemption_sub_category: str | None=None):
-    return _call("submit_tax_declaration", payroll_period, amount, exemption_sub_category)
+def submit_tax_declaration(payroll_period: str, amount: float, exemption_sub_category: str | None=None, client_request_id: str | None=None):
+    return run_once(frappe, "bude_hr:submit_tax_declaration", client_request_id, lambda: _call("submit_tax_declaration", payroll_period, amount, exemption_sub_category))
 
 @_whitelist(["GET", "POST"])
 def appraisals(limit: int=20):
@@ -299,8 +300,8 @@ def timesheets(limit: int=50, offset: int=0):
     return _call("timesheets", limit, offset)
 
 @_whitelist(["POST"])
-def submit_timesheet(activity_type: str, from_time: str, to_time: str, hours: float, project: str | None=None, task: str | None=None, note: str | None=None):
-    return _call("submit_timesheet", activity_type, from_time, to_time, hours, project, task, note)
+def submit_timesheet(activity_type: str, from_time: str, to_time: str, hours: float, project: str | None=None, task: str | None=None, note: str | None=None, client_request_id: str | None=None):
+    return run_once(frappe, "bude_hr:submit_timesheet", client_request_id, lambda: _call("submit_timesheet", activity_type, from_time, to_time, hours, project, task, note))
 
 @_whitelist(["GET", "POST"])
 def onboarding_checklists(limit: int=50, offset: int=0):

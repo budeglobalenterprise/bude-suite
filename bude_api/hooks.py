@@ -2,7 +2,7 @@ app_name = "bude_api"
 app_title = "Bude Global Enterprises"
 app_publisher = "Bude Global Enterprises"
 app_description = "Unified operations platform for Bude Global Enterprises."
-app_license = "MIT"
+app_license = "GPL-3.0-or-later"
 app_version = "0.1.0"
 
 # Apply the Bude design system to every standard Frappe Desk workspace, list,

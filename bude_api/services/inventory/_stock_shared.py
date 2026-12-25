@@ -10,6 +10,8 @@ Receipt, Stock Reconciliation, Warehouse, Item, Purchase Order) — no
 custom DocTypes.
 """
 
+from html import escape
+
 try:
     import frappe
 except ImportError:
@@ -17,6 +19,7 @@ except ImportError:
 
 from ...utils.response import failure, success
 
+from ..common.approvals import check_approval
 from ..common.permissions import permission_denied, require_stock_execution_role
 
 from .stock_tracking import expand_stock_rows
@@ -28,18 +31,24 @@ def _whitelist(allow_guest: bool = False):
         return decorator
     return frappe.whitelist(allow_guest=allow_guest, methods=["POST"])
 
-def _insert_and_submit(doc_data: dict) -> dict:
+def _insert_and_submit(doc_data: dict, comment: str | None = None) -> dict:
     """Insert + submit a doc, turning ERPNext validation errors (which Frappe
     would otherwise surface as a raw HTTP 417 with no usable message) into a
     clean VALIDATION_ERPNEXT failure envelope. Rolls back so a rejected submit
-    never leaves a stray draft behind.
+    never leaves a stray draft behind. `comment` is added to the document.
     """
     doc = frappe.get_doc(doc_data)
     try:
         doc.insert(ignore_permissions=False)
         doc.submit()
+        if comment:
+            doc.add_comment("Comment", escape(comment).replace("\n", "<br>"))
     except frappe.ValidationError as exc:
         frappe.db.rollback()
+        # A count that matches the system: ERPNext has nothing to correct, and
+        # for the person who counted it that is a success, not an error.
+        if type(exc).__name__ == "EmptyStockReconciliationItemsError":
+            return success({"name": "", "docstatus": 0, "no_change": True})
         return failure(_erpnext_message(exc), code="VALIDATION_ERPNEXT")
     except frappe.PermissionError:
         frappe.db.rollback()
@@ -338,7 +347,7 @@ def _validate_rejected_qty(row: dict, against_po: str | None) -> dict | None:
     return None
 
 def _create_material_receipt(
-    items, target_warehouse, posting_date, company=None, unresolved_scans=None
+    items, target_warehouse, posting_date, company=None, unresolved_scans=None, comment=None
 ) -> dict:
     erp_items = expand_stock_rows(
         frappe,
@@ -375,7 +384,7 @@ def _create_material_receipt(
     )
     if remarks:
         doc_data["remarks"] = remarks
-    return _insert_and_submit(doc_data)
+    return _insert_and_submit(doc_data, comment)
 
 def _create_purchase_receipt(
     items,
@@ -384,6 +393,7 @@ def _create_purchase_receipt(
     posting_date,
     company=None,
     unresolved_scans=None,
+    comment=None,
 ) -> dict:
     po_rows = frappe.get_list(
         "Purchase Order",
@@ -471,7 +481,7 @@ def _create_purchase_receipt(
     )
     if remarks:
         pr_data["remarks"] = remarks
-    return _insert_and_submit(pr_data)
+    return _insert_and_submit(pr_data, comment)
 
 def _validate_reconciliation_inputs(counts, warehouse) -> dict | None:
     if not warehouse or not warehouse.strip():
