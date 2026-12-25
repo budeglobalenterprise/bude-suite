@@ -143,3 +143,10 @@ def test_feature_flags_disabled_when_erpnext_not_installed(
     assert flags["transfer"] is False
     assert flags["receipt"] is False
     assert flags["reconciliation"] is False
+
+
+def test_installing_the_app_does_not_restyle_the_site():
+    from bude_api import hooks
+
+    assert not hasattr(hooks, "app_include_css")
+    assert not hasattr(hooks, "web_include_css")

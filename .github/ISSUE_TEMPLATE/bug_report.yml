@@ -1,0 +1,49 @@
+name: Bug report
+description: Something in the backend or one of the apps doesn't work
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Please remove passwords, API keys and customer data from text and screenshots.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the problem?
+      options:
+        - Inventory
+        - HR
+        - Sales
+        - Helpdesk
+        - Backend or installation
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to repeat it
+      placeholder: |
+        1. Open Stock Transfer
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: ERPNext and Frappe versions
+      placeholder: ERPNext 16.x, Frappe 16.x
+  - type: input
+    id: app
+    attributes:
+      label: App version and device
+      description: The app version is at the bottom of the login screen.
+      placeholder: v2026.11.1, Android 15 phone
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error message or screenshot
