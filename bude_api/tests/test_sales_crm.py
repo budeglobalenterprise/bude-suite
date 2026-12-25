@@ -5,6 +5,8 @@ import time
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
+import pytest
+
 from bude_api.api import sales_crm as crm_api
 
 
@@ -320,6 +322,42 @@ def test_update_rejects_stale_revision(mock_frappe):
     assert result["ok"] is False
     assert result["code"] == "CONFLICT"
     mock_frappe.get_doc.assert_not_called()
+
+
+@pytest.mark.parametrize("provider", ["erpnext", "frappe_crm"])
+@pytest.mark.parametrize(
+    ("payload", "status"),
+    [
+        ({"do_not_contact": True}, "Do Not Contact"),
+        ({"status": "Contacted"}, "Contacted"),
+        ({"owner": "other@example.com"}, "Open"),
+    ],
+)
+@patch("bude_api.api.sales_crm.frappe")
+def test_partial_lead_update_keeps_name_and_status(mock_frappe, payload, status, provider):
+    _grant(mock_frappe, provider=provider, installed=["frappe", "erpnext", "crm"])
+    modified = "2026-08-04 11:00:00.123456"
+    mock_frappe.db.get_value.return_value = modified
+    mock_frappe.get_list.return_value = []
+    lead = SimpleNamespace(
+        name="LEAD-001",
+        first_name="Asha",
+        last_name="Rao",
+        lead_name="Asha Rao",
+        status="Open",
+        save=MagicMock(),
+    )
+    lead.as_dict = lambda: {"name": lead.name, "status": lead.status}
+    log = MagicMock()
+    log.name = "INT-001"
+    mock_frappe.get_doc.side_effect = [lead, log]
+
+    result = crm_api.update_lead("LEAD-001", payload, base_modified=modified)
+
+    assert result["ok"] is True, result
+    lead.save.assert_called_once()
+    assert (lead.first_name, lead.last_name, lead.lead_name) == ("Asha", "Rao", "Asha Rao")
+    assert lead.status == status
 
 
 @patch("bude_api.api.sales_crm.frappe")

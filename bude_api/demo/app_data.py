@@ -271,19 +271,18 @@ class AppDataSeeder(HrDemoSeeder):
             self._record("ToDo", name)
 
     def _floor_exceptions(self) -> None:
-        """Exceptions list + reconciliation history/variance, through the
-        app's own exception service so records look exactly like real ones."""
+        """Exceptions list, through the app's own exception service so records
+        look exactly like real ones."""
         from bude_api.services.analytics import exceptions
 
         if frappe.db.exists("ToDo", {"allocated_to": EMAIL, "description": ["like", "Exception:%"]}):
             return
         before_todo = set(frappe.get_all("ToDo", pluck="name", filters={"allocated_to": EMAIL}))
-        before_rec = set(frappe.get_all("Stock Reconciliation", pluck="name",
-                                        filters={"company": self.company}))
         stores = self._wh("Stores")
         for kwargs in (
             {"exception_type": "shortage", "item_code": "PKG-1004", "counted_qty": 344,
-             "warehouse": stores, "note": "Six rolls missing from rack A3"},
+             "warehouse": stores, "note": "Six rolls missing from rack A3",
+             "allocated_to": EMAIL},
             {"exception_type": "unknown_scan", "barcode": "8901234099990", "warehouse": stores,
              "note": "Label torn; carton found on rack B2", "allocated_to": EMAIL},
             {"exception_type": "blocked_stock", "item_code": "SAF-3003", "warehouse": stores,
@@ -294,9 +293,6 @@ class AppDataSeeder(HrDemoSeeder):
                 self._warn(f"exception {kwargs['exception_type']}: {(result or {}).get('message')}")
         for name in set(frappe.get_all("ToDo", pluck="name", filters={"allocated_to": EMAIL})) - before_todo:
             self._record("ToDo", name)
-        for name in set(frappe.get_all("Stock Reconciliation", pluck="name",
-                                       filters={"company": self.company})) - before_rec:
-            self._record("Stock Reconciliation", name)
 
     # -- sales CRM (ERPNext provider: Lead / Opportunity / ToDo) ----------- #
     def _crm(self) -> None:

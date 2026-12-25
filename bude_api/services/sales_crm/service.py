@@ -370,7 +370,17 @@ class SalesCrmService:
             doc = self._writable_doc(provider.config.lead_doctype, lead)
             if isinstance(doc, dict):
                 return doc
-            for key, value in provider.lead_payload(data).items():
+            values = provider.lead_payload(data)
+            # lead_payload fills in defaults for a new lead. On an update they
+            # would blank the name and reset the status the caller left out.
+            if not data.get("first_name") and not data.get("title"):
+                values.pop("first_name", None)
+                values.pop("lead_name", None)
+                if not data.get("last_name"):
+                    values.pop("last_name", None)
+            if not data.get("status") and "do_not_contact" not in data:
+                values.pop("status", None)
+            for key, value in values.items():
                 setattr(doc, key, value)
             doc.save(ignore_permissions=False)
             return {"lead": provider.normalize_lead(_doc_dict(doc, provider.lead_fields()))}

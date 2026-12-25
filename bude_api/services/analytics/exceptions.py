@@ -50,7 +50,7 @@ def report(
     if exception_type == "damage":
         return _damage_transfer(item_code, qty, warehouse, damage_warehouse, note)
     if exception_type == "shortage":
-        return _shortage_reconciliation(item_code, counted_qty, warehouse, note)
+        return _shortage_todo(item_code, counted_qty, warehouse, note, allocated_to)
     if exception_type == "unknown_scan":
         return _todo_exception(
             title=f"Unknown scan: {(barcode or '').strip()}",
@@ -147,7 +147,9 @@ def _damage_transfer(item_code, qty, warehouse, damage_warehouse, note):
     })
 
 
-def _shortage_reconciliation(item_code, counted_qty, warehouse, note):
+def _shortage_todo(item_code, counted_qty, warehouse, note, allocated_to):
+    """Shortages are only reported. Stock changes through a count, which has
+    approval limits; released apps send counted_qty 0 for any shortage."""
     item_code = (item_code or "").strip()
     warehouse = (warehouse or "").strip()
     if not item_code or not warehouse or counted_qty is None:
@@ -161,18 +163,18 @@ def _shortage_reconciliation(item_code, counted_qty, warehouse, note):
         return failure("counted_qty must be numeric.", code="VALIDATION_BAD_QTY")
     if counted_qty < 0:
         return failure("counted_qty cannot be negative.", code="VALIDATION_BAD_QTY")
-    return _insert_and_submit({
-        "doctype": "Stock Reconciliation",
-        "purpose": "Stock Reconciliation",
-        "remarks": f"Exception: shortage\n{(note or '').strip()}".strip(),
-        "items": [
-            {
-                "item_code": item_code,
-                "warehouse": warehouse,
-                "qty": counted_qty,
-            }
-        ],
-    })
+    return _todo_exception(
+        title=f"Shortage: {item_code}",
+        description=(
+            "Exception: shortage\n"
+            f"Item: {item_code}\n"
+            f"Warehouse: {warehouse}\n"
+            f"Reported quantity: {counted_qty:.10g}\n"
+            f"Note: {(note or '').strip()}"
+        ),
+        item_code=item_code,
+        allocated_to=allocated_to,
+    )
 
 
 def _todo_exception(title, description, item_code=None, allocated_to=None):
@@ -233,11 +235,14 @@ def _parse_todo(row: dict) -> dict:
     kind = parts.get("Exception", "").strip()
     label = _EXCEPTION_LABELS.get(kind, first)
     subject = (parts.get("Item") or parts.get("Barcode") or "").strip()
+    note = parts.get("Note", "").strip()
+    if "Reported quantity" in parts:
+        note = " · ".join(filter(None, [f"Reported quantity: {parts['Reported quantity']}", note]))
     return {
         "name": row.get("name"),
         "title": f"{label} · {subject}" if subject else label,
         "kind": kind,
-        "note": parts.get("Note", "").strip(),
+        "note": note,
         "description": description,
         "reference_type": row.get("reference_type"),
         "reference_name": row.get("reference_name"),
