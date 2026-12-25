@@ -47,11 +47,11 @@ def test_damage_exception_creates_material_transfer(mock_frappe):
 
 
 @patch("bude_api.api.exceptions.frappe")
-def test_shortage_exception_creates_reconciliation(mock_frappe):
+def test_shortage_exception_never_changes_stock(mock_frappe):
+    # v2026.12.3 and older phones send counted_qty 0 for the first counted item.
     _grant_stock_role(mock_frappe)
     doc = MagicMock()
-    doc.name = "SRECON-001"
-    doc.docstatus = 1
+    doc.name = "TODO-003"
     mock_frappe.get_doc.return_value = doc
 
     result = exceptions_api.report(
@@ -60,15 +60,23 @@ def test_shortage_exception_creates_reconciliation(mock_frappe):
         counted_qty=0,
         warehouse="Stores - A",
         note="empty bin",
+        allocated_to="manager@example.com",
     )
 
     assert result["ok"] is True
+    mock_frappe.get_doc.assert_called_once()
     payload = mock_frappe.get_doc.call_args.args[0]
-    assert payload["doctype"] == "Stock Reconciliation"
-    assert payload["items"] == [
-        {"item_code": "ITEM-001", "warehouse": "Stores - A", "qty": 0.0}
+    assert payload["doctype"] == "ToDo"
+    assert payload["reference_name"] == "ITEM-001"
+    assert payload["allocated_to"] == "manager@example.com"
+    assert payload["description"].splitlines() == [
+        "Exception: shortage",
+        "Item: ITEM-001",
+        "Warehouse: Stores - A",
+        "Reported quantity: 0",
+        "Note: empty bin",
     ]
-    assert "Exception: shortage" in payload["remarks"]
+    doc.submit.assert_not_called()
 
 
 @patch("bude_api.api.exceptions.frappe")
