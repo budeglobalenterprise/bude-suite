@@ -285,7 +285,27 @@ bench restart
 >   `Mobile App Screen`, `Mobile Screen Role Permission` and
 >   `Mobile Screen User Override`.
 > - Custom fields on some standard DocTypes, such as an RFID tag field on Item.
-> - Bude styling across the whole ERPNext Desk and website, for all users.
+>
+> It doesn't change how your ERPNext Desk or login page looks. See
+> [Optional Bude styling](#optional-bude-styling) if you want that.
+
+---
+
+## Optional Bude styling
+
+Bude Suite includes two optional stylesheets. Both are off by default. To turn them on for a site:
+
+- **Desk:** add this to the site's `site_config.json`, then restart the bench:
+
+  ```json
+  "app_include_css": ["/assets/bude_api/css/bude_theme.css"]
+  ```
+
+- **Login, password reset and signup pages:** in **Website Settings**, add this to `<head> HTML`:
+
+  ```html
+  <link rel="stylesheet" href="/assets/bude_api/css/bude_web_theme.css">
+  ```
 
 ---
 

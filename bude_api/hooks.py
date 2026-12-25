@@ -5,10 +5,10 @@ app_description = "Unified operations platform for Bude Global Enterprises."
 app_license = "GPL-3.0-or-later"
 app_version = "0.1.0"
 
-# Apply the Bude design system to every standard Frappe Desk workspace, list,
-# report and form without replacing Frappe's native components or behaviour.
-app_include_css = "/assets/bude_api/css/bude_theme.css"
-web_include_css = "/assets/bude_api/css/bude_web_theme.css"
+# The Bude styles in public/css are opt-in per site, so installing this app never
+# restyles a customer's Desk or login page. To turn them on:
+# - Desk: site_config.json "app_include_css": ["/assets/bude_api/css/bude_theme.css"]
+# - Login pages: Website Settings > <head> HTML, link bude_web_theme.css
 
 required_apps = ["erpnext"]
 

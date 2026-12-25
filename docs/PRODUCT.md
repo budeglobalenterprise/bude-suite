@@ -153,7 +153,7 @@ All hardware-specific code lives in `lib/core/hardware/vendors/`. Business code 
 
 ## 8. Backend API (bude_api)
 
-`bude_api` is a lightweight Frappe app that sits on top of an existing ERPNext installation. It adds whitelisted API methods, four DocTypes for app screen permissions, custom fields on some standard DocTypes, and Bude styling for the ERPNext Desk and website.
+`bude_api` is a lightweight Frappe app that sits on top of an existing ERPNext installation. It adds whitelisted API methods, four DocTypes for app screen permissions, and custom fields on some standard DocTypes.
 
 > **First-time setup:** run `bench migrate` after installing `bude_api` to create the `bude_epc` custom fields on Item and Stock Entry Detail.
 
