@@ -8,6 +8,7 @@ from datetime import date, datetime, timezone
 
 from ...utils.response import failure, success
 from ..common.permissions import has_any_role, permission_denied, require_sales_role
+from ..common.versions import installed_versions
 
 MANAGER_ROLES = {"Sales Manager", "System Manager"}
 SUPPORTED_MAJORS = {15, 16}
@@ -49,7 +50,7 @@ def deployment_status(frappe_module) -> dict:
     installed = _installed_apps(frappe_module)
     provider = _conf(conf, "bude_sales_crm_provider") or "erpnext"
     crm_enabled = _truthy(conf.get("bude_sales_crm_enabled"))
-    versions = _versions(frappe_module)
+    versions = installed_versions()
     provider_ready = provider == "erpnext" or (
         "crm" in installed and _exists(frappe_module, "DocType", "CRM Lead")
     )
@@ -227,21 +228,6 @@ def _installed_apps(frappe_module):
         return {str(value) for value in values} if isinstance(values, list | tuple | set) else set()
     except Exception:
         return set()
-
-
-def _versions(frappe_module):
-    try:
-        raw = frappe_module.get_versions()
-    except Exception:
-        raw = {}
-    result = {}
-    if isinstance(raw, dict):
-        for app, value in raw.items():
-            if isinstance(value, dict):
-                result[str(app)] = str(value.get("version") or value.get("branch") or "")
-            elif isinstance(value, str):
-                result[str(app)] = value
-    return result
 
 
 def _version_status(versions):

@@ -12,6 +12,7 @@ except ImportError:
 
 from ...utils.response import success
 from ..common.permissions import HELPDESK_MANAGER_ROLES, require_any_role
+from ..common.versions import installed_versions
 
 SUPPORTED_FRAPPE_MAJORS = {15, 16}
 PORTAL_ROLES = {"HD Customer", "HD Customer Manager"}
@@ -34,7 +35,7 @@ def setup_health() -> dict:
         return denied
 
     installed = _installed_apps()
-    versions = _versions()
+    versions = installed_versions()
     helpdesk_ready = "helpdesk" in installed and _exists("DocType", "HD Ticket")
     frappe_major = _major(versions.get("frappe", ""))
     version_supported = frappe_major in SUPPORTED_FRAPPE_MAJORS
@@ -380,22 +381,6 @@ def _installed_apps() -> set[str]:
     except Exception:
         return set()
     return {str(value) for value in values} if isinstance(values, list | tuple | set) else set()
-
-
-def _versions() -> dict[str, str]:
-    try:
-        raw = frappe.get_versions()
-    except Exception:
-        return {}
-    if not isinstance(raw, dict):
-        return {}
-    result = {}
-    for app, value in raw.items():
-        if isinstance(value, dict):
-            result[str(app)] = str(value.get("version") or value.get("branch") or "")
-        elif isinstance(value, str):
-            result[str(app)] = value
-    return result
 
 
 def _major(value: str) -> int | None:

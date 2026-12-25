@@ -499,6 +499,10 @@ def test_leave_balances_merges_allocations_and_used_days(mock_frappe):
             "usage_percent": 15.0,
         }
     ]
+    # Plain employees cannot read Leave Allocation, only their own balance.
+    allocation_call = mock_frappe.get_list.call_args_list[1].kwargs
+    assert allocation_call["ignore_permissions"] is True
+    assert ["employee", "=", "EMP-001"] in allocation_call["filters"]
 
 
 @patch("bude_api.api.hr.frappe")

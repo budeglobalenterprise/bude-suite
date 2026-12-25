@@ -13,6 +13,9 @@ except ImportError:
 
 from ...utils.response import failure, success
 
+# The app loads every name once and searches on the phone; names are short.
+MAX_WAREHOUSES = 20_000
+
 
 def _whitelist(allow_guest: bool = False):
     if frappe is None:
@@ -59,7 +62,7 @@ def list(limit: int = 100, company: str | None = None) -> dict:
         return failure("Frappe not available.", code="ENV_NO_FRAPPE")
 
     try:
-        limit = max(1, min(int(limit), 500))
+        limit = max(1, min(int(limit), MAX_WAREHOUSES))
     except (TypeError, ValueError):
         return failure("limit must be an integer.", code="VALIDATION_BAD_LIMIT")
 
@@ -99,7 +102,7 @@ def list_locations(
         return failure("Frappe not available.", code="ENV_NO_FRAPPE")
 
     try:
-        limit = max(1, min(int(limit), 500))
+        limit = max(1, min(int(limit), MAX_WAREHOUSES))
     except (TypeError, ValueError):
         return failure("limit must be an integer.", code="VALIDATION_BAD_LIMIT")
 

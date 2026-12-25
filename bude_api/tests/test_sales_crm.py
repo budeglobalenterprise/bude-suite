@@ -75,7 +75,8 @@ def test_bootstrap_selects_optional_frappe_crm_provider(mock_frappe):
 
 
 @patch("bude_api.api.sales_crm.frappe")
-def test_setup_doctor_reports_pilot_readiness_without_secrets(mock_frappe):
+@patch("bude_api.services.common.versions.get_versions")
+def test_setup_doctor_reports_pilot_readiness_without_secrets(mock_versions, mock_frappe):
     _grant(mock_frappe, roles=["Sales Manager"])
     mock_frappe.conf.get.side_effect = lambda key: {
         "bude_sales_crm_provider": "erpnext",
@@ -84,7 +85,7 @@ def test_setup_doctor_reports_pilot_readiness_without_secrets(mock_frappe):
         "bude_sales_plan": "managed",
         "bude_sales_entitlement_status": "active",
     }.get(key)
-    mock_frappe.get_versions.return_value = {
+    mock_versions.return_value = {
         "frappe": {"version": "16.2.0"},
         "erpnext": {"version": "16.1.0"},
     }

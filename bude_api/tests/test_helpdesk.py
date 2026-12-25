@@ -122,10 +122,11 @@ def test_setup_health_requires_manager_role(mock_frappe):
 
 
 @patch("bude_api.api.helpdesk.frappe")
-def test_setup_health_reports_activation_and_observed_test_run(mock_frappe):
+@patch("bude_api.services.common.versions.get_versions")
+def test_setup_health_reports_activation_and_observed_test_run(mock_versions, mock_frappe):
     _wire(mock_frappe, roles=["Agent Manager"], user="manager@example.com")
     mock_frappe.get_installed_apps.return_value = ["frappe", "helpdesk", "bude_api"]
-    mock_frappe.get_versions.return_value = {
+    mock_versions.return_value = {
         "frappe": {"version": "16.12.0"},
         "helpdesk": {"version": "1.28.0"},
     }
@@ -215,10 +216,11 @@ def test_setup_health_reports_activation_and_observed_test_run(mock_frappe):
 
 
 @patch("bude_api.api.helpdesk.frappe")
-def test_setup_health_flags_launch_blockers_without_leaking_config(mock_frappe):
+@patch("bude_api.services.common.versions.get_versions")
+def test_setup_health_flags_launch_blockers_without_leaking_config(mock_versions, mock_frappe):
     _wire(mock_frappe, roles=["System Manager"], user="manager@example.com")
     mock_frappe.get_installed_apps.return_value = ["frappe"]
-    mock_frappe.get_versions.return_value = {"frappe": {"version": "17.0.0-dev"}}
+    mock_versions.return_value = {"frappe": {"version": "17.0.0-dev"}}
     mock_frappe.db.exists.return_value = False
     mock_frappe.db.count.return_value = 0
     mock_frappe.db.get_single_value.return_value = None

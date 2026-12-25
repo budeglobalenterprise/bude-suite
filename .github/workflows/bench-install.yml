@@ -4,7 +4,7 @@ name: Bench install
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, "fix/**"]
     paths: ["bude_api/**", pyproject.toml, .github/workflows/bench-install.yml]
 
 permissions:
@@ -64,7 +64,8 @@ jobs:
       - name: Install Bude Suite with the README commands
         id: install
         run: |
-          bench get-app bude_api https://github.com/BUDEGlobalEnterprise/bude-suite.git
+          # The branch under test; on main this is the README command.
+          bench get-app bude_api https://github.com/BUDEGlobalEnterprise/bude-suite.git --branch "$GITHUB_REF_NAME"
           bench --site $SITE install-app bude_api
           bench --site $SITE list-apps
           git -C apps/bude_api log -1 --format='installed commit %h %s'
@@ -98,6 +99,46 @@ jobs:
               if not good: bad.append(p)
           assert not bad, bad
           P
+
+      - name: Every app has screens, and a store user can open Inventory
+        run: |
+          cat > call.py <<'P'
+          import json, os, sys, urllib.parse, urllib.request
+          d = json.load(open("login.json"))["message"]["data"]
+          def call(path, **args):
+              url = f"{os.environ['URL']}/api/method/bude_api.api.{path}?{urllib.parse.urlencode(args)}"
+              req = urllib.request.Request(url, headers={"Authorization": f"token {d['api_key']}:{d['api_secret']}"})
+              m = json.load(urllib.request.urlopen(req))["message"]
+              assert m["ok"], m
+              return m["data"]
+          P
+          count() { bench --site $SITE mariadb -N -e "select count(distinct app) from \`tabMobile App Screen\`" | tail -1 | tr -dc 0-9; }
+          check() {
+            [ "$(count)" = 4 ] || { echo "only $(count) of 4 apps have screens"; exit 1; }
+            python -c "
+          from call import call
+          s = call('mobile_permissions.get_my_mobile_permissions', app_key='inventory')['screens']
+          print(len(s), 'Inventory screens for a Stock User'); assert s"
+          }
+          check
+          echo "--- a site broken by an older install is repaired by migrate"
+          bench --site $SITE mariadb -e "set sql_safe_updates=0; delete from \`tabMobile App Screen\`; delete from \`tabMobile Screen Role Permission\`; delete from \`tabPatch Log\` where patch like '%seed_missing_mobile_screens%'"
+          [ "$(count)" = 0 ]
+          bench --site $SITE migrate > migrate.log 2>&1 || { tail -30 migrate.log; exit 1; }
+          bench --site $SITE clear-cache
+          check
+
+      - name: Large warehouse lists, serial numbers and server versions
+        run: |
+          bench --site $SITE mariadb -e "insert into tabWarehouse (name, warehouse_name, creation, modified, owner) select concat('Store ', seq), concat('Store ', seq), now(), now(), 'Administrator' from seq_1_to_5100; insert into \`tabSerial No\` (name, serial_no, item_code, creation, modified, owner) values ('SN-TEST-1', 'SN-TEST-1', 'ITEM-1', now(), now(), 'Administrator')"
+          python -c "
+          from call import call
+          names = call('warehouses.list', limit=20000)
+          print(len(names), 'warehouses'); assert {'Store 1', 'Store 5100'} <= set(names)
+          m = call('scan.resolve_epc', epc='SN-TEST-1'); print(m); assert m['match_type'] == 'serial'
+          assert call('scan.resolve_epc', epc='SN-NOPE')['match_type'] is None"
+          bench --site $SITE execute bude_api.services.common.versions.installed_versions | tee versions.json
+          grep -q '"erpnext": "${{ matrix.erpnext }}\.' versions.json
 
       - name: Styling is off by default and can be turned on
         run: |

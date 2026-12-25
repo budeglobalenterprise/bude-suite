@@ -30,11 +30,14 @@ def leave_balances() -> dict:
     ]
     if "expired" in _existing_fields("Leave Allocation", ["expired"]):
         allocation_filters.append(["expired", "=", 0])
+    # HRMS lets only HR read Leave Allocation. This is the signed-in employee's
+    # own balance (see the employee filter), so the role check is skipped.
     allocations = frappe.get_list(
         "Leave Allocation",
         filters=allocation_filters,
         fields=allocation_fields,
         limit_page_length=200,
+        ignore_permissions=True,
     )
     applications = frappe.get_list(
         "Leave Application",

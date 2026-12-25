@@ -10,3 +10,5 @@ bude_api.patches.seed_hr_mobile_screens
 bude_api.patches.seed_sales_mobile_screens
 # Seed the Inventory mobile screen registry + role permissions (Stage 5).
 bude_api.patches.seed_inventory_mobile_screens
+# Fresh installs before v2026.12.4 never ran the four seeds above.
+bude_api.patches.seed_missing_mobile_screens

@@ -44,9 +44,32 @@ def test_resolve_epc_uses_internal_reads_for_barcode(mock_frappe):
 @patch("bude_api.api.scan.frappe")
 def test_resolve_epc_returns_unregistered_when_no_permission_visible_match(mock_frappe):
     mock_frappe.get_all.return_value = []
+    mock_frappe.get_list.return_value = []
 
     result = scan_api.resolve_epc("UNKNOWN")
 
     assert result["ok"] is True
+    assert result["data"]["match_type"] is None
+
+
+@patch("bude_api.api.scan.frappe")
+def test_resolve_epc_finds_a_serial_number(mock_frappe):
+    mock_frappe.get_all.return_value = []
+    mock_frappe.has_permission.return_value = True
+    mock_frappe.get_list.return_value = [{"name": "SN-1", "item_code": "ITEM-1"}]
+
+    result = scan_api.resolve_epc("SN-1")
+
+    assert result["data"]["match_type"] == "serial"
+    assert result["data"]["serial"]["name"] == "SN-1"
+
+
+@patch("bude_api.api.scan.frappe")
+def test_resolve_epc_hides_serials_from_users_without_access(mock_frappe):
+    mock_frappe.get_all.return_value = []
+    mock_frappe.has_permission.return_value = False
+
+    result = scan_api.resolve_epc("SN-1")
+
     assert result["data"]["match_type"] is None
     mock_frappe.get_list.assert_not_called()
