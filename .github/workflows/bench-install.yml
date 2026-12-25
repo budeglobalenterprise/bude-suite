@@ -122,7 +122,7 @@ jobs:
           }
           check
           echo "--- a site broken by an older install is repaired by migrate"
-          bench --site $SITE mariadb -e "delete from \`tabMobile App Screen\`; delete from \`tabMobile Screen Role Permission\`; delete from \`tabPatch Log\` where patch like '%seed_missing_mobile_screens%'"
+          bench --site $SITE mariadb -e "set sql_safe_updates=0; delete from \`tabMobile App Screen\`; delete from \`tabMobile Screen Role Permission\`; delete from \`tabPatch Log\` where patch like '%seed_missing_mobile_screens%'"
           [ "$(count)" = 0 ]
           bench --site $SITE migrate > migrate.log 2>&1 || { tail -30 migrate.log; exit 1; }
           bench --site $SITE clear-cache
