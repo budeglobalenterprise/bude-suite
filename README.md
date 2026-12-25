@@ -240,29 +240,26 @@ ERPNext order-to-cash, notification scheduling, and deployment diagnostics.
 ## Layout
 
 ```text
-bude_api/
-├── __init__.py
-├── hooks.py                # Frappe app entrypoint
-├── modules.txt
+.
 ├── pyproject.toml          # package metadata for bench/pip
 ├── requirements.txt
-├── config/
-│   └── settings.py
-├── services/
-│   ├── auth_service.py
-│   └── erpnext_client.py
-├── api/
-│   ├── auth.py
-│   ├── health.py
-│   └── items.py
-├── middleware/
-│   └── request_logger.py
-├── utils/
-│   └── response.py
-└── tests/
-    ├── test_auth.py
-    ├── test_health.py
-    └── test_items.py
+├── docs/                   # product, architecture and API documentation
+├── scripts/                # repository maintenance utilities
+└── bude_api/               # Frappe application package
+    ├── hooks.py            # Frappe app entrypoint
+    ├── modules.txt
+    ├── api/                # API endpoints
+    ├── services/           # business logic by domain
+    ├── config/             # application settings
+    ├── custom/             # custom field and permission setup
+    ├── bude_api/           # Frappe module and DocTypes
+    ├── demo/               # demo data and scenarios
+    ├── middleware/         # request middleware
+    ├── patches/            # data and setup patches
+    ├── public/             # static assets
+    ├── tests/              # unit tests
+    ├── utils/              # shared helpers
+    └── www/                # web pages
 ```
 
 ---
