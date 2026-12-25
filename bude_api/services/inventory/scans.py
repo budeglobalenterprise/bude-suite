@@ -3,7 +3,8 @@
     GET/POST /api/method/bude_api.api.scan.resolve_epc   (auth required)
 
 Resolves a scanned EPC (or barcode) to a record, trying in order:
-Asset.bude_epc → Serial No.bude_epc → Item.bude_epc → Item Barcode.
+Asset.bude_epc → Serial No.bude_epc → Item.bude_epc → Item Barcode → item code
+→ serial number.
 All reads use standard ERPNext DocTypes + the bude_epc Custom Field.
 """
 
@@ -100,10 +101,19 @@ def resolve_epc(epc: str) -> dict:
         if item:
             return success({"match_type": "item", "item": item[0]})
 
-    # Last: a typed item code — the Lookup box offers "EPC, barcode, or item
+    # A typed item code — the Lookup box offers "EPC, barcode, or item
     # code", and without this an item code was offered for binding as a tag.
     item = frappe.get_all("Item", filters=[["item_code", "=", epc]], fields=_ITEM_FIELDS, limit=1)
     if item:
         return success({"match_type": "item", "item": item[0]})
+
+    # Last: a typed or scanned serial number. Unlike a tag, it can be guessed,
+    # so this read follows the user's own ERPNext permissions.
+    if frappe.has_permission("Serial No", "read"):
+        serial = frappe.get_list(
+            "Serial No", filters=[["name", "=", epc]], fields=_SERIAL_FIELDS, limit=1
+        )
+        if serial:
+            return success({"match_type": "serial", "serial": serial[0]})
 
     return success({"match_type": None})

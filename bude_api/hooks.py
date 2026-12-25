@@ -17,6 +17,7 @@ required_apps = ["erpnext"]
 after_install = [
     "bude_api.custom.rfid_fields.ensure_custom_fields",
     "bude_api.custom.mobile_permissions_setup.ensure_mobile_permission_setup",
+    "bude_api.patches.seed_missing_mobile_screens.execute",
 ]
 after_migrate = [
     "bude_api.custom.rfid_fields.ensure_custom_fields",

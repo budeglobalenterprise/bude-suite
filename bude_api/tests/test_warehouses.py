@@ -50,9 +50,9 @@ def test_list_respects_limit(mock_frappe):
 @patch("bude_api.api.warehouses.frappe")
 def test_list_respects_limit_bounds(mock_frappe):
     mock_frappe.get_list.return_value = []
-    warehouses_api.list(limit=9999)
+    warehouses_api.list(limit=99_999)
     _, kwargs = mock_frappe.get_list.call_args
-    assert kwargs["limit_page_length"] == 500
+    assert kwargs["limit_page_length"] == 20_000
 
     warehouses_api.list(limit=0)
     _, kwargs = mock_frappe.get_list.call_args
@@ -158,9 +158,9 @@ def test_list_locations_filters_by_parent_and_company(mock_frappe):
 def test_list_locations_respects_limit_bounds(mock_frappe):
     mock_frappe.get_list.return_value = []
 
-    warehouses_api.list_locations("Stores - X", limit=9999)
+    warehouses_api.list_locations("Stores - X", limit=99_999)
     _, kwargs = mock_frappe.get_list.call_args
-    assert kwargs["limit_page_length"] == 500
+    assert kwargs["limit_page_length"] == 20_000
 
     warehouses_api.list_locations("Stores - X", limit=0)
     _, kwargs = mock_frappe.get_list.call_args
