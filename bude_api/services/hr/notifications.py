@@ -2,6 +2,29 @@
 
 from ._mobile_shared import *  # noqa: F401,F403
 
+# Records people handle in the Inventory, Sales and Helpdesk apps. HR listed their
+# notifications too, and tapping one there led nowhere.
+_OTHER_APPS_DOCTYPES = [
+    "CRM Deal",
+    "CRM Lead",
+    "Customer",
+    "Delivery Note",
+    "HD Ticket",
+    "Issue",
+    "Item",
+    "Lead",
+    "Material Request",
+    "Opportunity",
+    "Purchase Order",
+    "Purchase Receipt",
+    "Quotation",
+    "Sales Invoice",
+    "Sales Order",
+    "Stock Entry",
+    "Stock Reconciliation",
+]
+
+
 def notifications(limit: int = 50) -> dict:
     denied = _require_hr_role()
     if denied:
@@ -10,7 +33,7 @@ def notifications(limit: int = 50) -> dict:
     fields = _notification_fields()
     rows = frappe.get_list(
         "Notification Log",
-        filters=[["for_user", "=", user]],
+        filters=[["for_user", "=", user], ["document_type", "not in", _OTHER_APPS_DOCTYPES]],
         fields=fields,
         order_by="creation desc",
         limit_page_length=max(1, min(int(limit), 100)),

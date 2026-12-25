@@ -642,6 +642,7 @@ def test_expense_claim_detail_returns_owned_claim_with_lines(mock_frappe):
                 "posting_date": "2026-07-01",
                 "total_claimed_amount": 100,
                 "total_sanctioned_amount": 0,
+                "currency": "INR",
             }
         ],
         [
@@ -658,6 +659,7 @@ def test_expense_claim_detail_returns_owned_claim_with_lines(mock_frappe):
 
     assert result["ok"] is True
     assert result["data"]["name"] == "EXP-001"
+    assert result["data"]["currency"] == "INR"
     assert result["data"]["expenses"][0]["expense_type"] == "Travel"
 
 
