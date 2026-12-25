@@ -1,0 +1,130 @@
+# Installs bude_api on a clean, throwaway ERPNext site using the README commands.
+name: Bench install
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["bude_api/**", pyproject.toml, .github/workflows/bench-install.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: ERPNext ${{ matrix.erpnext }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { erpnext: 15, python: "3.11", node: 18 }
+          - { erpnext: 16, python: "3.14", node: 24 }
+    services:
+      mariadb:
+        image: mariadb:11.8
+        env:
+          MARIADB_ROOT_PASSWORD: root
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=2s --health-retries=20
+    defaults:
+      run:
+        shell: bash
+        working-directory: /home/runner/bench
+    env:
+      SITE: test.localhost
+      URL: http://test.localhost:8000
+    steps:
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ matrix.node }}" }
+
+      - name: Create a bench with ERPNext
+        timeout-minutes: 12
+        working-directory: /home/runner
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq redis-server mariadb-client
+          npm install -g yarn
+          pip install -q frappe-bench
+          exec < /dev/null; set -x
+          bench init bench --frappe-branch version-${{ matrix.erpnext }} --python "$(which python)"
+          cd bench
+          bench get-app erpnext --branch version-${{ matrix.erpnext }} --skip-assets
+          bench set-config -g db_host 127.0.0.1
+          for f in cache queue; do redis-server config/redis_$f.conf --daemonize yes; done
+          bench new-site $SITE --db-root-password root --admin-password admin --mariadb-user-host-login-scope='%'
+          bench --site $SITE install-app erpnext
+          bench use $SITE
+
+      - name: Install Bude Suite with the README commands
+        id: install
+        run: |
+          bench get-app bude_api https://github.com/BUDEGlobalEnterprise/bude-suite.git
+          bench --site $SITE install-app bude_api
+          bench --site $SITE list-apps
+          git -C apps/bude_api log -1 --format='installed commit %h %s'
+
+      - name: Migrate
+        run: bench --site $SITE migrate
+
+      - name: Sign in as a store user
+        run: |
+          bench --site $SITE add-user store@example.com --first-name Store --password 'Tr1al-bench-9x' --add-role 'Stock User'
+          (bench serve --port 8000 > serve.log 2>&1 &)
+          for i in $(seq 30); do curl -sf $URL/api/method/ping && break; sleep 1; done; echo
+          curl -sS -f $URL/api/method/bude_api.api.health.ping | tee ping.json; echo
+          curl -sS -X POST $URL/api/method/bude_api.api.auth.login -d usr=store@example.com --data-urlencode 'pwd=Tr1al-bench-9x' > login.json
+          python - <<'P'
+          import json, urllib.request, os
+          m = json.load(open("login.json"))["message"]
+          ok = lambda m: isinstance(m, dict) and m.get("ok") is True
+          assert ok(m), {k: v for k, v in m.items() if k != "data"}
+          d = m["data"]
+          print("signed in:", d["user"], sorted(d["roles"]))
+          H = {"Authorization": f"token {d['api_key']}:{d['api_secret']}"}
+          bad = []
+          for p in ("auth.session_info", "items.search", "warehouses.list", "branding.get", "warehouse_tasks.list_open"):
+              try:
+                  r = json.load(urllib.request.urlopen(urllib.request.Request(f"{os.environ['URL']}/api/method/bude_api.api.{p}", headers=H)))
+                  good = ok(r["message"])
+                  print(p, "ok" if good else r)
+              except urllib.error.HTTPError as e:
+                  good = False; print(p, e.code, e.read()[-1500:].decode())
+              if not good: bad.append(p)
+          assert not bad, bad
+          P
+
+      - name: Styling is off by default and can be turned on
+        run: |
+          [ "${{ matrix.erpnext }}" = 15 ] && DESK=app || DESK=desk
+          curl -sS -c jar -o /dev/null $URL/api/method/login -d usr=Administrator -d pwd=admin
+          page() { curl -sSL -b jar -w '\nHTTP %{http_code} %{url_effective}\n' $URL/$DESK > desk.html; tail -1 desk.html; }
+          page; grep -q '<html' desk.html
+          ! grep -o 'bude_theme[^"]*' desk.html
+          ! curl -sS $URL/login | grep -o 'bude_web_theme[^"]*'
+          echo "off by default: yes"
+          bench --site $SITE set-config -p app_include_css '["/assets/bude_api/css/bude_theme.css"]'
+          pkill -f 'serve --port 8000' || true; sleep 2
+          (bench serve --port 8000 > serve2.log 2>&1 &)
+          for i in $(seq 30); do curl -sf -o /dev/null $URL/api/method/ping && break; sleep 1; done
+          page; grep -o 'bude_theme[^"]*' desk.html
+          curl -sSf -o /dev/null -w 'stylesheet HTTP %{http_code}\n' $URL/assets/bude_api/css/bude_theme.css
+
+      - name: Uninstall and list what stays
+        if: always() && steps.install.outcome == 'success'
+        run: |
+          q() { bench --site $SITE mariadb -e "select 'field' kind, concat(dt,'.',fieldname) name from \`tabCustom Field\` where fieldname like 'bude%' or (dt='User' and fieldname='default_warehouse') union all select 'doctype', name from tabDocType where name like 'Mobile %' union all select 'role', name from tabRole where name like '%obile%' or name like 'Bude%';"; }
+          echo "--- before"; q
+          bench --site $SITE uninstall-app bude_api --yes --no-backup
+          echo "--- after"; q
+          bench --site $SITE list-apps
+          bench --site $SITE mariadb -e "show tables like 'tabMobile%'"
+
+      - name: Server log
+        if: failure()
+        run: tail -60 serve.log serve2.log 2>/dev/null || true
