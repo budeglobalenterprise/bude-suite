@@ -67,27 +67,39 @@ and payment actions. Do not replace them with hard-coded mock data.
   and Android minimum tap targets.
 - Every app-local `AppCard`/`AppListItem` copy has the same narrow RTL,
   large-text, dark-mode, and tap-target contract.
-- Search fields expose a clear action with a localized semantic label.
-- Status is not color-only: chips pair color with an icon and text.
-- Empty states show an icon, title, explanation, and a clear next action.
-- Primary actions stay reachable above the keyboard; sheets cap their height
-  and scroll their content.
+- Representative production screens cover the same matrix in Inventory
+  analytics, HR settings, Sales customer 360, and Helpdesk setup health.
+- Metric and quick-action grids grow with text scale; card title actions stack
+  when narrow; HR preference controls and Sales customer actions/metadata adapt
+  without horizontal overflow.
+- Shared metric and quick-action cards expose enabled-button semantics when
+  interactive; quick actions have a keyboard focus-order regression test.
+- Tappable app-local cards expose the same enabled-button role in every app;
+  `AppListItem` semantics are guarded through the underlying `ListTile`.
+- Confirmation dialogs in HR, Sales, and Helpdesk guard Cancel-to-Confirm Tab
+  order, closed-loop focus containment, accessible labels, and button roles.
+- Inventory scan exception controls guard segmented selected-state semantics,
+  the full seven-step modal Tab cycle, and Save/final-use submission actions.
 
-## What remains
+## Recommended next round
 
-1. **Live visual QA:** run each app on a device or emulator against a real
-   Frappe bench. Inspect signed-in screens, not just the mock gallery, at
-   narrow, standard, and tablet widths in light and dark mode.
-2. **Backend screenshot QA:** open Desk and the branded web page with rebuilt
-   assets. Confirm the Bude mark, typography, focus ring, tables, dialogs, and
-   dark mode in an actual browser.
-3. **Release QA:** verify launcher icons and splash screens on Android and iOS;
-   the shared design rules and exact logo assets are in
-   `shared/branding/DESIGN_SYSTEM.md` (mobile app repository, see the note
-   under "Current UI foundation").
-4. **Copy consistency:** when changing a label, update the English and Hindi
-   ARB files together in every affected Flutter app, then regenerate
-   localizations.
-5. **Documentation:** refresh `docs/screenshots/` and the corresponding app
-   READMEs only after the live visual QA above, so published images match the
-   signed-in product.
+1. Compare real-device phone and tablet captures with `mobile-app/screenshots/`
+   in the mobile app repository.
+2. Extend screen-reader coverage to quantity controls, validation/live-region
+   announcements, sortable tables, and compound list-row actions.
+3. Add stable light/dark visual snapshots for one representative screen per
+   app after device comparison signs off the spacing.
+4. Keep controls functional and fed by repositories; use fixture names only in
+   screenshot generation and tests.
+
+## Validation at this checkpoint
+
+- Backend branding and health tests: 8 passed.
+- Changed Dart sources: delimiter/static structure check passed.
+- Frappe CSS: balanced rules check passed.
+- Git whitespace check: passed.
+- Flutter analysis: no issues in the shared access-control package, Inventory,
+  Sales, Helpdesk, or HR.
+- Flutter tests: 766 passed across access control (21), Inventory (407), Sales
+  (54), Helpdesk (118), and HR (166). Use `flutter test --concurrency=2` on
+  memory-constrained Windows hosts.
