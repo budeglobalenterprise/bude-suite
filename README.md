@@ -1,5 +1,7 @@
 # Bude Suite — Backend (`bude_api`)
 
+**💬 [Join the Bude Suite community on WhatsApp](https://chat.whatsapp.com/KzGshLXYeaM9elVDAH1GaO)** for setup help, questions and contributing.
+
 [![Latest Release](https://img.shields.io/github/v/release/BUDEGlobalEnterprise/bude-suite?color=orange&label=Latest%20Release)](https://github.com/BUDEGlobalEnterprise/bude-suite/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/BUDEGlobalEnterprise/bude-suite/total?color=blue&label=Downloads)](https://github.com/BUDEGlobalEnterprise/bude-suite/releases)
 [![License: GPLv3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
