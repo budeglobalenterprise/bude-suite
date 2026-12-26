@@ -16,7 +16,7 @@ supported by the scaffold, but Android readiness takes priority.
 
 ## Current State
 
-The current app is a V0 scaffold under `mobile-app/hr_flutter_app` with:
+The current app is a V0 scaffold under the separate mobile app repository, which is not in this repository, under `mobile-app/hr_flutter_app` with:
 
 - [x] ERPNext/Frappe login wired to `bude_api.api.auth.login`
 - [x] secure session storage
@@ -28,7 +28,7 @@ The current app is a V0 scaffold under `mobile-app/hr_flutter_app` with:
 - [x] employee profile screen
 - [x] notifications screen
 - [x] settings and sign out
-- [x] initial backend HR endpoints in `backend/bude_api/bude_api/api/hr.py`
+- [x] initial backend HR endpoints in `bude_api/api/hr.py`
 - [x] initial Flutter and backend tests
 
 Known gaps (updated):
@@ -65,7 +65,7 @@ item is annotated with its specific external blocker.
 
 1. [x] Install or enable Flutter in the environment. ✓ Flutter 3.44.4 installed
    with JDK 17 and Android SDK locally.
-2. [x] Run `flutter pub get` in `mobile-app/hr_flutter_app`. ✓ Clean, 78 new
+2. [x] Run `flutter pub get` in the separate mobile app repository, which is not in this repository, under `mobile-app/hr_flutter_app`. ✓ Clean, 78 new
    dependencies resolved.
 3. [x] Fix dependency or SDK issues from `flutter pub get`. ✓ No issues.
 4. [x] Run `flutter analyze`. ✓ All issues fixed (see Build And Project Setup).
@@ -77,21 +77,21 @@ item is annotated with its specific external blocker.
 
 ## Completed To Date
 
-- [x] HR app scaffold exists under `mobile-app/hr_flutter_app`.
+- [x] HR app scaffold exists under the separate mobile app repository, which is not in this repository, under `mobile-app/hr_flutter_app`.
 - [x] Android package is `com.budeglobal.hr`.
 - [x] iOS bundle id is `com.budeglobal.hr`.
 - [x] Android app label is `Bude HR`.
 - [x] README links to `ROADMAP.md`.
-- [x] Backend HR API file exists at `backend/bude_api/bude_api/api/hr.py`.
+- [x] Backend HR API file exists at `bude_api/api/hr.py`.
 - [x] Initial Flutter tests exist for auth, attendance queue, expenses, leave, salary, and settings.
-- [x] Initial backend HR tests exist at `backend/bude_api/bude_api/tests/test_hr.py`.
+- [x] Initial backend HR tests exist at `bude_api/tests/test_hr.py`.
 - [x] No known template app data remains in the HR app.
 
 ## Microtasks
 
 ### Build And Project Setup
 
-- [x] Verify `flutter pub get` in `mobile-app/hr_flutter_app`. ✓ Clean, no issues.
+- [x] Verify `flutter pub get` in the separate mobile app repository, which is not in this repository, under `mobile-app/hr_flutter_app`. ✓ Clean, no issues.
 - [x] Fix dependency or SDK issues from `flutter pub get`. ✓ No issues.
 - [x] Run `flutter analyze`. ✓ Fixed 4 issues (see below).
 - [x] Fix all analyzer errors. ✓ 2 invalid overrides in attendance/salary screens; 2 const lints in dashboard/settings.

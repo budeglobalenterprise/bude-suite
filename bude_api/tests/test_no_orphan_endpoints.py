@@ -84,7 +84,7 @@ def test_no_endpoint_is_left_without_a_caller():
     assert called, "found no endpoint references at all — the scan is broken"
 
     orphans = []
-    for path in sorted((repo / "backend/bude_api/bude_api/api").glob("*.py")):
+    for path in sorted((repo / "bude_api/api").glob("*.py")):
         if path.stem in ALLOWED_ORPHANS or path.stem == "__init__":
             continue
         tree = ast.parse(path.read_text(encoding="utf-8"))
@@ -103,7 +103,7 @@ def test_no_endpoint_is_left_without_a_caller():
 
 def test_allowed_orphans_still_exist():
     """Stops the allowlist rotting into stale entries for deleted modules."""
-    api = _repo() / "backend/bude_api/bude_api/api"
+    api = _repo() / "bude_api/api"
     missing = [name for name in ALLOWED_ORPHANS if not (api / f"{name}.py").is_file()]
 
     assert missing == [], f"ALLOWED_ORPHANS lists modules that no longer exist: {missing}"

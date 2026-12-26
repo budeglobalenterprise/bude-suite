@@ -7,15 +7,15 @@ Last updated: 2026-08-12
 1. Pull the latest `main` branch and confirm the Bude UI checkpoint is present.
 2. Do not replace the Frappe theme files or hook entries. Extend them through the
    existing variables and component rules:
-   - `backend/bude_api/bude_api/public/css/bude_theme.css`
-   - `backend/bude_api/bude_api/public/css/bude_web_theme.css`
-   - `backend/bude_api/bude_api/hooks.py`
+   - `bude_api/public/css/bude_theme.css`
+   - `bude_api/public/css/bude_web_theme.css`
+   - `bude_api/hooks.py`
 3. Run the backend branding and health tests before and after backend UI work:
 
    ```bash
-   backend/bude_api/.venv/bin/pytest -q \
-     backend/bude_api/bude_api/tests/test_branding.py \
-     backend/bude_api/bude_api/tests/test_health.py
+   .venv/bin/pytest -q \
+     bude_api/tests/test_branding.py \
+     bude_api/tests/test_health.py
    ```
 
 4. On a Frappe bench, rebuild assets and clear the cache after CSS changes:
@@ -29,12 +29,12 @@ Last updated: 2026-08-12
 
 - Company name: **Bude Global Enterprises**.
 - Shared Flutter layout primitives live in
-  `mobile-app/access_control/lib/src/ui/bude_layout.dart`.
+  the separate mobile app repository, which is not in this repository, under `mobile-app/access_control/lib/src/ui/bude_layout.dart`.
 - Colors, typography, cards, fields, buttons, navigation, sheets, dialogs, and
   light/dark behavior are centralized in each Flutter app's `core/theme` files.
 - The design rules are documented in `shared/branding/DESIGN_SYSTEM.md`.
 - The extended reference gallery is generated from
-  `mobile-app/tools/screenshotter/mock-suite.html`.
+  the separate mobile app repository, which is not in this repository, under `mobile-app/tools/screenshotter/mock-suite.html`.
 - Live screens use signed-in Frappe users and actual ERP records. The South
   Indian names in the screenshot gallery are fictional presentation fixtures,
   not production data.
@@ -79,7 +79,7 @@ and payment actions. Do not replace them with hard-coded mock data.
 
 ## Recommended next round
 
-1. Compare real-device phone and tablet captures with `mobile-app/screenshots/`.
+1. Compare real-device phone and tablet captures with the separate mobile app repository, which is not in this repository, under `mobile-app/screenshots/`.
 2. Extend screen-reader coverage to quantity controls, validation/live-region
    announcements, sortable tables, and compound list-row actions.
 3. Add stable light/dark visual snapshots for one representative screen per
