@@ -16,7 +16,7 @@ supported by the scaffold, but Android readiness takes priority.
 
 ## Current State
 
-The current app is a V0 scaffold under `mobile-app/hr_flutter_app` with:
+The current app is a V0 scaffold under `mobile-app/hr_flutter_app` in the mobile app repository (that folder is not in this repository), with:
 
 - [x] ERPNext/Frappe login wired to `bude_api.api.auth.login`
 - [x] secure session storage
@@ -28,7 +28,7 @@ The current app is a V0 scaffold under `mobile-app/hr_flutter_app` with:
 - [x] employee profile screen
 - [x] notifications screen
 - [x] settings and sign out
-- [x] initial backend HR endpoints in `backend/bude_api/bude_api/api/hr.py`
+- [x] initial backend HR endpoints in `bude_api/api/hr.py`
 - [x] initial Flutter and backend tests
 
 Known gaps (updated):
@@ -82,7 +82,7 @@ item is annotated with its specific external blocker.
 - [x] iOS bundle id is `com.budeglobal.hr`.
 - [x] Android app label is `Bude HR`.
 - [x] README links to `ROADMAP.md`.
-- [x] Backend HR API file exists at `backend/bude_api/bude_api/api/hr.py`.
+- [x] Backend HR API file exists at `bude_api/api/hr.py`.
 - [x] Initial Flutter tests exist for auth, attendance queue, expenses, leave, salary, and settings.
 - [x] Initial backend HR tests exist at `backend/bude_api/bude_api/tests/test_hr.py`.
 - [x] No known template app data remains in the HR app.
