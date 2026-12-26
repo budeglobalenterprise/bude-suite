@@ -84,7 +84,7 @@ item is annotated with its specific external blocker.
 - [x] README links to `ROADMAP.md`.
 - [x] Backend HR API file exists at `bude_api/api/hr.py`.
 - [x] Initial Flutter tests exist for auth, attendance queue, expenses, leave, salary, and settings.
-- [x] Initial backend HR tests exist at `backend/bude_api/bude_api/tests/test_hr.py`.
+- [x] Initial backend HR tests exist at `bude_api/tests/test_hr.py`.
 - [x] No known template app data remains in the HR app.
 
 ## Microtasks
