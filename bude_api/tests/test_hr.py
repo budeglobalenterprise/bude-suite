@@ -1,5 +1,7 @@
 from unittest.mock import MagicMock, patch
 
+import pytest
+
 from bude_api.api import hr as hr_api
 
 
@@ -1444,6 +1446,75 @@ def test_apply_shift_request_inserts_with_permissions(mock_frappe):
     assert payload["employee"] == "EMP-001"
     assert payload["shift_type"] == "Night"
     doc.insert.assert_called_once_with(ignore_permissions=False)
+
+
+@patch("bude_api.api.hr.frappe")
+def test_shift_requests_require_an_active_employee(mock_frappe):
+    _wire(mock_frappe)
+    mock_frappe.get_list.return_value = []
+
+    result = hr_api.shift_requests()
+
+    assert result["code"] == "HR_EMPLOYEE_NOT_FOUND"
+    assert mock_frappe.get_list.call_count == 1
+
+
+@pytest.mark.parametrize("missing", ["shift_type", "from_date", "to_date"])
+@patch("bude_api.api.hr.frappe")
+def test_apply_shift_request_requires_shift_and_dates(mock_frappe, missing):
+    _wire(mock_frappe)
+    mock_frappe.get_list.return_value = [_employee()]
+    fields = {"shift_type": "Night", "from_date": "2026-07-10", "to_date": "2026-07-12"}
+    fields[missing] = ""
+
+    result = hr_api.apply_shift_request(**fields)
+
+    assert result["code"] == "VALIDATION_REQUIRED"
+    mock_frappe.get_doc.assert_not_called()
+
+
+@patch("bude_api.api.hr.frappe")
+def test_employee_cannot_list_pending_shifts_or_decide_requests(mock_frappe):
+    _wire(mock_frappe)
+
+    assert hr_api.manager_pending_shift_requests()["code"] == "PERMISSION_DENIED"
+    assert hr_api.decide_shift_request("SHIFT-REQ-001", True)["code"] == "PERMISSION_DENIED"
+    mock_frappe.get_list.assert_not_called()
+    mock_frappe.get_doc.assert_not_called()
+
+
+@pytest.mark.parametrize("approved, status", [(True, "Approved"), (False, "Rejected")])
+@patch("bude_api.api.hr.frappe")
+def test_manager_submits_draft_shift_decision(mock_frappe, approved, status):
+    _wire(mock_frappe, roles=["HR Manager"])
+    mock_frappe.get_list.side_effect = [
+        [_employee()], [{"name": "EMP-002"}], [{"name": "SHIFT-REQ-001"}],
+    ]
+    doc = mock_frappe.get_doc.return_value
+    doc.docstatus = 0
+    doc.get.side_effect = lambda key: getattr(doc, key)
+
+    result = hr_api.decide_shift_request("SHIFT-REQ-001", approved, "Reviewed")
+
+    assert result["data"] == {"name": "SHIFT-REQ-001", "status": status}
+    doc.add_comment.assert_called_once_with("Comment", "Reviewed")
+    doc.submit.assert_called_once_with()
+    mock_frappe.db.commit.assert_called_once_with()
+
+
+@patch("bude_api.api.hr.frappe")
+def test_manager_cannot_decide_shift_outside_direct_reports(mock_frappe):
+    _wire(mock_frappe, roles=["HR Manager"])
+    mock_frappe.get_list.side_effect = [[_employee()], [{"name": "EMP-002"}], []]
+
+    result = hr_api.decide_shift_request("SHIFT-REQ-009", True)
+
+    assert result["code"] == "HR_SHIFT_REQUEST_NOT_FOUND"
+    filters = mock_frappe.get_list.call_args.kwargs["filters"]
+    assert ["employee", "in", ["EMP-002"]] in filters
+    assert ["name", "=", "SHIFT-REQ-009"] in filters
+    mock_frappe.get_doc.assert_not_called()
+    mock_frappe.db.commit.assert_not_called()
 
 
 @patch("bude_api.api.hr.frappe")
