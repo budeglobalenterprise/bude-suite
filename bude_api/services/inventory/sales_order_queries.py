@@ -15,6 +15,9 @@ def list_open(limit: int = 50, offset: int = 0, company: str | None = None) -> d
     filters = [
         ["docstatus", "=", 1],
         ["status", "not in", list(_CLOSED_STATUSES)],
+        # Filter here, not after reading the page: a short page tells the app
+        # there are no more orders.
+        ["per_delivered", "<", 100],
     ]
     company = (company or "").strip()
     if company:
@@ -31,7 +34,7 @@ def list_open(limit: int = 50, offset: int = 0, company: str | None = None) -> d
             "status",
             "company",
         ],
-        order_by="transaction_date desc",
+        order_by="transaction_date desc, name desc",
         limit_start=offset,
         limit_page_length=limit,
     )
@@ -45,7 +48,6 @@ def list_open(limit: int = 50, offset: int = 0, company: str | None = None) -> d
             "pending_qty": pending.get(row["name"], {}).get("pending_qty", 0.0),
         }
         for row in rows
-        if pending.get(row["name"], {}).get("item_count", 0) > 0
     ])
 
 def get(name: str) -> dict:

@@ -274,7 +274,8 @@ def _validate_serials(
                     f"Serial '{serial_no}' is not available.",
                     code="VALIDATION_UNAVAILABLE_SERIAL",
                 )
-            _create_serial(frappe, item_code, serial_no, batch_no)
+            # ERPNext creates it when the receipt is submitted. Creating it here
+            # needs a permission Stock Users don't have.
             continue
         if serial.get("item_code") != item_code:
             return failure(
@@ -309,16 +310,6 @@ def _serial(frappe, serial_no: str) -> dict | None:
         limit=1,
     )
     return rows[0] if rows else None
-
-
-def _create_serial(frappe, item_code: str, serial_no: str, batch_no: str | None) -> None:
-    doc = frappe.get_doc({
-        "doctype": "Serial No",
-        "serial_no": serial_no,
-        "item_code": item_code,
-        **({"batch_no": batch_no} if batch_no else {}),
-    })
-    doc.insert(ignore_permissions=False)
 
 
 def _serial_list(value) -> list[str]:

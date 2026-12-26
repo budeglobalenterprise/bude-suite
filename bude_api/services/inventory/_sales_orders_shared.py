@@ -69,7 +69,7 @@ def _pending_summary_by_order(names: list[str]) -> dict[str, dict]:
         parent_doctype="Sales Order",
         filters=[["parent", "in", names]],
         fields=["parent", "qty", "delivered_qty"],
-        limit=5000,
+        limit_page_length=0,
     )
     summary: dict[str, dict] = {}
     for line in lines:

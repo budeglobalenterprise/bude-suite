@@ -80,12 +80,24 @@ def submit_expense_claim(
         return missing
     if not expense_type or float(amount or 0) <= 0:
         return failure("expense_type and positive amount are required.", code="VALIDATION_REQUIRED")
+    approver = _approver_for(employee, "expense")
+    if not approver:
+        # Saved without one, the claim would never reach anybody.
+        return failure(
+            "No expense approver is set for you. Ask HR to add one to your Employee record "
+            "or your department.",
+            code="HR_APPROVER_MISSING",
+        )
     try:
         doc = frappe.get_doc(
             {
                 "doctype": "Expense Claim",
                 "employee": employee["name"],
                 "company": employee.get("company"),
+                "expense_approver": approver,
+                # Amounts are entered in the company currency.
+                "currency": _company_currency(employee),
+                "exchange_rate": 1,
                 "posting_date": posting_date,
                 "expenses": [
                     {
@@ -308,6 +320,9 @@ def apply_employee_advance(
                 "employee": employee["name"],
                 "company": employee.get("company"),
                 "posting_date": posting_date or frappe.utils.today(),
+                # Amounts are entered in the company currency.
+                "currency": _company_currency(employee),
+                "exchange_rate": 1,
                 "advance_amount": amount,
                 "purpose": purpose,
             }

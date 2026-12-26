@@ -82,6 +82,30 @@ def _current_employee() -> dict | None:
     )
     return rows[0] if rows else None
 
+def _approver_for(employee: dict, kind: str) -> str | None:
+    """The user who approves for this employee; ``kind`` is "leave" or "expense".
+
+    Same order as HRMS: the employee's own approver, then the nearest department
+    that lists one. HRMS only does this in the browser, so requests saved by the
+    API stay without an approver unless it is set here.
+    """
+    approver = frappe.db.get_value("Employee", employee["name"], f"{kind}_approver")
+    department = employee.get("department")
+    # ponytail: 20 levels is a guard against a looping department tree.
+    for _ in range(20):
+        if approver or not department:
+            break
+        approver = frappe.db.get_value(
+            "Department Approver",
+            {"parent": department, "parentfield": f"{kind}_approvers", "idx": 1},
+            "approver",
+        )
+        department = frappe.db.get_value("Department", department, "parent_department")
+    return approver or None
+
+def _company_currency(employee: dict) -> str | None:
+    return frappe.db.get_value("Company", employee.get("company"), "default_currency")
+
 def _employee_or_failure() -> tuple[dict | None, dict | None]:
     denied = _require_hr_role()
     if denied:

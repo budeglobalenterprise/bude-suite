@@ -3,6 +3,7 @@
 
 from ..common.idempotency import run_once
 from ._mobile_shared import *  # noqa: F401,F403
+from ._payment_defaults import complete_payment
 
 def create_quotation(
     customer: str,
@@ -112,6 +113,9 @@ def record_payment(
     }
     if company:
         doc_data["company"] = company
+    error = complete_payment(frappe, doc_data)
+    if error:
+        return error
     return _idempotent_sales(
         "payment",
         client_request_id,

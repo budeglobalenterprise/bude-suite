@@ -277,7 +277,7 @@ def test_manager_can_merge_duplicate_leads_with_audit_note(mock_frappe):
     target_doc = MagicMock()
     note_doc = MagicMock()
     note_doc.name = "COMMENT-001"
-    mock_frappe.get_doc.side_effect = [target_doc, note_doc]
+    mock_frappe.get_doc.side_effect = [target_doc, target_doc, note_doc]
 
     result = crm_api.merge_leads(
         "LEAD-DUPLICATE",
@@ -292,7 +292,7 @@ def test_manager_can_merge_duplicate_leads_with_audit_note(mock_frappe):
     mock_frappe.rename_doc.assert_called_once_with(
         "Lead", "LEAD-DUPLICATE", "LEAD-PRIMARY", merge=True
     )
-    note_payload = mock_frappe.get_doc.call_args_list[1].args[0]
+    note_payload = mock_frappe.get_doc.call_args_list[2].args[0]
     assert note_payload["doctype"] == "Comment"
     assert "LEAD-DUPLICATE" in note_payload["content"]
 
@@ -564,3 +564,47 @@ def test_send_email_links_communication_to_provider_record(mock_frappe):
         reference_name="LEAD-001",
         now=True,
     )
+
+
+@patch("bude_api.api.sales_crm.frappe")
+def test_note_needs_only_read_permission_on_the_record(mock_frappe):
+    # Sales roles may not create a Comment directly in ERPNext.
+    _grant(mock_frappe)
+    mock_frappe.get_list.return_value = []
+    deal, comment = MagicMock(), MagicMock()
+    comment.name = "COMMENT-1"
+    mock_frappe.get_doc.side_effect = [deal, comment]
+
+    assert crm_api.add_note("deal", "OPP-001", "Called back")["ok"] is True
+    deal.check_permission.assert_called_once_with("read")
+    comment.insert.assert_called_once_with(ignore_permissions=True)
+
+    deal.check_permission.side_effect = _PermissionError("no")
+    comment.insert.reset_mock()
+    mock_frappe.get_doc.side_effect = [deal, comment]
+    assert crm_api.add_note("deal", "OPP-001", "Called back")["ok"] is False
+    comment.insert.assert_not_called()
+
+
+@patch("bude_api.api.sales_crm.frappe")
+def test_won_deal_keeps_its_stage_when_erpnext_has_no_converted_stage(mock_frappe):
+    _grant(mock_frappe)
+    mock_frappe.get_list.return_value = []
+    mock_frappe.db.exists.side_effect = lambda doctype, name=None: doctype != "Sales Stage"
+    deal = MagicMock(sales_stage="Prospecting", status="Open")
+    mock_frappe.get_doc.return_value = deal
+
+    assert crm_api.close_deal("OPP-001", "won", customer="CUST-1")["ok"] is True
+    assert deal.status == "Converted"
+    assert deal.sales_stage == "Prospecting"
+
+
+@patch("bude_api.api.sales_crm.frappe")
+def test_timeline_comments_need_read_permission_on_the_record(mock_frappe):
+    _grant(mock_frappe)
+    mock_frappe.get_list.return_value = []
+    mock_frappe.get_all.return_value = [{"name": "C-1", "content": "Hi", "creation": "2026-12-01"}]
+    assert crm_api.timeline("deal", "OPP-001")["data"]["timeline"][0]["name"] == "C-1"
+
+    mock_frappe.has_permission.return_value = False
+    assert crm_api.timeline("deal", "OPP-001")["data"]["timeline"] == []

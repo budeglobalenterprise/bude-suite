@@ -74,7 +74,10 @@ class ErpnextCrmProvider(CrmProvider):
             "title": row.get("title") or row.get("customer_name") or row.get("party_name") or row.get("name") or "",
             "organization": row.get("customer_name") or row.get("party_name") or "",
             "status": row.get("status") or "Open",
-            "stage": row.get("sales_stage") or row.get("status") or "Open",
+            # A closed deal keeps its last sales stage in ERPNext, so status wins.
+            "stage": row.get("status")
+            if row.get("status") in {"Converted", "Lost", "Closed"}
+            else row.get("sales_stage") or row.get("status") or "Open",
             "owner": row.get("opportunity_owner") or row.get("owner") or "",
             "owner_name": self.full_name(row.get("opportunity_owner") or row.get("owner") or ""),
             "value": amount,

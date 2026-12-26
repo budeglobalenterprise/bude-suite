@@ -553,6 +553,8 @@ class SalesCrmService:
             if data.get("lost_reason"):
                 doc.lost_reason = data["lost_reason"]
                 doc.lost_notes = data.get("lost_notes") or ""
+                if provider.config.key == "erpnext":
+                    doc.order_lost_reason = "\n".join(filter(None, [data["lost_reason"], data.get("lost_notes")]))
             doc.save(ignore_permissions=False)
             return {"deal": provider.normalize_deal(_doc_dict(doc, provider.deal_fields()))}
 
@@ -585,9 +587,11 @@ class SalesCrmService:
             if isinstance(linked_customer, dict):
                 return linked_customer
         stage = ("Won" if outcome == "won" else "Lost") if provider.config.key == "frappe_crm" else ("Converted" if outcome == "won" else "Lost")
+        # ERPNext has no "Converted" or "Lost" Sales Stage by default; status says it.
+        known_stage = provider.config.key == "frappe_crm" or self._safe_exists("Sales Stage", stage)
         result = self.update_deal(
             deal,
-            {"stage": stage, "status": stage, "lost_reason": reason, "lost_notes": notes},
+            {"stage": stage if known_stage else None, "status": stage, "lost_reason": reason, "lost_notes": notes},
             client_request_id=client_request_id,
         )
         if result.get("ok") and linked_customer:
@@ -1386,13 +1390,18 @@ class SalesCrmService:
         for activity_doctype, activity_type, ref_type, ref_name, fields in specs:
             if not self._doctype_exists(activity_doctype):
                 continue
-            for row in self._safe_list(
-                activity_doctype,
-                fields,
-                filters=[[ref_type, "=", doctype], [ref_name, "=", name]],
-                order_by="creation desc",
-                limit=limit,
-            ):
+            rows = (
+                self._comment_rows(doctype, name, fields, limit)
+                if activity_doctype == "Comment"
+                else self._safe_list(
+                    activity_doctype,
+                    fields,
+                    filters=[[ref_type, "=", doctype], [ref_name, "=", name]],
+                    order_by="creation desc",
+                    limit=limit,
+                )
+            )
+            for row in rows:
                 activities.append(
                     {
                         "name": row.get("name") or "",
@@ -1455,6 +1464,28 @@ class SalesCrmService:
         activities.sort(key=lambda row: row.get("created") or "", reverse=True)
         return activities[:limit]
 
+    def _comment_rows(self, doctype, name, fields, limit) -> list[dict]:
+        """Comments on a record the user can read; only admins may list Comment itself."""
+        try:
+            if not self.frappe.has_permission(doctype, ptype="read", doc=name):
+                return []
+            return [
+                dict(row)
+                for row in self.frappe.get_all(
+                    "Comment",
+                    filters=[
+                        ["reference_doctype", "=", doctype],
+                        ["reference_name", "=", name],
+                        ["comment_type", "=", "Comment"],
+                    ],
+                    fields=fields,
+                    order_by="creation desc",
+                    limit_page_length=limit,
+                )
+            ]
+        except Exception:
+            return []
+
     def _insert_note(self, provider, kind, name, content, title=None, *, ignore_permissions=False) -> dict:
         if provider.config.key == "frappe_crm":
             values = {
@@ -1472,6 +1503,11 @@ class SalesCrmService:
                 "reference_doctype": provider.reference_doctype(kind),
                 "reference_name": name,
             }
+            if not ignore_permissions:
+                # Same rule as the ERPNext form: whoever can read the record may
+                # comment on it. Only System Managers may create a Comment directly.
+                self.frappe.get_doc(values["reference_doctype"], name).check_permission("read")
+                ignore_permissions = True
         doc = self.frappe.get_doc(values)
         doc.insert(ignore_permissions=ignore_permissions)
         return {"name": doc.name, "type": "note", "title": title or "Note", "content": content, "created": self._now()}

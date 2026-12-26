@@ -260,3 +260,24 @@ def test_a_count_that_matches_the_system_is_a_success(mock_frappe):
 
     assert result["ok"] is True, result
     assert result["data"]["no_change"] is True
+
+
+@patch("bude_api.api.stock.frappe")
+def test_new_serials_are_left_for_erpnext_to_create(mock_frappe):
+    # A Stock User may read Serial No but not create it.
+    from bude_api.services.inventory.stock_tracking import expand_stock_rows
+
+    mock_frappe.get_list.side_effect = lambda doctype, **kw: (
+        [{"item_code": "S", "has_serial_no": 1, "has_batch_no": 0}] if doctype == "Item" else []
+    )
+    rows = expand_stock_rows(
+        mock_frappe,
+        [{"item_code": "S", "qty": 2, "allocations": [{"qty": 2, "serial_nos": ["N-1", "N-2"]}]}],
+        warehouse="Stores - A",
+        flow="inbound",
+        allow_new_serials=True,
+        row_builder=lambda row, allocation: {"item_code": row["item_code"]},
+    )
+
+    assert rows[0]["serial_no"] == "N-1\nN-2"
+    mock_frappe.get_doc.assert_not_called()

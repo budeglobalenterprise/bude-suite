@@ -451,6 +451,8 @@ def test_apply_employee_advance_inserts_owned_request(mock_frappe):
     doc.get.return_value = "Draft"
     mock_frappe.get_doc.return_value = doc
 
+    mock_frappe.db.get_value.return_value = "INR"
+
     result = hr_api.apply_employee_advance(amount=1000, purpose="Travel")
 
     assert result["ok"] is True
@@ -458,6 +460,7 @@ def test_apply_employee_advance_inserts_owned_request(mock_frappe):
     assert payload["doctype"] == "Employee Advance"
     assert payload["employee"] == "EMP-001"
     assert payload["advance_amount"] == 1000
+    assert (payload["currency"], payload["exchange_rate"]) == ("INR", 1)
 
 
 @patch("bude_api.api.hr.frappe")
@@ -2120,3 +2123,38 @@ def test_profile_leave_blocks_honor_department_and_user_allow_list(mock_frappe):
     assert ["parent", "in", ["Operations Freeze"]] in block_call.kwargs[
         "filters"
     ]
+
+
+def _approvers(mock_frappe, values):
+    def get_value(doctype, name, field):
+        key = name["parent"] if isinstance(name, dict) else name
+        return values.get((doctype, key, field))
+
+    mock_frappe.db.get_value.side_effect = get_value
+
+
+@patch("bude_api.api.hr.frappe")
+def test_expense_claim_goes_to_the_employee_or_department_approver(mock_frappe):
+    _wire(mock_frappe)
+    mock_frappe.get_list.return_value = [_employee()]
+    department = {
+        ("Department", "Operations", "parent_department"): "All Departments",
+        ("Department Approver", "All Departments", "approver"): "head@example.com",
+    }
+    _approvers(mock_frappe, department)
+    assert hr_api.submit_expense_claim("Travel", 100)["ok"] is True
+    assert mock_frappe.get_doc.call_args.args[0]["expense_approver"] == "head@example.com"
+
+    _approvers(mock_frappe, {**department, ("Employee", "EMP-001", "expense_approver"): "boss@example.com"})
+    assert hr_api.submit_expense_claim("Travel", 100)["ok"] is True
+    assert mock_frappe.get_doc.call_args.args[0]["expense_approver"] == "boss@example.com"
+
+
+@patch("bude_api.api.hr.frappe")
+def test_expense_claim_without_any_approver_is_refused(mock_frappe):
+    _wire(mock_frappe)
+    mock_frappe.get_list.return_value = [_employee()]
+    _approvers(mock_frappe, {})
+
+    assert hr_api.submit_expense_claim("Travel", 100)["code"] == "HR_APPROVER_MISSING"
+    mock_frappe.get_doc.assert_not_called()

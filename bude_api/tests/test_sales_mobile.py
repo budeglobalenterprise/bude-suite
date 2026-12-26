@@ -659,6 +659,8 @@ def test_record_payment_maps_to_standard_payment_entry(mock_frappe):
     doc.docstatus = 1
     mock_frappe.get_doc.return_value = doc
 
+    mock_frappe.db.get_value.return_value = "Cash - A"
+
     result = sales_api.record_payment(
         customer="CUST-001",
         amount="125.50",
@@ -675,6 +677,7 @@ def test_record_payment_maps_to_standard_payment_entry(mock_frappe):
     assert payload["payment_type"] == "Receive"
     assert payload["party"] == "CUST-001"
     assert payload["paid_amount"] == 125.5
+    assert payload["paid_to"] == "Cash - A"
     assert payload["references"][0]["reference_name"] == "SINV-001"
     doc.insert.assert_called_once_with(ignore_permissions=False)
     doc.submit.assert_called_once()
@@ -1188,3 +1191,14 @@ def test_preview_prices_like_a_saved_order(mock_frappe):
     assert result["data"]["grand_total"] == 20
     assert mock_frappe.new_doc.call_args.args == ("Sales Order",)
     assert mock_frappe.new_doc.call_args.kwargs["selling_price_list"] == "Wholesale Prices"
+
+
+@patch("bude_api.api.sales_mobile.frappe")
+def test_record_payment_explains_a_mode_without_an_account(mock_frappe):
+    _grant_sales_role(mock_frappe, roles=["Accounts User"])
+    mock_frappe.db.get_value.return_value = None
+
+    result = sales_api.record_payment("CUST-001", 10, "UPI", company="Company A")
+
+    assert result["code"] == "VALIDATION_PAYMENT_ACCOUNT"
+    mock_frappe.get_doc.assert_not_called()

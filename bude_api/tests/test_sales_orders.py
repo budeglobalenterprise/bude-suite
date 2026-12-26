@@ -108,6 +108,16 @@ def test_list_open_filters_and_returns_pending_summary(mock_frappe):
     assert ["company", "=", "Company A"] in kwargs["filters"]
     assert kwargs["limit_start"] == 20
     assert kwargs["limit_page_length"] == 10
+    assert ["per_delivered", "<", 100] in kwargs["filters"]
+
+
+@patch("bude_api.api.sales_orders.frappe")
+def test_list_open_never_returns_a_short_page(mock_frappe):
+    # The app stops loading when a page has fewer rows than it asked for.
+    delivered = [{**_so_lines()[0], "delivered_qty": 5}]
+    mock_frappe.get_list.side_effect = _get_list_side_effect(delivered)
+
+    assert len(so_api.list_open(limit=1)["data"]) == 1
 
 
 @patch("bude_api.api.sales_orders.frappe")

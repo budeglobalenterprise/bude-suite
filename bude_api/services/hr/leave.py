@@ -194,7 +194,7 @@ def apply_leave(
     try:
         is_half_day = _as_bool(half_day)
         leave_approver = (
-            frappe.db.get_value("Employee", employee["name"], "leave_approver")
+            _approver_for(employee, "leave")
             or frappe.db.get_value("Employee", employee["name"], "expense_approver")
             or "Administrator"
         )

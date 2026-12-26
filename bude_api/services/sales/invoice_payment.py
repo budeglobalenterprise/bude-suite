@@ -1,6 +1,7 @@
 """Grouped sales.legacy endpoints: invoice_payment."""
 
 from ._legacy_shared import *  # noqa: F401,F403
+from ._payment_defaults import complete_payment
 
 def create_invoice(
     customer: str,
@@ -90,4 +91,7 @@ def record_payment(
     }
     if company:
         doc_data["company"] = company
+    error = complete_payment(frappe, doc_data)
+    if error:
+        return error
     return _insert_and_submit(doc_data)
