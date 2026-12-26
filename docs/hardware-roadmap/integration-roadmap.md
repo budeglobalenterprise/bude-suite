@@ -40,7 +40,7 @@ Replacing a stub with a real impl is a self-contained per-vendor task — see "I
 Implemented:
 
 - Public Chainway SDK archives cached in `vendor_sdk_cache/chainway/`.
-- `DeviceAPI_ver20251103_release.aar` copied into `mobile-app/flutter_app/android/app/libs/`.
+- `DeviceAPI_ver20251103_release.aar` copied into the separate mobile app repository, which is not in this repository, under `mobile-app/flutter_app/android/app/libs/`.
 - Android Gradle app dependency configured for local `.aar` / `.jar` files.
 - `ChainwayHardwarePlugin` registers method/event channels for barcode and UHF RFID.
 - `ChainwayBarcodeAdapter` now calls the native `Barcode2D` SDK.
@@ -57,7 +57,7 @@ Pending before marking complete:
 
 ## ERP abstraction
 
-`backend/bude_api/services/erpnext_client.py` is the first implementation of an `ErpClient` interface. When SAP B1, Zoho, NetSuite, or Dynamics 365 connectors are added, they will live alongside `erpnext_client.py` and conform to the same interface. The mobile client stays unchanged.
+`bude_api/services/erpnext_client.py` is the first implementation of an `ErpClient` interface. When SAP B1, Zoho, NetSuite, or Dynamics 365 connectors are added, they will live alongside `erpnext_client.py` and conform to the same interface. The mobile client stays unchanged.
 
 ## Out of scope (Phase 1)
 
