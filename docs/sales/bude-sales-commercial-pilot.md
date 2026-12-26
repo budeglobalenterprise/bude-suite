@@ -39,7 +39,7 @@ field activity—not a generic replacement for every CRM.
 3. Generate different long random values for `bude_sales_intake_secret` and
    `bude_sales_quote_response_secret`.
 4. Configure the default owner, visit accuracy/geofence, commission rate, and
-   plan/entitlement fields described in `backend/bude_api/README.md`.
+   plan/entitlement fields described in the repository `README.md`.
 5. Run migrations, restart workers and scheduler, then open **Setup doctor** as
    a System Manager and clear every required failure.
 6. Configure email, Firebase push, Meta, WhatsApp, and telephony only when the
