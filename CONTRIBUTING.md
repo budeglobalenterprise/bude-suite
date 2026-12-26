@@ -2,6 +2,8 @@
 
 Thanks for helping. Bug reports, setup feedback, documentation fixes and code are all welcome.
 
+Questions before you start? [Join the Bude Suite community on WhatsApp](https://chat.whatsapp.com/KzGshLXYeaM9elVDAH1GaO).
+
 ## What you can work on
 
 This repository contains the backend, `bude_api`, a Frappe app for ERPNext. The source of the four Flutter apps is not public, so app changes can't be made here. You can still report app bugs and request app features in [Issues](https://github.com/BUDEGlobalEnterprise/bude-suite/issues).

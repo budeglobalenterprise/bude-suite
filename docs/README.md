@@ -1,5 +1,7 @@
 # Documentation
 
+[Join the Bude Suite community on WhatsApp](https://chat.whatsapp.com/KzGshLXYeaM9elVDAH1GaO) for setup help and questions.
+
 | Section | Purpose |
 |---|---|
 | [PRODUCT.md](PRODUCT.md) | Full product showcase — all four apps, demo script, training labs |

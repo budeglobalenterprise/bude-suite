@@ -1,6 +1,8 @@
 # Bude RFID Inventory
 ## Product Showcase & Operator Guide
 
+**[Join the Bude Suite community on WhatsApp](https://chat.whatsapp.com/KzGshLXYeaM9elVDAH1GaO)**
+
 > **Audience:** warehouse managers, inventory operators, IT administrators, and sales engineers.
 > **Format:** read top-to-bottom for a demo script, or jump to a module section for hands-on training.
 > Every feature described here reflects the current state of `main`.
