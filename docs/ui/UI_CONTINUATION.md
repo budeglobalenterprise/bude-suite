@@ -67,3 +67,27 @@ and payment actions. Do not replace them with hard-coded mock data.
   and Android minimum tap targets.
 - Every app-local `AppCard`/`AppListItem` copy has the same narrow RTL,
   large-text, dark-mode, and tap-target contract.
+- Search fields expose a clear action with a localized semantic label.
+- Status is not color-only: chips pair color with an icon and text.
+- Empty states show an icon, title, explanation, and a clear next action.
+- Primary actions stay reachable above the keyboard; sheets cap their height
+  and scroll their content.
+
+## What remains
+
+1. **Live visual QA:** run each app on a device or emulator against a real
+   Frappe bench. Inspect signed-in screens, not just the mock gallery, at
+   narrow, standard, and tablet widths in light and dark mode.
+2. **Backend screenshot QA:** open Desk and the branded web page with rebuilt
+   assets. Confirm the Bude mark, typography, focus ring, tables, dialogs, and
+   dark mode in an actual browser.
+3. **Release QA:** verify launcher icons and splash screens on Android and iOS;
+   the shared design rules and exact logo assets are in
+   `shared/branding/DESIGN_SYSTEM.md` (mobile app repository, see the note
+   under "Current UI foundation").
+4. **Copy consistency:** when changing a label, update the English and Hindi
+   ARB files together in every affected Flutter app, then regenerate
+   localizations.
+5. **Documentation:** refresh `docs/screenshots/` and the corresponding app
+   READMEs only after the live visual QA above, so published images match the
+   signed-in product.
