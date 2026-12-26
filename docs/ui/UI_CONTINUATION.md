@@ -7,15 +7,15 @@ Last updated: 2026-08-12
 1. Pull the latest `main` branch and confirm the Bude UI checkpoint is present.
 2. Do not replace the Frappe theme files or hook entries. Extend them through the
    existing variables and component rules:
-   - `backend/bude_api/bude_api/public/css/bude_theme.css`
-   - `backend/bude_api/bude_api/public/css/bude_web_theme.css`
-   - `backend/bude_api/bude_api/hooks.py`
+   - `bude_api/public/css/bude_theme.css`
+   - `bude_api/public/css/bude_web_theme.css`
+   - `bude_api/hooks.py`
 3. Run the backend branding and health tests before and after backend UI work:
 
    ```bash
-   backend/bude_api/.venv/bin/pytest -q \
-     backend/bude_api/bude_api/tests/test_branding.py \
-     backend/bude_api/bude_api/tests/test_health.py
+   .venv/bin/pytest -q \
+     bude_api/tests/test_branding.py \
+     bude_api/tests/test_health.py
    ```
 
 4. On a Frappe bench, rebuild assets and clear the cache after CSS changes:
@@ -26,6 +26,10 @@ Last updated: 2026-08-12
    ```
 
 ## Current UI foundation
+
+Paths below that start with `mobile-app/` or `shared/` are in the separate mobile
+app repository. Those folders do not exist in this repository, which holds the
+`bude_api` backend and its docs.
 
 - Company name: **Bude Global Enterprises**.
 - Shared Flutter layout primitives live in
@@ -63,38 +67,3 @@ and payment actions. Do not replace them with hard-coded mock data.
   and Android minimum tap targets.
 - Every app-local `AppCard`/`AppListItem` copy has the same narrow RTL,
   large-text, dark-mode, and tap-target contract.
-- Representative production screens cover the same matrix in Inventory
-  analytics, HR settings, Sales customer 360, and Helpdesk setup health.
-- Metric and quick-action grids grow with text scale; card title actions stack
-  when narrow; HR preference controls and Sales customer actions/metadata adapt
-  without horizontal overflow.
-- Shared metric and quick-action cards expose enabled-button semantics when
-  interactive; quick actions have a keyboard focus-order regression test.
-- Tappable app-local cards expose the same enabled-button role in every app;
-  `AppListItem` semantics are guarded through the underlying `ListTile`.
-- Confirmation dialogs in HR, Sales, and Helpdesk guard Cancel-to-Confirm Tab
-  order, closed-loop focus containment, accessible labels, and button roles.
-- Inventory scan exception controls guard segmented selected-state semantics,
-  the full seven-step modal Tab cycle, and Save/final-use submission actions.
-
-## Recommended next round
-
-1. Compare real-device phone and tablet captures with `mobile-app/screenshots/`.
-2. Extend screen-reader coverage to quantity controls, validation/live-region
-   announcements, sortable tables, and compound list-row actions.
-3. Add stable light/dark visual snapshots for one representative screen per
-   app after device comparison signs off the spacing.
-4. Keep controls functional and fed by repositories; use fixture names only in
-   screenshot generation and tests.
-
-## Validation at this checkpoint
-
-- Backend branding and health tests: 8 passed.
-- Changed Dart sources: delimiter/static structure check passed.
-- Frappe CSS: balanced rules check passed.
-- Git whitespace check: passed.
-- Flutter analysis: no issues in the shared access-control package, Inventory,
-  Sales, Helpdesk, or HR.
-- Flutter tests: 766 passed across access control (21), Inventory (407), Sales
-  (54), Helpdesk (118), and HR (166). Use `flutter test --concurrency=2` on
-  memory-constrained Windows hosts.
