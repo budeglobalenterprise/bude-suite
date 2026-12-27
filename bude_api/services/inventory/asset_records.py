@@ -98,7 +98,8 @@ def get_asset(name: str) -> dict:
         "custodian_name": custodian_name,
         "purchase_date": str(doc.get("purchase_date") or ""),
         "available_for_use_date": str(doc.get("available_for_use_date") or ""),
-        "gross_purchase_amount": doc.get("gross_purchase_amount"),
+        # v16 renamed it to net_purchase_amount.
+        "gross_purchase_amount": doc.get("gross_purchase_amount") or doc.get("net_purchase_amount"),
         "value_after_depreciation": doc.get("value_after_depreciation"),
         "maintenance_required": doc.get("maintenance_required"),
         "bude_epc": doc.get("bude_epc"),

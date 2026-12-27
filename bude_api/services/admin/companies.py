@@ -36,4 +36,7 @@ def list_companies(limit: int = 50) -> dict:
         order_by="creation asc",
         limit=limit,
     )
+    default = frappe.defaults.get_user_default("Company")
+    for company in companies:
+        company["is_default"] = company["name"] == default
     return success(companies)

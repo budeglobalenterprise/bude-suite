@@ -820,7 +820,7 @@ def test_customer_ticket_context_is_agent_only_and_summarized(mock_frappe):
                 **_ticket(),
                 "name": "HD-0002",
                 "status": "Open",
-                "priority": "High",
+                "priority": "Urgent",
             },
             {
                 **_ticket(),

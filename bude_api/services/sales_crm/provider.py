@@ -7,6 +7,8 @@ from dataclasses import dataclass
 from datetime import date, datetime
 from typing import Any
 
+from ..common.fields import STANDARD_COLUMNS
+
 
 @dataclass(frozen=True)
 class ProviderConfig:
@@ -71,7 +73,7 @@ class CrmProvider(ABC):
             meta = self.frappe.get_meta(doctype)
             has_field = getattr(meta, "has_field", None)
             if callable(has_field):
-                return [field for field in fields if field == "name" or has_field(field)]
+                return [field for field in fields if field in STANDARD_COLUMNS or has_field(field)]
         except Exception:
             pass
         return fields
@@ -89,7 +91,7 @@ class CrmProvider(ABC):
             "notes",
             "custom_fields",
         }
-        allowed = set(self.existing_fields(doctype, list(payload)))
+        allowed = set(self.existing_fields(doctype, list(payload))) - STANDARD_COLUMNS
         result = {
             key: value
             for key, value in payload.items()
@@ -97,7 +99,7 @@ class CrmProvider(ABC):
         }
         custom = payload.get("custom_fields")
         if isinstance(custom, dict):
-            custom_allowed = set(self.existing_fields(doctype, list(custom)))
+            custom_allowed = set(self.existing_fields(doctype, list(custom))) - STANDARD_COLUMNS
             result.update(
                 {
                     key: value

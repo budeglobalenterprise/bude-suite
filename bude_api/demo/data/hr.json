@@ -1,0 +1,934 @@
+{
+  "employees": [
+    {
+      "id": "EMP-04",
+      "first_name": "Karthikeyan",
+      "last_name": "Sundaram",
+      "department": "Operations",
+      "designation": "Packing Supervisor",
+      "reports_to": "DEMO",
+      "joined_day": -740,
+      "phone": "+91 00000 02104",
+      "email": "karthikeyan.s@budeglobal.example.com"
+    },
+    {
+      "id": "EMP-05",
+      "first_name": "Sreelakshmi",
+      "last_name": "Menon",
+      "department": "Quality",
+      "designation": "Quality Inspector",
+      "reports_to": "DEMO",
+      "joined_day": -560,
+      "phone": "+91 00000 02105",
+      "email": "sreelakshmi.m@budeglobal.example.com"
+    },
+    {
+      "id": "EMP-06",
+      "first_name": "Nikhil",
+      "last_name": "Deshmukh",
+      "department": "Sales",
+      "designation": "Inside Sales Associate",
+      "reports_to": "MANAGER",
+      "joined_day": -410,
+      "phone": "+91 00000 02106",
+      "email": "nikhil.d@budeglobal.example.com"
+    },
+    {
+      "id": "EMP-07",
+      "first_name": "Zoya",
+      "last_name": "Khan",
+      "department": "Accounts",
+      "designation": "Billing Executive",
+      "reports_to": "MANAGER",
+      "joined_day": -305,
+      "phone": "+91 00000 02107",
+      "email": "zoya.k@budeglobal.example.com"
+    },
+    {
+      "id": "EMP-08",
+      "first_name": "Rohan",
+      "last_name": "Varghese",
+      "department": "Dispatch",
+      "designation": "Dispatch Coordinator",
+      "reports_to": "DEMO",
+      "joined_day": -18,
+      "phone": "+91 00000 02108",
+      "email": "rohan.v@budeglobal.example.com"
+    },
+    {
+      "id": "EMP-09",
+      "first_name": "Bhavana",
+      "last_name": "Goud",
+      "department": "Support",
+      "designation": "Support Associate",
+      "reports_to": "DEMO",
+      "joined_day": -9,
+      "phone": "+91 00000 02109",
+      "email": "bhavana.g@budeglobal.example.com"
+    }
+  ],
+  "profiles": [
+    {
+      "employee": "DEMO",
+      "education": [
+        {
+          "school": "Noyyal College of Technology, Coimbatore",
+          "qualification": "B.E. Production Engineering",
+          "year_offset": -9
+        },
+        {
+          "school": "Marudhamalai College of Commerce, Coimbatore",
+          "qualification": "PG Diploma in Supply Chain",
+          "year_offset": -6
+        }
+      ],
+      "past_jobs": [
+        {
+          "company": "Nilambur Logistics Park",
+          "designation": "Shift Supervisor",
+          "years": 3
+        },
+        {
+          "company": "Kovai Fasteners Pvt Ltd",
+          "designation": "Stores Officer",
+          "years": 2
+        }
+      ],
+      "skills": [
+        { "skill": "Warehouse Operations", "rating_1_to_5": 5 },
+        { "skill": "Cycle Counting", "rating_1_to_5": 5 },
+        { "skill": "Barcode and RFID Setup", "rating_1_to_5": 4 },
+        { "skill": "Vendor Coordination", "rating_1_to_5": 4 }
+      ],
+      "emergency_contact": {
+        "name": "Saraswathi Natarajan",
+        "relation": "Mother",
+        "phone": "+91 00000 03101"
+      }
+    },
+    {
+      "employee": "MANAGER",
+      "education": [
+        {
+          "school": "Siruvani School of Business, Coimbatore",
+          "qualification": "MBA Operations Management",
+          "year_offset": -13
+        },
+        {
+          "school": "Siruvani College of Technology, Coimbatore",
+          "qualification": "B.E. Mechanical Engineering",
+          "year_offset": -16
+        }
+      ],
+      "past_jobs": [
+        {
+          "company": "Southern Precision Tools",
+          "designation": "Materials Manager",
+          "years": 5
+        },
+        {
+          "company": "Palakkad Freight Hub",
+          "designation": "Operations Lead",
+          "years": 4
+        }
+      ],
+      "skills": [
+        { "skill": "Inventory Planning", "rating_1_to_5": 5 },
+        { "skill": "Team Leadership", "rating_1_to_5": 5 },
+        { "skill": "SLA Management", "rating_1_to_5": 4 },
+        { "skill": "Budget Control", "rating_1_to_5": 4 }
+      ],
+      "emergency_contact": {
+        "name": "Raghavan Pillai",
+        "relation": "Spouse",
+        "phone": "+91 00000 03102"
+      }
+    },
+    {
+      "employee": "EMP-01",
+      "education": [
+        {
+          "school": "Velliangiri Polytechnic, Coimbatore",
+          "qualification": "Diploma in Mechanical Engineering",
+          "year_offset": -8
+        }
+      ],
+      "past_jobs": [
+        {
+          "company": "Pollachi Packaging House",
+          "designation": "Store Assistant",
+          "years": 3
+        }
+      ],
+      "skills": [
+        { "skill": "Goods Receipt", "rating_1_to_5": 5 },
+        { "skill": "Forklift Safety", "rating_1_to_5": 4 },
+        { "skill": "Bin Allocation", "rating_1_to_5": 4 }
+      ],
+      "emergency_contact": {
+        "name": "Lakshmi Kumar",
+        "relation": "Spouse",
+        "phone": "+91 00000 03103"
+      }
+    },
+    {
+      "employee": "EMP-02",
+      "education": [
+        {
+          "school": "Noyyal Institute for Women, Coimbatore",
+          "qualification": "B.Com Professional Accounting",
+          "year_offset": -7
+        }
+      ],
+      "past_jobs": [
+        {
+          "company": "Tiruppur Apparel Trims",
+          "designation": "Sales Coordinator",
+          "years": 2
+        }
+      ],
+      "skills": [
+        { "skill": "Key Account Follow-up", "rating_1_to_5": 5 },
+        { "skill": "Quotation Preparation", "rating_1_to_5": 4 },
+        { "skill": "Negotiation", "rating_1_to_5": 4 }
+      ],
+      "emergency_contact": {
+        "name": "Shankar Balasubramanian",
+        "relation": "Father",
+        "phone": "+91 00000 03104"
+      }
+    },
+    {
+      "employee": "EMP-03",
+      "education": [
+        {
+          "school": "Anamalai Hills College of Engineering, Coimbatore",
+          "qualification": "B.E. Electronics and Communication",
+          "year_offset": -6
+        }
+      ],
+      "past_jobs": [
+        {
+          "company": "Crescent Data Devices",
+          "designation": "Field Technician",
+          "years": 2
+        }
+      ],
+      "skills": [
+        { "skill": "Thermal Printer Repair", "rating_1_to_5": 5 },
+        { "skill": "Handheld Diagnostics", "rating_1_to_5": 4 },
+        { "skill": "Ticket Triage", "rating_1_to_5": 4 }
+      ],
+      "emergency_contact": {
+        "name": "Ayesha Begum",
+        "relation": "Mother",
+        "phone": "+91 00000 03105"
+      }
+    },
+    {
+      "employee": "EMP-04",
+      "education": [
+        {
+          "school": "Bhavani River Polytechnic, Perundurai",
+          "qualification": "Diploma in Industrial Engineering",
+          "year_offset": -10
+        }
+      ],
+      "past_jobs": [
+        {
+          "company": "Erode Kraft Mills",
+          "designation": "Line Supervisor",
+          "years": 4
+        }
+      ],
+      "skills": [
+        { "skill": "Export Palletizing", "rating_1_to_5": 5 },
+        { "skill": "Shift Roster Planning", "rating_1_to_5": 4 },
+        { "skill": "Damage Reduction", "rating_1_to_5": 4 }
+      ],
+      "emergency_contact": {
+        "name": "Revathi Sundaram",
+        "relation": "Spouse",
+        "phone": "+91 00000 03106"
+      }
+    },
+    {
+      "employee": "EMP-05",
+      "education": [
+        {
+          "school": "Vembanad College of Science, Kochi",
+          "qualification": "B.Sc Polymer Chemistry",
+          "year_offset": -7
+        }
+      ],
+      "past_jobs": [
+        {
+          "company": "Aluva Flexible Films",
+          "designation": "QC Analyst",
+          "years": 2
+        }
+      ],
+      "skills": [
+        { "skill": "Incoming Inspection", "rating_1_to_5": 5 },
+        { "skill": "Batch Traceability", "rating_1_to_5": 4 },
+        { "skill": "Rejection Reporting", "rating_1_to_5": 4 }
+      ],
+      "emergency_contact": {
+        "name": "Gopinath Menon",
+        "relation": "Father",
+        "phone": "+91 00000 03107"
+      }
+    },
+    {
+      "employee": "EMP-06",
+      "education": [
+        {
+          "school": "Mutha Valley College of Commerce, Pune",
+          "qualification": "BBA Marketing",
+          "year_offset": -5
+        }
+      ],
+      "past_jobs": [
+        {
+          "company": "Deccan Industrial Mart",
+          "designation": "Tele-sales Executive",
+          "years": 2
+        }
+      ],
+      "skills": [
+        { "skill": "Lead Qualification", "rating_1_to_5": 4 },
+        { "skill": "CRM Hygiene", "rating_1_to_5": 3 },
+        { "skill": "Cold Outreach", "rating_1_to_5": 4 }
+      ],
+      "emergency_contact": {
+        "name": "Prakash Deshmukh",
+        "relation": "Father",
+        "phone": "+91 00000 03108"
+      }
+    },
+    {
+      "employee": "EMP-07",
+      "education": [
+        {
+          "school": "Golden Rock College of Arts, Hyderabad",
+          "qualification": "M.Com Finance",
+          "year_offset": -4
+        }
+      ],
+      "past_jobs": [
+        {
+          "company": "Charminar Packaging Traders",
+          "designation": "Accounts Assistant",
+          "years": 2
+        }
+      ],
+      "skills": [
+        { "skill": "GST Invoicing", "rating_1_to_5": 5 },
+        { "skill": "Receivables Reconciliation", "rating_1_to_5": 4 },
+        { "skill": "Credit Note Handling", "rating_1_to_5": 4 }
+      ],
+      "emergency_contact": {
+        "name": "Salman Khan",
+        "relation": "Brother",
+        "phone": "+91 00000 03109"
+      }
+    },
+    {
+      "employee": "EMP-08",
+      "education": [
+        {
+          "school": "Korapuzha Arts College, Kozhikode",
+          "qualification": "B.Sc Computer Science",
+          "year_offset": -3
+        }
+      ],
+      "past_jobs": [
+        {
+          "company": "Calicut Parcel Movers",
+          "designation": "Dispatch Clerk",
+          "years": 1
+        }
+      ],
+      "skills": [
+        { "skill": "Carrier Manifests", "rating_1_to_5": 4 },
+        { "skill": "Route Scheduling", "rating_1_to_5": 3 },
+        { "skill": "Handheld Scanning", "rating_1_to_5": 3 }
+      ],
+      "emergency_contact": {
+        "name": "Mathew Varghese",
+        "relation": "Father",
+        "phone": "+91 00000 03110"
+      }
+    },
+    {
+      "employee": "EMP-09",
+      "education": [
+        {
+          "school": "Musi Valley College of Engineering, Hyderabad",
+          "qualification": "B.Tech Information Technology",
+          "year_offset": -2
+        }
+      ],
+      "past_jobs": [],
+      "skills": [
+        { "skill": "Customer Communication", "rating_1_to_5": 4 },
+        { "skill": "Mobile App Troubleshooting", "rating_1_to_5": 3 },
+        { "skill": "Documentation", "rating_1_to_5": 4 }
+      ],
+      "emergency_contact": {
+        "name": "Venkat Goud",
+        "relation": "Father",
+        "phone": "+91 00000 03111"
+      }
+    }
+  ],
+  "appraisals": [
+    {
+      "id": "APR-01",
+      "employee": "DEMO",
+      "start_day": -185,
+      "end_day": -95,
+      "score_1_to_5": 4.3,
+      "feedback": "Cycle count accuracy stayed above 98 percent across both main bays. Handled the peak dispatch rush well; next cycle should tighten supplier escalation time for late cartons.",
+      "goals": [
+        { "goal": "Maintain stock count variance under 2 percent", "weight_percent": 40, "score_1_to_5": 4.5 },
+        { "goal": "Cut dock-to-bin put-away lag under 6 hours", "weight_percent": 35, "score_1_to_5": 4.2 },
+        { "goal": "Train new dispatch hires on handheld scanning", "weight_percent": 25, "score_1_to_5": 4.0 }
+      ]
+    },
+    {
+      "id": "APR-02",
+      "employee": "EMP-01",
+      "start_day": -185,
+      "end_day": -95,
+      "score_1_to_5": 4.0,
+      "feedback": "Reliable receiving discipline and clean rack labelling. Two missed shortage notes during busy evenings pushed down the documentation score.",
+      "goals": [
+        { "goal": "Log every incoming short receipt on the same shift", "weight_percent": 50, "score_1_to_5": 3.8 },
+        { "goal": "Zero forklift safety incidents in Stores", "weight_percent": 30, "score_1_to_5": 4.6 },
+        { "goal": "Keep reorder shelves clearly tagged", "weight_percent": 20, "score_1_to_5": 3.6 }
+      ]
+    },
+    {
+      "id": "APR-03",
+      "employee": "EMP-02",
+      "start_day": -185,
+      "end_day": -95,
+      "score_1_to_5": 4.4,
+      "feedback": "Strong conversion on repeat packaging accounts in Coimbatore and Tiruppur. Follow-up on overdue receivables needs tighter tracking.",
+      "goals": [
+        { "goal": "Grow repeat customer order value by 15 percent", "weight_percent": 45, "score_1_to_5": 4.7 },
+        { "goal": "Send revised quotations within 24 hours", "weight_percent": 30, "score_1_to_5": 4.4 },
+        { "goal": "Reduce 30-day overdue customer balance", "weight_percent": 25, "score_1_to_5": 3.8 }
+      ]
+    },
+    {
+      "id": "APR-04",
+      "employee": "EMP-03",
+      "start_day": -185,
+      "end_day": -95,
+      "score_1_to_5": 3.7,
+      "feedback": "Solid hardware troubleshooting on thermal printers and fixed readers. Several low-priority tickets stayed open past response targets without updates.",
+      "goals": [
+        { "goal": "Resolve 85 percent of printer incidents on first visit", "weight_percent": 40, "score_1_to_5": 4.2 },
+        { "goal": "Reply to new queue tickets within 2 hours", "weight_percent": 35, "score_1_to_5": 3.1 },
+        { "goal": "Publish two troubleshooting guides for common faults", "weight_percent": 25, "score_1_to_5": 3.8 }
+      ]
+    },
+    {
+      "id": "APR-05",
+      "employee": "EMP-04",
+      "start_day": -185,
+      "end_day": -95,
+      "score_1_to_5": 4.1,
+      "feedback": "Consistent pallet wrapping quality and fewer transit crush complaints. Shift handovers during absenteeism spikes need clearer notes.",
+      "goals": [
+        { "goal": "Keep transit damage claims under 1 percent", "weight_percent": 45, "score_1_to_5": 4.4 },
+        { "goal": "Complete end-of-shift packing checklist daily", "weight_percent": 30, "score_1_to_5": 3.7 },
+        { "goal": "Cross-train helpers on strapping machine upkeep", "weight_percent": 25, "score_1_to_5": 4.0 }
+      ]
+    },
+    {
+      "id": "APR-06",
+      "employee": "EMP-05",
+      "start_day": -185,
+      "end_day": -95,
+      "score_1_to_5": 4.2,
+      "feedback": "Caught three bad adhesive and desiccant lots before they reached customer lines. Keep expiry audits weekly for cold-chain labels.",
+      "goals": [
+        { "goal": "Inspect 100 percent of batch-tracked receipts within 4 hours", "weight_percent": 40, "score_1_to_5": 4.3 },
+        { "goal": "Flag expiring lots at least 30 days ahead", "weight_percent": 35, "score_1_to_5": 4.0 },
+        { "goal": "Maintain photo evidence for rejected supplier stock", "weight_percent": 25, "score_1_to_5": 4.3 }
+      ]
+    }
+  ],
+  "training_events": [
+    {
+      "id": "TRN-01",
+      "name": "UHF RFID Portal Tuning and Tag Placement",
+      "type": "Workshop",
+      "trainer": "Praveen Krishnan",
+      "location": "Coimbatore Dispatch Bay",
+      "start_day": -48,
+      "hours": 4,
+      "attendees": ["DEMO", "MANAGER", "EMP-01", "EMP-03"],
+      "summary": "Hands-on drill covering antenna tilt, power thresholds and liquid-metal carton tag placement to stop missed dock reads."
+    },
+    {
+      "id": "TRN-02",
+      "name": "Safe Forklift Aisles and Fire Response",
+      "type": "Seminar",
+      "trainer": "Selvamuthu Raj",
+      "location": "Stores Briefing Room",
+      "start_day": -26,
+      "hours": 2,
+      "attendees": ["DEMO", "EMP-01", "EMP-04", "EMP-05"],
+      "summary": "Refresher on blind-spot horns, battery charging ventilation, extinguisher classes and emergency muster points."
+    },
+    {
+      "id": "TRN-03",
+      "name": "GST E-Way Bill and Credit Note Compliance",
+      "type": "Internet",
+      "trainer": "Deepika Raman",
+      "location": "Online Video Session",
+      "start_day": -11,
+      "hours": 1.5,
+      "attendees": ["MANAGER", "EMP-02", "EMP-06", "EMP-07"],
+      "summary": "Practical walkthrough on handling partial returns, rate corrections and matching transporter slips before invoice submission."
+    },
+    {
+      "id": "TRN-04",
+      "name": "Cycle Count Discrepancy Root Cause Lab",
+      "type": "Workshop",
+      "trainer": "Meena Raghavan",
+      "location": "Operations Conference Room",
+      "start_day": 6,
+      "hours": 3,
+      "attendees": ["DEMO", "EMP-01", "EMP-04", "EMP-05", "EMP-08"],
+      "summary": "Reviewing recurring bin shortages, unlogged bench borrowing and split-pack scanning mistakes using recent count sheets."
+    },
+    {
+      "id": "TRN-05",
+      "name": "Thermal Printer Printhead Care and Calibration",
+      "type": "Workshop",
+      "trainer": "Farhan Ali",
+      "location": "Service Bench",
+      "start_day": 14,
+      "hours": 2.5,
+      "attendees": ["DEMO", "EMP-03", "EMP-08", "EMP-09"],
+      "summary": "Step-by-step cleaning, ribbon tracking adjustment, gap sensor calibration and quick swap procedures for spare rollers."
+    },
+    {
+      "id": "TRN-06",
+      "name": "Customer Escalation Handling on Ticket Queues",
+      "type": "Internet",
+      "trainer": "Anitha Joseph",
+      "location": "Online Video Session",
+      "start_day": 22,
+      "hours": 2,
+      "attendees": ["DEMO", "MANAGER", "EMP-02", "EMP-03", "EMP-09"],
+      "summary": "Short, empathetic updates for late shipments, clear handover notes and setting realistic resolution expectations."
+    }
+  ],
+  "onboarding": [
+    {
+      "id": "ONB-01",
+      "employee": "EMP-08",
+      "activities": [
+        { "task": "Issue high-visibility vest, gloves and ID badge", "due_day": -17, "done": true },
+        { "task": "Walk through Receiving Dock and Dispatch Bay zones", "due_day": -15, "done": true },
+        { "task": "Complete mobile app login and handheld pairing", "due_day": -12, "done": true },
+        { "task": "Shadow three morning carrier dispatch handovers", "due_day": -3, "done": false },
+        { "task": "Pass independent carton scan and manifest check", "due_day": 5, "done": false }
+      ]
+    },
+    {
+      "id": "ONB-02",
+      "employee": "EMP-09",
+      "activities": [
+        { "task": "Submit bank details and emergency contact sheet", "due_day": -8, "done": true },
+        { "task": "Set up helpdesk queue view and saved replies", "due_day": -6, "done": true },
+        { "task": "Review escalation rules for urgent printer faults", "due_day": 1, "done": false },
+        { "task": "Observe five customer ticket calls with Farhan", "due_day": 4, "done": false },
+        { "task": "Close ten guided tickets with manager review", "due_day": 10, "done": false }
+      ]
+    }
+  ],
+  "promotions": [
+    {
+      "id": "PRM-01",
+      "employee": "DEMO",
+      "day": -240,
+      "from_designation": "Senior Stores Coordinator",
+      "to_designation": "Operations Executive"
+    },
+    {
+      "id": "PRM-02",
+      "employee": "EMP-04",
+      "day": -190,
+      "from_designation": "Senior Packer",
+      "to_designation": "Packing Supervisor"
+    },
+    {
+      "id": "PRM-03",
+      "employee": "EMP-02",
+      "day": -120,
+      "from_designation": "Sales Coordinator",
+      "to_designation": "Sales Executive"
+    }
+  ],
+  "documents": [
+    {
+      "id": "DOC-01",
+      "employee": "DEMO",
+      "title": "Warehouse Safety and PPE Policy",
+      "kind": "Policy",
+      "body": "Steel-toe shoes and high-visibility vests are mandatory inside Stores, Receiving Dock and Dispatch Bay during loading hours. Report worn straps, leaking drums or blocked exit lanes immediately to the shift supervisor before resuming work."
+    },
+    {
+      "id": "DOC-02",
+      "employee": "DEMO",
+      "title": "Role Confirmation Letter",
+      "kind": "Letter",
+      "body": "This letter confirms your appointment as Operations Executive overseeing daily warehouse execution, cycle counts, dispatch coordination and frontline escalation checks across the Coimbatore facility."
+    },
+    {
+      "id": "DOC-03",
+      "employee": "DEMO",
+      "title": "UHF RFID Operations Certificate",
+      "kind": "Certificate",
+      "body": "Awarded on completion of practical training covering handheld reader range checks, portal antenna alignment, tag encoding standards and carton interference troubleshooting."
+    },
+    {
+      "id": "DOC-04",
+      "employee": "DEMO",
+      "title": "Expense Claim and Travel Policy",
+      "kind": "Policy",
+      "body": "Local taxi, toll and meal receipts for approved site visits must be uploaded within seven days of return. Claims without itemized bills or prior supervisor sign-off are returned for clarification before settlement."
+    },
+    {
+      "id": "DOC-05",
+      "employee": "DEMO",
+      "title": "Stock Quarantine and Expiry Procedure",
+      "kind": "Policy",
+      "body": "Expired adhesive, desiccant and seal batches must be tagged red and moved to the hold corner pending disposal approval. Never pick a lot within fifteen days of expiry without customer written acceptance."
+    },
+    {
+      "id": "DOC-06",
+      "employee": "MANAGER",
+      "title": "Delegation of Approval Authority",
+      "kind": "Letter",
+      "body": "Authorizes review and approval of departmental leave, shift changes, local expense claims and urgent purchase requisitions within standard operating limits for the Coimbatore distribution hub."
+    },
+    {
+      "id": "DOC-07",
+      "employee": "EMP-01",
+      "title": "Forklift Safety Clearance Certificate",
+      "kind": "Certificate",
+      "body": "Certified to operate the electric reach truck inside narrow pallet aisles after passing load-balance, horn-signal, battery-charge and pedestrian-clearance evaluations."
+    },
+    {
+      "id": "DOC-08",
+      "employee": "EMP-02",
+      "title": "Field Visit and Pricing Guideline",
+      "kind": "Policy",
+      "body": "Volume discounts above five percent require operations manager review before sending a formal quotation. Log visit outcomes and next follow-up reminders before end of day."
+    }
+  ],
+  "requests": [
+    {
+      "id": "REQ-01",
+      "employee": "DEMO",
+      "subject": "Replace cracked scanner screen guard",
+      "details": "Handheld unit assigned to Dispatch Bay has a chipped tempered glass guard after a pallet drop. Touch screen works but glare is heavy under bay lights.",
+      "day": -14,
+      "status": "Closed"
+    },
+    {
+      "id": "REQ-02",
+      "employee": "DEMO",
+      "subject": "Add extra packing bench lamp",
+      "details": "Corner bench near rack C has dim overhead lighting in late shifts, causing label misreads on dark cartons.",
+      "day": -9,
+      "status": "Open"
+    },
+    {
+      "id": "REQ-03",
+      "employee": "DEMO",
+      "subject": "Approve overtime meal coupon batch",
+      "details": "Four staff stayed two extra hours to clear the delayed knit export pickup. Requesting meal allowance release.",
+      "day": -5,
+      "status": "Closed"
+    },
+    {
+      "id": "REQ-04",
+      "employee": "DEMO",
+      "subject": "Update emergency phone record",
+      "details": "Family home line changed last week; please confirm the updated mobile number shows on the HR profile.",
+      "day": -3,
+      "status": "Open"
+    },
+    {
+      "id": "REQ-05",
+      "employee": "DEMO",
+      "subject": "Safety shoe replacement size 9",
+      "details": "Right sole edge split during forklift loading. Issuing pair from Stores once manager clears the request.",
+      "day": -1,
+      "status": "Open"
+    },
+    {
+      "id": "REQ-06",
+      "employee": "DEMO",
+      "subject": "Extend Wi-Fi repeater to Receiving Dock",
+      "details": "Handhelds lose sync behind the steel shutter while unloading rolls. Needs a wall-mounted repeater near pillar four.",
+      "day": -19,
+      "status": "Open"
+    },
+    {
+      "id": "REQ-07",
+      "employee": "EMP-01",
+      "subject": "Pallet jack wheel making grinding noise",
+      "details": "Rear load wheel on jack two sticks under heavy film coils. Needs bearing replacement before it marks the epoxy floor.",
+      "day": -7,
+      "status": "Open"
+    },
+    {
+      "id": "REQ-08",
+      "employee": "EMP-03",
+      "subject": "Order spare ribbon cores for service bench",
+      "details": "Out of empty take-up spindles when checking returned thermal printers. Four spares are enough for this quarter.",
+      "day": -12,
+      "status": "Closed"
+    },
+    {
+      "id": "REQ-09",
+      "employee": "MANAGER",
+      "subject": "Reserve conference room for cycle count review",
+      "details": "Need projector and whiteboard for half a day during the upcoming stock discrepancy workshop.",
+      "day": -4,
+      "status": "Closed"
+    },
+    {
+      "id": "REQ-10",
+      "employee": "MANAGER",
+      "subject": "Enable weekend gate pass notice",
+      "details": "Security asked for advance notice list whenever dispatch staff come in on holiday shifts.",
+      "day": -2,
+      "status": "Open"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "NTF-01",
+      "for": "DEMO",
+      "subject": "Leave request submitted by Karthikeyan needs review",
+      "day": 0,
+      "read": false,
+      "about": "Leave Application"
+    },
+    {
+      "id": "NTF-02",
+      "for": "DEMO",
+      "subject": "Expense claim from Sreelakshmi awaits approval",
+      "day": -1,
+      "read": false,
+      "about": "Expense Claim"
+    },
+    {
+      "id": "NTF-03",
+      "for": "DEMO",
+      "subject": "You are enrolled in Cycle Count Discrepancy Root Cause Lab",
+      "day": -2,
+      "read": false,
+      "about": "Training Event"
+    },
+    {
+      "id": "NTF-04",
+      "for": "DEMO",
+      "subject": "Missed morning check-out log corrected by operations",
+      "day": -3,
+      "read": true,
+      "about": "Attendance"
+    },
+    {
+      "id": "NTF-05",
+      "for": "DEMO",
+      "subject": "Shift change request from Rohan is waiting for action",
+      "day": -4,
+      "read": false,
+      "about": "Shift Assignment"
+    },
+    {
+      "id": "NTF-06",
+      "for": "DEMO",
+      "subject": "Your local travel expense claim was sanctioned",
+      "day": -6,
+      "read": true,
+      "about": "Expense Claim"
+    },
+    {
+      "id": "NTF-07",
+      "for": "DEMO",
+      "subject": "Your upcoming casual leave request was approved",
+      "day": -8,
+      "read": true,
+      "about": "Leave Application"
+    },
+    {
+      "id": "NTF-08",
+      "for": "DEMO",
+      "subject": "Thermal Printer Printhead Care session scheduled at service bench",
+      "day": -9,
+      "read": true,
+      "about": "Training Event"
+    },
+    {
+      "id": "NTF-09",
+      "for": "DEMO",
+      "subject": "Late entry noted on your morning shift log",
+      "day": -11,
+      "read": true,
+      "about": "Attendance"
+    },
+    {
+      "id": "NTF-10",
+      "for": "MANAGER",
+      "subject": "Leave application from Nikhil needs manager sign-off",
+      "day": -1,
+      "read": false,
+      "about": "Leave Application"
+    },
+    {
+      "id": "NTF-11",
+      "for": "MANAGER",
+      "subject": "Expense claim from Zoya is queued for verification",
+      "day": -2,
+      "read": false,
+      "about": "Expense Claim"
+    },
+    {
+      "id": "NTF-12",
+      "for": "MANAGER",
+      "subject": "Two late entries flagged across Sales and Dispatch shifts",
+      "day": -5,
+      "read": true,
+      "about": "Attendance"
+    },
+    {
+      "id": "NTF-13",
+      "for": "MANAGER",
+      "subject": "Shift swap approved for weekend dock loading",
+      "day": -7,
+      "read": true,
+      "about": "Shift Assignment"
+    },
+    {
+      "id": "NTF-14",
+      "for": "EMP-01",
+      "subject": "Your attendance regularisation request was accepted",
+      "day": -4,
+      "read": true,
+      "about": "Attendance"
+    },
+    {
+      "id": "NTF-15",
+      "for": "EMP-03",
+      "subject": "You are assigned to deliver the printer care workshop",
+      "day": -6,
+      "read": false,
+      "about": "Training Event"
+    }
+  ],
+  "team_approvals": [
+    {
+      "id": "TAP-01",
+      "employee": "EMP-04",
+      "approver": "DEMO",
+      "kind": "leave",
+      "start_day": 3,
+      "days": 2,
+      "amount": null,
+      "reason": "Temple festival travel to native village near Erode"
+    },
+    {
+      "id": "TAP-02",
+      "employee": "EMP-05",
+      "approver": "DEMO",
+      "kind": "expense",
+      "start_day": -3,
+      "days": null,
+      "amount": 1480,
+      "reason": "Auto fare and courier charges returning rejected lens lot"
+    },
+    {
+      "id": "TAP-03",
+      "employee": "EMP-08",
+      "approver": "DEMO",
+      "kind": "shift",
+      "start_day": 5,
+      "days": 1,
+      "amount": null,
+      "reason": "Swap to early morning slot to handle export lorry pickup"
+    },
+    {
+      "id": "TAP-04",
+      "employee": "EMP-09",
+      "approver": "DEMO",
+      "kind": "leave",
+      "start_day": 8,
+      "days": 1,
+      "amount": null,
+      "reason": "Dental appointment in the afternoon"
+    },
+    {
+      "id": "TAP-05",
+      "employee": "EMP-04",
+      "approver": "DEMO",
+      "kind": "expense",
+      "start_day": -6,
+      "days": null,
+      "amount": 920,
+      "reason": "Emergency replacement strap tension spring bought locally"
+    },
+    {
+      "id": "TAP-06",
+      "employee": "EMP-05",
+      "approver": "DEMO",
+      "kind": "shift",
+      "start_day": 10,
+      "days": 2,
+      "amount": null,
+      "reason": "Cover incoming batch checks during late lorry arrival"
+    },
+    {
+      "id": "TAP-07",
+      "employee": "EMP-06",
+      "approver": "MANAGER",
+      "kind": "leave",
+      "start_day": 6,
+      "days": 3,
+      "amount": null,
+      "reason": "Sister engagement ceremony in Pune"
+    },
+    {
+      "id": "TAP-08",
+      "employee": "EMP-07",
+      "approver": "MANAGER",
+      "kind": "expense",
+      "start_day": -4,
+      "days": null,
+      "amount": 640,
+      "reason": "Printed courier receipts and binding supplies for audit file"
+    },
+    {
+      "id": "TAP-09",
+      "employee": "EMP-01",
+      "approver": "MANAGER",
+      "kind": "shift",
+      "start_day": 4,
+      "days": 1,
+      "amount": null,
+      "reason": "Half-day cover swap with packing bench supervisor"
+    }
+  ]
+}

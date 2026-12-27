@@ -505,7 +505,7 @@ def customer_ticket_context(ticket_name: str, limit: int = 5) -> dict:
             "urgent": sum(
                 1
                 for row in rows
-                if str(row.get("priority") or "").lower() in {"high", "urgent"}
+                if str(row.get("priority") or "").lower() == "urgent"
                 and str(row.get("status") or "").lower() in open_statuses
             ),
             "resolved": sum(
@@ -1351,7 +1351,7 @@ def _optional_fields(doctype: str, fields: list[str]) -> list[str]:
         meta = frappe.get_meta(doctype)
         has_field = getattr(meta, "has_field", None)
         if callable(has_field):
-            return [field for field in fields if field == "name" or has_field(field)]
+            return [field for field in fields if field in STANDARD_COLUMNS or has_field(field)]
     except Exception:
         pass
     return fields

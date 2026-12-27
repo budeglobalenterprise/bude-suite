@@ -35,7 +35,7 @@ class ErpnextCrmProvider(CrmProvider):
             "name", "title", "opportunity_from", "party_name", "customer_name", "status",
             "sales_stage", "probability", "opportunity_amount", "currency", "expected_closing",
             "next_contact_date", "contact_email", "contact_mobile", "opportunity_owner", "owner",
-            "source", "utm_source", "modified", "creation",
+            "source", "utm_source", "order_lost_reason", "modified", "creation",
         ]
 
     def normalize_lead(self, row: dict) -> dict:
@@ -91,7 +91,10 @@ class ErpnextCrmProvider(CrmProvider):
             "phone": row.get("contact_mobile") or "",
             "modified": _serial(row.get("modified")),
             "created": _serial(row.get("creation")),
-            "details": {key: value for key, value in row.items() if key not in {"name"}},
+            "details": {
+                **{key: value for key, value in row.items() if key not in {"name"}},
+                "lost_reason": row.get("order_lost_reason") or "",
+            },
             "permissions": normalize_permissions(),
         }
 

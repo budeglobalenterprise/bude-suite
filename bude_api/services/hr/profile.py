@@ -116,6 +116,7 @@ def _employee_child_rows(
     try:
         rows = frappe.get_list(
             doctype,
+            parent_doctype="Employee",
             filters=[
                 ["parent", "=", employee],
                 ["parenttype", "=", "Employee"],

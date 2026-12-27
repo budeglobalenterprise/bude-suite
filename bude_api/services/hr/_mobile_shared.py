@@ -17,6 +17,7 @@ except ImportError:
     frappe = None
 
 from ...utils.response import failure, success
+from ..common.fields import STANDARD_COLUMNS
 
 HR_ROLES = {"Employee", "HR User", "HR Manager", "System Manager"}
 
@@ -258,21 +259,6 @@ def _validate_geofence(employee_name: str, latitude, longitude, on_date: str | N
     )
 
 def _existing_fields(doctype: str, fields: list[str]) -> list[str]:
-    # Frappe's ``Meta.has_field`` only checks DocFields on some framework
-    # versions. Standard document columns are valid query fields too; dropping
-    # them made notification payloads lose their identifier and timestamp.
-    standard_fields = {
-        "name",
-        "owner",
-        "creation",
-        "modified",
-        "modified_by",
-        "docstatus",
-        "idx",
-        "parent",
-        "parentfield",
-        "parenttype",
-    }
     get_meta = getattr(frappe, "get_meta", None)
     if not callable(get_meta):
         return fields
@@ -280,7 +266,7 @@ def _existing_fields(doctype: str, fields: list[str]) -> list[str]:
     has_field = getattr(meta, "has_field", None)
     if not callable(has_field):
         return fields
-    return [field for field in fields if field in standard_fields or has_field(field)]
+    return [field for field in fields if field in STANDARD_COLUMNS or has_field(field)]
 
 def _distance_meters(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
     radius = 6371000

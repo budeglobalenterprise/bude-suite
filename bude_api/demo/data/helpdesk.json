@@ -1,0 +1,993 @@
+{
+  "tickets": [
+    {
+      "id": "TKT-01",
+      "subject": "Thermal printer skipping every second shipping label",
+      "body": "After changing the label roll on our packing desk printer, it feeds one blank label between every printed carton slip.",
+      "customer": "CUST-01",
+      "raised_by": "suresh@kovaigears.example.com",
+      "assigned_to": null,
+      "opened_day": 0,
+      "opened_hour": 8,
+      "priority": "High",
+      "type": "Incident",
+      "status": "Open",
+      "resolved_day": null,
+      "rating_1_to_5": null,
+      "feedback": null,
+      "messages": [
+        { "from": "customer", "day": 0, "hour": 8, "text": "After changing the label roll on our packing desk printer, it feeds one blank label between every printed carton slip." },
+        { "from": "agent", "day": 0, "hour": 9, "text": "Sounds like the gap sensor did not recalibrate for the new backing thickness. Please run auto-calibrate from the feed button menu and tell me if the skip stops." },
+        { "from": "customer", "day": 0, "hour": 10, "text": "Tried auto-calibrate once and it improved for five labels, then started skipping again on the sixth." }
+      ],
+      "internal_notes": [
+        { "author": "EMP-03", "day": 0, "text": "Could be label dust blocking the transmissive gap sensor window. Ask them to wipe it with isopropyl alcohol." }
+      ]
+    },
+    {
+      "id": "TKT-02",
+      "subject": "Stock transfer draft stuck waiting to sync on handheld",
+      "body": "Our store tablet still shows two carton transfers queued from morning shift even though Wi-Fi signal is full.",
+      "customer": "CUST-02",
+      "raised_by": "stores@noyyalknit.example.com",
+      "assigned_to": null,
+      "opened_day": 0,
+      "opened_hour": 9,
+      "priority": "Urgent",
+      "type": "Bug",
+      "status": "Open",
+      "resolved_day": null,
+      "rating_1_to_5": null,
+      "feedback": null,
+      "messages": [
+        { "from": "customer", "day": 0, "hour": 9, "text": "Our store tablet still shows two carton transfers queued from morning shift even though Wi-Fi signal is full." },
+        { "from": "agent", "day": 0, "hour": 10, "text": "Please do not clear app storage yet so we do not lose the queued rows. Can you share the error message shown when you tap Sync now?" }
+      ],
+      "internal_notes": [
+        { "author": "DEMO", "day": 0, "text": "Check whether the batch or warehouse closed while the device was offline." }
+      ]
+    },
+    {
+      "id": "TKT-03",
+      "subject": "Invoice shows 18 percent GST on stretch film rolls",
+      "body": "The latest invoice for stretch film line items lists 18 percent tax; our previous supply orders carried 12 percent. Please review.",
+      "customer": "CUST-05",
+      "raised_by": "fathima@palakkadspices.example.com",
+      "assigned_to": null,
+      "opened_day": 0,
+      "opened_hour": 10,
+      "priority": "Medium",
+      "type": "Question",
+      "status": "Open",
+      "resolved_day": null,
+      "rating_1_to_5": null,
+      "feedback": null,
+      "messages": [
+        { "from": "customer", "day": 0, "hour": 10, "text": "The latest invoice for stretch film line items lists 18 percent tax; our previous supply orders carried 12 percent. Please review." },
+        { "from": "agent", "day": 0, "hour": 11, "text": "Thanks for flagging this. I am checking the HSN code mapped to that item group with accounts and will send a credit note if needed." }
+      ],
+      "internal_notes": [
+        { "author": "MANAGER", "day": 0, "text": "Confirm HSN slab with Zoya before issuing any revised tax document." }
+      ]
+    },
+    {
+      "id": "TKT-04",
+      "subject": "UHF RFID tags unreadable through chilled foil pouches",
+      "body": "Our handheld misses about half the carton tags once stacked behind aluminium-lined spice pouches inside the cold room.",
+      "customer": "CUST-03",
+      "raised_by": "rency@vembanadcold.example.com",
+      "assigned_to": null,
+      "opened_day": -1,
+      "opened_hour": 11,
+      "priority": "High",
+      "type": "Incident",
+      "status": "Open",
+      "resolved_day": null,
+      "rating_1_to_5": null,
+      "feedback": null,
+      "messages": [
+        { "from": "customer", "day": -1, "hour": 11, "text": "Our handheld misses about half the carton tags once stacked behind aluminium-lined spice pouches inside the cold room." },
+        { "from": "agent", "day": -1, "hour": 13, "text": "Standard paper inlays lose range directly against foil liners. Are the tags placed on the outer corrugated corner flap or flat over the pouch seam?" },
+        { "from": "customer", "day": -1, "hour": 15, "text": "Right now they are flat in the middle of the front face, straight over the inner foil." }
+      ],
+      "internal_notes": [
+        { "author": "EMP-03", "day": -1, "text": "Suggest moving tags to a 10 mm spacer or corner edge; if still weak, quote on-metal tags." }
+      ]
+    },
+    {
+      "id": "TKT-05",
+      "subject": "Enable mobile inventory login for new dispatch coordinator",
+      "body": "Rohan joined the dispatch bay and needs access to scan outbound cartons and view daily packing tasks on the Android app.",
+      "customer": null,
+      "raised_by": "DEMO",
+      "assigned_to": null,
+      "opened_day": -1,
+      "opened_hour": 9,
+      "priority": "Low",
+      "type": "Question",
+      "status": "Open",
+      "resolved_day": null,
+      "rating_1_to_5": null,
+      "feedback": null,
+      "messages": [
+        { "from": "customer", "day": -1, "hour": 9, "text": "Rohan joined the dispatch bay and needs access to scan outbound cartons and view daily packing tasks on the Android app." },
+        { "from": "agent", "day": -1, "hour": 11, "text": "Got it. Please confirm he needs Stock User access scoped only to Dispatch Bay and Stores without cancellation rights." }
+      ],
+      "internal_notes": [
+        { "author": "MANAGER", "day": -1, "text": "Hold final activation until safety orientation sign-off is logged." }
+      ]
+    },
+    {
+      "id": "TKT-06",
+      "subject": "Receiving dock handheld loses Wi-Fi near roller shutter",
+      "body": "Every time the steel shutter closes halfway during unloading, handheld units drop connection and pause PO receipt scans.",
+      "customer": null,
+      "raised_by": "DEMO",
+      "assigned_to": null,
+      "opened_day": -1,
+      "opened_hour": 10,
+      "priority": "Medium",
+      "type": "Incident",
+      "status": "Open",
+      "resolved_day": null,
+      "rating_1_to_5": null,
+      "feedback": null,
+      "messages": [
+        { "from": "customer", "day": -1, "hour": 10, "text": "Every time the steel shutter closes halfway during unloading, handheld units drop connection and pause PO receipt scans." },
+        { "from": "agent", "day": -1, "hour": 12, "text": "I will check signal strength at pillar four this afternoon and inspect whether the offline queue kicks in properly when Wi-Fi dips." }
+      ],
+      "internal_notes": [
+        { "author": "EMP-01", "day": -1, "text": "Two other pickers reported the same dead zone near the east lorry bay." }
+      ]
+    },
+    {
+      "id": "TKT-07",
+      "subject": "Confirm revised delivery slot for delayed tea carton order",
+      "body": "Our carton stock runs dry tomorrow morning. Please confirm the lorry dispatch hour and driver phone for our pending order.",
+      "customer": "CUST-09",
+      "raised_by": "arvind@anamalatea.example.com",
+      "assigned_to": "DEMO",
+      "opened_day": 0,
+      "opened_hour": 9,
+      "priority": "Urgent",
+      "type": "Incident",
+      "status": "Open",
+      "resolved_day": null,
+      "rating_1_to_5": null,
+      "feedback": null,
+      "messages": [
+        { "from": "customer", "day": 0, "hour": 9, "text": "Our carton stock runs dry tomorrow morning. Please confirm the lorry dispatch hour and driver phone for our pending order." },
+        { "from": "agent", "day": 0, "hour": 10, "text": "All 200 cartons are staged in Dispatch Bay now. Loading is set for the morning run and I will send the waybill as soon as the vehicle checks out." },
+        { "from": "customer", "day": 0, "hour": 11, "text": "Thank you, please ask the driver to call our gate security ten minutes ahead." }
+      ],
+      "internal_notes": [
+        { "author": "DEMO", "day": 0, "text": "Prioritise this drop ahead of the Tiruppur afternoon trip." }
+      ]
+    },
+    {
+      "id": "TKT-08",
+      "subject": "Printer ribbon wrinkles on right edge after core swap",
+      "body": "The dispatch thermal printer started bunching resin ribbon on the right side, leaving diagonal blank streaks on chemical drum labels.",
+      "customer": null,
+      "raised_by": "DEMO",
+      "assigned_to": "DEMO",
+      "opened_day": 0,
+      "opened_hour": 10,
+      "priority": "High",
+      "type": "Incident",
+      "status": "Open",
+      "resolved_day": null,
+      "rating_1_to_5": null,
+      "feedback": null,
+      "messages": [
+        { "from": "customer", "day": 0, "hour": 10, "text": "The dispatch thermal printer started bunching resin ribbon on the right side, leaving diagonal blank streaks on chemical drum labels." },
+        { "from": "agent", "day": 0, "hour": 11, "text": "Check that both printhead toggle latches clicked down evenly and confirm the cardboard take-up core is centered on the spindle." }
+      ],
+      "internal_notes": [
+        { "author": "EMP-03", "day": 0, "text": "Keep a spare platen roller kit ready if pressure spring looks uneven." }
+      ]
+    },
+    {
+      "id": "TKT-09",
+      "subject": "Unable to sign in to sales app after password reset",
+      "body": "After resetting my account password, the mobile app returns invalid credentials even though web login opens fine.",
+      "customer": "CUST-13",
+      "raised_by": "it@coromandelelec.example.com",
+      "assigned_to": "MANAGER",
+      "opened_day": -1,
+      "opened_hour": 11,
+      "priority": "High",
+      "type": "Bug",
+      "status": "Open",
+      "resolved_day": null,
+      "rating_1_to_5": null,
+      "feedback": null,
+      "messages": [
+        { "from": "customer", "day": -1, "hour": 11, "text": "After resetting my account password, the mobile app returns invalid credentials even though web login opens fine." },
+        { "from": "agent", "day": -1, "hour": 12, "text": "Check if the server URL field has a trailing slash or spaces after paste. Then close the app fully, open it and sign in again." },
+        { "from": "customer", "day": -1, "hour": 14, "text": "No trailing slash, still failing on the Android phone." }
+      ],
+      "internal_notes": [
+        { "author": "MANAGER", "day": -1, "text": "Revoke old API token pair on the user profile and generate a fresh login check." }
+      ]
+    },
+    {
+      "id": "TKT-10",
+      "subject": "Request batch expiry certificate for nitrile glove lot",
+      "body": "Our internal QA audit asked for a shelf-life confirmation sheet covering the latest nitrile glove shipment before releasing it to the floor.",
+      "customer": "CUST-06",
+      "raised_by": "subhashini@vaigaipharma.example.com",
+      "assigned_to": "DEMO",
+      "opened_day": -1,
+      "opened_hour": 12,
+      "priority": "Medium",
+      "type": "Question",
+      "status": "Open",
+      "resolved_day": null,
+      "rating_1_to_5": null,
+      "feedback": null,
+      "messages": [
+        { "from": "customer", "day": -1, "hour": 12, "text": "Our internal QA audit asked for a shelf-life confirmation sheet covering the latest nitrile glove shipment before releasing it to the floor." },
+        { "from": "agent", "day": -1, "hour": 14, "text": "I have pulled the batch number from your dispatch slip and requested the signed manufacturer lot sheet from our supplier." }
+      ],
+      "internal_notes": [
+        { "author": "DEMO", "day": -1, "text": "Follow up with Vellore supplier if PDF does not arrive before noon." }
+      ]
+    },
+    {
+      "id": "TKT-11",
+      "subject": "Bluetooth scanner drops pairing every ten minutes",
+      "body": "Our wireless 2D scanner near steel pallet racking disconnects from the cradle repeatedly and forces manual re-pairing mid-pick.",
+      "customer": "CUST-01",
+      "raised_by": "suresh@kovaigears.example.com",
+      "assigned_to": "EMP-03",
+      "opened_day": -3,
+      "opened_hour": 10,
+      "priority": "High",
+      "type": "Incident",
+      "status": "Open",
+      "resolved_day": null,
+      "rating_1_to_5": null,
+      "feedback": null,
+      "messages": [
+        { "from": "customer", "day": -3, "hour": 10, "text": "Our wireless 2D scanner near steel pallet racking disconnects from the cradle repeatedly and forces manual re-pairing mid-pick." },
+        { "from": "agent", "day": -3, "hour": 12, "text": "Are the pickers walking more than 12 metres away from the USB cradle behind the metal rack? Try switching the cradle out of USB hub mode into direct PC power." },
+        { "from": "customer", "day": -2, "hour": 9, "text": "Moved it directly to the PC rear port. Still drops even at 6 metres." }
+      ],
+      "internal_notes": [
+        { "author": "EMP-03", "day": -2, "text": "Linked to warranty claim WC-03; plan a bench swap check with a spare cradle." }
+      ]
+    },
+    {
+      "id": "TKT-12",
+      "subject": "Shortage of three void seal rolls in pharma delivery",
+      "body": "Delivery note lists fifteen void seal rolls, but our receiving desk counted twelve intact rolls inside the sealed outer carton.",
+      "customer": "CUST-06",
+      "raised_by": "subhashini@vaigaipharma.example.com",
+      "assigned_to": "DEMO",
+      "opened_day": -2,
+      "opened_hour": 11,
+      "priority": "High",
+      "type": "Incident",
+      "status": "Open",
+      "resolved_day": null,
+      "rating_1_to_5": null,
+      "feedback": null,
+      "messages": [
+        { "from": "customer", "day": -2, "hour": 11, "text": "Delivery note lists fifteen void seal rolls, but our receiving desk counted twelve intact rolls inside the sealed outer carton." },
+        { "from": "agent", "day": -2, "hour": 14, "text": "Sorry about the short pack. Checking our packing bench camera and stock count log now and preparing the three missing rolls for replacement." }
+      ],
+      "internal_notes": [
+        { "author": "DEMO", "day": -2, "text": "Matches earlier return discussion; verify whether the missing three were pulled for QC." }
+      ]
+    },
+    {
+      "id": "TKT-13",
+      "subject": "Handheld battery drains in two hours on continuous scan",
+      "body": "One of our pistol-grip UHF readers drops from full charge to 15 percent within two hours when reading export cartons.",
+      "customer": "CUST-04",
+      "raised_by": "dispatch@amaravathipumps.example.com",
+      "assigned_to": "DEMO",
+      "opened_day": -5,
+      "opened_hour": 9,
+      "priority": "Medium",
+      "type": "Incident",
+      "status": "Replied",
+      "resolved_day": null,
+      "rating_1_to_5": null,
+      "feedback": null,
+      "messages": [
+        { "from": "customer", "day": -5, "hour": 9, "text": "One of our pistol-grip UHF readers drops from full charge to 15 percent within two hours when reading export cartons." },
+        { "from": "agent", "day": -5, "hour": 11, "text": "High RF transmit power in continuous trigger mode drains cells faster. Please lower power from 30 dBm to 24 dBm and check if a full shift holds." },
+        { "from": "customer", "day": -4, "hour": 10, "text": "That pushed runtime to four hours, still short of our eight-hour shift." },
+        { "from": "agent", "day": -3, "hour": 13, "text": "Then that battery pack likely has degraded cells. Can you share the serial printed under the pack latch so I can check warranty cover?" }
+      ],
+      "internal_notes": [
+        { "author": "DEMO", "day": -3, "text": "Keep SPR-5004 replacement pack reserved in Stores until serial reply arrives." }
+      ]
+    },
+    {
+      "id": "TKT-14",
+      "subject": "Cycle count screen freezes after scanning 40 cartons",
+      "body": "On older Android handsets, the cycle count list stops scrolling smoothly once more than forty barcode entries are logged in one sheet.",
+      "customer": null,
+      "raised_by": "DEMO",
+      "assigned_to": "MANAGER",
+      "opened_day": -4,
+      "opened_hour": 14,
+      "priority": "Medium",
+      "type": "Bug",
+      "status": "Replied",
+      "resolved_day": null,
+      "rating_1_to_5": null,
+      "feedback": null,
+      "messages": [
+        { "from": "customer", "day": -4, "hour": 14, "text": "On older Android handsets, the cycle count list stops scrolling smoothly once more than forty barcode entries are logged in one sheet." },
+        { "from": "agent", "day": -4, "hour": 16, "text": "Reproduced on a 3 GB RAM device. Splitting counts by rack aisle under 25 items avoids the lag while we review list rendering." }
+      ],
+      "internal_notes": [
+        { "author": "MANAGER", "day": -3, "text": "Log pagination follow-up for the next mobile release." }
+      ]
+    },
+    {
+      "id": "TKT-15",
+      "subject": "Need copy of signed delivery challan for accounts audit",
+      "body": "Please resend the stamped lorry delivery slip matching our latest carton and packing tape invoice for internal audit filing.",
+      "customer": "CUST-01",
+      "raised_by": "accounts@kovaigears.example.com",
+      "assigned_to": "DEMO",
+      "opened_day": -6,
+      "opened_hour": 10,
+      "priority": "Low",
+      "type": "Question",
+      "status": "Replied",
+      "resolved_day": null,
+      "rating_1_to_5": null,
+      "feedback": null,
+      "messages": [
+        { "from": "customer", "day": -6, "hour": 10, "text": "Please resend the stamped lorry delivery slip matching our latest carton and packing tape invoice for internal audit filing." },
+        { "from": "agent", "day": -5, "hour": 11, "text": "Sent the scanned challan copy by email. Let me know if your auditor also needs the gate weighbridge ticket." }
+      ],
+      "internal_notes": []
+    },
+    {
+      "id": "TKT-16",
+      "subject": "RFID portal misses pallets wrapped in black stretch film",
+      "body": "Standard transparent pallets scan cleanly at Dock Gate 2, but black UV-stabilised film bales fail roughly one in three passes.",
+      "customer": "CUST-13",
+      "raised_by": "srinivas@coromandelelec.example.com",
+      "assigned_to": "EMP-03",
+      "opened_day": -7,
+      "opened_hour": 10,
+      "priority": "High",
+      "type": "Incident",
+      "status": "Replied",
+      "resolved_day": null,
+      "rating_1_to_5": null,
+      "feedback": null,
+      "messages": [
+        { "from": "customer", "day": -7, "hour": 10, "text": "Standard transparent pallets scan cleanly at Dock Gate 2, but black UV-stabilised film bales fail roughly one in three passes." },
+        { "from": "agent", "day": -6, "hour": 12, "text": "Carbon-black film pigment absorbs UHF signal. Raising the lower portal antenna angle by 15 degrees and placing the pallet tag outside the wrap layer solves most misses." },
+        { "from": "customer", "day": -5, "hour": 11, "text": "We tested sticking the label outside the wrap and hit 100 percent reads across ten pallets." },
+        { "from": "agent", "day": -4, "hour": 9, "text": "Great news. Confirm if we should still schedule a quick portal tilt check before closing this ticket." }
+      ],
+      "internal_notes": [
+        { "author": "EMP-03", "day": -4, "text": "Good candidate for a short knowledge article update." }
+      ]
+    },
+    {
+      "id": "TKT-17",
+      "subject": "Partial invoice payment not reflected in customer balance",
+      "body": "We transferred half of our invoice amount two days ago via NEFT, yet the mobile statement still shows the full unpaid balance.",
+      "customer": "CUST-08",
+      "raised_by": "biju@malabarrubber.example.com",
+      "assigned_to": "MANAGER",
+      "opened_day": -4,
+      "opened_hour": 9,
+      "priority": "Medium",
+      "type": "Question",
+      "status": "Replied",
+      "resolved_day": null,
+      "rating_1_to_5": null,
+      "feedback": null,
+      "messages": [
+        { "from": "customer", "day": -4, "hour": 9, "text": "We transferred half of our invoice amount two days ago via NEFT, yet the mobile statement still shows the full unpaid balance." },
+        { "from": "agent", "day": -4, "hour": 13, "text": "Please share the UTR reference number and bank name so accounts can match the entry against your invoice." }
+      ],
+      "internal_notes": [
+        { "author": "MANAGER", "day": -3, "text": "Ask Zoya to check unallocated suspense receipts." }
+      ]
+    },
+    {
+      "id": "TKT-18",
+      "subject": "Duplicate delivery reminders firing for completed order",
+      "body": "Dispatch phone keeps getting morning reminder alerts for an export order that was already handed to the lorry yesterday.",
+      "customer": null,
+      "raised_by": "DEMO",
+      "assigned_to": "DEMO",
+      "opened_day": -5,
+      "opened_hour": 8,
+      "priority": "Low",
+      "type": "Bug",
+      "status": "Replied",
+      "resolved_day": null,
+      "rating_1_to_5": null,
+      "feedback": null,
+      "messages": [
+        { "from": "customer", "day": -5, "hour": 8, "text": "Dispatch phone keeps getting morning reminder alerts for an export order that was already handed to the lorry yesterday." },
+        { "from": "agent", "day": -4, "hour": 10, "text": "The sales order status stayed open because the delivery note was saved as draft instead of submitted. Once submitted, alerts stop automatically." }
+      ],
+      "internal_notes": []
+    },
+    {
+      "id": "TKT-19",
+      "subject": "Cold-room label adhesive lifting after washdown cycle",
+      "body": "Freezer labels applied before crates enter the wet chilling bay curl along two corners after two spray cycles.",
+      "customer": "CUST-11",
+      "raised_by": "nisar@kozhikodemarine.example.com",
+      "assigned_to": "DEMO",
+      "opened_day": -6,
+      "opened_hour": 11,
+      "priority": "High",
+      "type": "Incident",
+      "status": "Replied",
+      "resolved_day": null,
+      "rating_1_to_5": null,
+      "feedback": null,
+      "messages": [
+        { "from": "customer", "day": -6, "hour": 11, "text": "Freezer labels applied before crates enter the wet chilling bay curl along two corners after two spray cycles." },
+        { "from": "agent", "day": -6, "hour": 15, "text": "Are the crates dry and at room temperature when you apply the label? Cold acrylic stock needs a dry surface and about 30 minutes dwell time before freezing." },
+        { "from": "customer", "day": -5, "hour": 12, "text": "Workers apply them right inside the cold dock with mist on the crate." },
+        { "from": "agent", "day": -4, "hour": 10, "text": "That explains the lifting. We recommend switching application to the dry staging table or testing polyester wet-apply stock." }
+      ],
+      "internal_notes": [
+        { "author": "DEMO", "day": -4, "text": "Note LBL-2006 as alternative if washdown happens immediately." }
+      ]
+    },
+    {
+      "id": "TKT-20",
+      "subject": "Add purchasing manager to monthly order confirmation email",
+      "body": "Please copy our commercial lead on all automated sales order confirmations and dispatch tracking updates going forward.",
+      "customer": "CUST-02",
+      "raised_by": "commercial@noyyalknit.example.com",
+      "assigned_to": "MANAGER",
+      "opened_day": -3,
+      "opened_hour": 13,
+      "priority": "Low",
+      "type": "Question",
+      "status": "Replied",
+      "resolved_day": null,
+      "rating_1_to_5": null,
+      "feedback": null,
+      "messages": [
+        { "from": "customer", "day": -3, "hour": 13, "text": "Please copy our commercial lead on all automated sales order confirmations and dispatch tracking updates going forward." },
+        { "from": "agent", "day": -3, "hour": 15, "text": "Added your commercial address to the customer notification contacts. Please confirm the next order summary lands in both inboxes." }
+      ],
+      "internal_notes": []
+    },
+    {
+      "id": "TKT-21",
+      "subject": "Printhead leaves vertical white line across barcode bars",
+      "body": "Scanners reject shipping labels printed on our industrial printer because a thin white streak cuts down the middle of every barcode.",
+      "customer": "CUST-13",
+      "raised_by": "it@coromandelelec.example.com",
+      "assigned_to": "EMP-03",
+      "opened_day": -16,
+      "opened_hour": 9,
+      "priority": "Urgent",
+      "type": "Incident",
+      "status": "Resolved",
+      "resolved_day": -14,
+      "rating_1_to_5": 5,
+      "feedback": "Fast printhead replacement and crisp barcodes immediately after calibration.",
+      "messages": [
+        { "from": "customer", "day": -16, "hour": 9, "text": "Scanners reject shipping labels printed on our industrial printer because a thin white streak cuts down the middle of every barcode." },
+        { "from": "agent", "day": -16, "hour": 10, "text": "A consistent dead vertical line usually means burnt printhead dots. Cleaning is worth one try, and our engineer can visit with a spare 300 dpi head." },
+        { "from": "customer", "day": -15, "hour": 11, "text": "Cleaned twice with alcohol pen, streak is still in the exact same spot." },
+        { "from": "agent", "day": -14, "hour": 16, "text": "Swapped the printhead assembly under warranty and tuned darkness to 18. All test scans now pass cleanly." }
+      ],
+      "internal_notes": [
+        { "author": "EMP-03", "day": -14, "text": "Old printhead returned to service bench for defect log under WC-02." }
+      ]
+    },
+    {
+      "id": "TKT-22",
+      "subject": "Offline scan queue failed to upload after phone reboot",
+      "body": "Two receipt scans captured while unloading outside Wi-Fi range did not push automatically after the handheld restarted.",
+      "customer": "CUST-07",
+      "raised_by": "saravanan@bhavaniloom.example.com",
+      "assigned_to": "DEMO",
+      "opened_day": -14,
+      "opened_hour": 10,
+      "priority": "High",
+      "type": "Bug",
+      "status": "Resolved",
+      "resolved_day": -12,
+      "rating_1_to_5": 4,
+      "feedback": "Both entries recovered cleanly without re-scanning the pallets.",
+      "messages": [
+        { "from": "customer", "day": -14, "hour": 10, "text": "Two receipt scans captured while unloading outside Wi-Fi range did not push automatically after the handheld restarted." },
+        { "from": "agent", "day": -13, "hour": 11, "text": "Opened the Sync screen and tapped Sync now once the Wi-Fi was stable. Both scans posted with original timestamps." },
+        { "from": "customer", "day": -12, "hour": 14, "text": "Confirmed both receipts appear in stock ledger now." }
+      ],
+      "internal_notes": [
+        { "author": "DEMO", "day": -12, "text": "Remind staff to reopen app once Wi-Fi connects before powering off." }
+      ]
+    },
+    {
+      "id": "TKT-23",
+      "subject": "Update printer IP setting after router subnet change",
+      "body": "The dispatch thermal printer stopped receiving network print jobs after the warehouse switch was replaced overnight.",
+      "customer": null,
+      "raised_by": "DEMO",
+      "assigned_to": "DEMO",
+      "opened_day": -12,
+      "opened_hour": 8,
+      "priority": "Urgent",
+      "type": "Incident",
+      "status": "Resolved",
+      "resolved_day": -12,
+      "rating_1_to_5": null,
+      "feedback": null,
+      "messages": [
+        { "from": "customer", "day": -12, "hour": 8, "text": "The dispatch thermal printer stopped receiving network print jobs after the warehouse switch was replaced overnight." },
+        { "from": "agent", "day": -12, "hour": 10, "text": "Assigned a static reservation matching the new subnet and updated the print queue port. Morning manifests are printing normally." }
+      ],
+      "internal_notes": []
+    },
+    {
+      "id": "TKT-24",
+      "subject": "Replace scratched safety goggles from latest box",
+      "body": "Six goggles inside an unopened inner pack had fine scratches across the front lens edge and cannot be issued to welders.",
+      "customer": "CUST-12",
+      "raised_by": "materials@cauveryhyd.example.com",
+      "assigned_to": "DEMO",
+      "opened_day": -10,
+      "opened_hour": 11,
+      "priority": "Medium",
+      "type": "Incident",
+      "status": "Resolved",
+      "resolved_day": -7,
+      "rating_1_to_5": 4,
+      "feedback": "Credit and replacement handled quickly once we shared photos.",
+      "messages": [
+        { "from": "customer", "day": -10, "hour": 11, "text": "Six goggles inside an unopened inner pack had fine scratches across the front lens edge and cannot be issued to welders." },
+        { "from": "agent", "day": -9, "hour": 10, "text": "Logged return RET-04 and quarantined the matching batch in our Stores hold corner. Sending six inspected replacements on the next Tiruchirappalli van." },
+        { "from": "customer", "day": -7, "hour": 15, "text": "Replacements arrived clean and passed our safety officer check." }
+      ],
+      "internal_notes": [
+        { "author": "DEMO", "day": -8, "text": "Cross-referenced with QC-06 rejection from supplier lot." }
+      ]
+    },
+    {
+      "id": "TKT-25",
+      "subject": "How to export GST-ready invoice PDF from mobile app",
+      "body": "Our accountant needs invoice PDFs forwarded directly from the sales app without logging into desktop ERPNext.",
+      "customer": "CUST-14",
+      "raised_by": "reshma@kollamcashew.example.com",
+      "assigned_to": "DEMO",
+      "opened_day": -15,
+      "opened_hour": 14,
+      "priority": "Low",
+      "type": "Question",
+      "status": "Resolved",
+      "resolved_day": -14,
+      "rating_1_to_5": 5,
+      "feedback": "Clear steps, works smoothly on phone.",
+      "messages": [
+        { "from": "customer", "day": -15, "hour": 14, "text": "Our accountant needs invoice PDFs forwarded directly from the sales app without logging into desktop ERPNext." },
+        { "from": "agent", "day": -14, "hour": 10, "text": "Open the customer page, find the bill under Recent invoices, open its PDF and tap Share. It downloads the exact tax-formatted copy for email or WhatsApp." }
+      ],
+      "internal_notes": []
+    },
+    {
+      "id": "TKT-26",
+      "subject": "Fixed RFID reader port three showing zero tag reads",
+      "body": "Our dock portal reads pallets on antennas one, two and four, but port three stays silent after the weekend power cut.",
+      "customer": "CUST-13",
+      "raised_by": "it@coromandelelec.example.com",
+      "assigned_to": "MANAGER",
+      "opened_day": -22,
+      "opened_hour": 9,
+      "priority": "High",
+      "type": "Incident",
+      "status": "Resolved",
+      "resolved_day": -19,
+      "rating_1_to_5": 5,
+      "feedback": "Engineer diagnosed the loose connector on the first visit.",
+      "messages": [
+        { "from": "customer", "day": -22, "hour": 9, "text": "Our dock portal reads pallets on antennas one, two and four, but port three stays silent after the weekend power cut." },
+        { "from": "agent", "day": -21, "hour": 11, "text": "Please swap the cable from port two into port three to rule out an antenna fault before our engineer visits." },
+        { "from": "customer", "day": -20, "hour": 10, "text": "Antenna works on port two, so port three itself is dead." },
+        { "from": "agent", "day": -19, "hour": 16, "text": "Replaced the loose bulkhead pigtail and updated reader firmware. All four ports now read evenly across the dock width." }
+      ],
+      "internal_notes": [
+        { "author": "EMP-03", "day": -19, "text": "Completed under warranty claim WC-04." }
+      ]
+    },
+    {
+      "id": "TKT-27",
+      "subject": "Late carton delivery missed morning container stuffing",
+      "body": "Our lorry dispatch waited two hours past cutoff for the scheduled packaging delivery and incurred idle yard charges.",
+      "customer": "CUST-02",
+      "raised_by": "stores@noyyalknit.example.com",
+      "assigned_to": "DEMO",
+      "opened_day": -18,
+      "opened_hour": 11,
+      "priority": "Urgent",
+      "type": "Incident",
+      "status": "Resolved",
+      "resolved_day": -16,
+      "rating_1_to_5": 2,
+      "feedback": "Replacement arrived later the same day, but we need earlier warning when a lorry is delayed.",
+      "messages": [
+        { "from": "customer", "day": -18, "hour": 11, "text": "Our lorry dispatch waited two hours past cutoff for the scheduled packaging delivery and incurred idle yard charges." },
+        { "from": "agent", "day": -18, "hour": 12, "text": "Sincere apologies. The morning van hit a breakdown near Avinashi; we dispatched a standby vehicle directly with your priority bundle." },
+        { "from": "customer", "day": -16, "hour": 10, "text": "Goods received and cleared, though container stuffing slipped to the evening slot." }
+      ],
+      "internal_notes": [
+        { "author": "MANAGER", "day": -17, "text": "Set proactive dispatch call 90 minutes before Tiruppur cutoff slots." }
+      ]
+    },
+    {
+      "id": "TKT-28",
+      "subject": "Warehouse bin labels printing with cut-off trailing digits",
+      "body": "Longer aisle codes like RACK-C-04-TOP clip off the final two characters when printed from the compact shelf template.",
+      "customer": null,
+      "raised_by": "DEMO",
+      "assigned_to": "DEMO",
+      "opened_day": -13,
+      "opened_hour": 10,
+      "priority": "Medium",
+      "type": "Bug",
+      "status": "Resolved",
+      "resolved_day": -11,
+      "rating_1_to_5": null,
+      "feedback": null,
+      "messages": [
+        { "from": "customer", "day": -13, "hour": 10, "text": "Longer aisle codes like RACK-C-04-TOP clip off the final two characters when printed from the compact shelf template." },
+        { "from": "agent", "day": -11, "hour": 15, "text": "Reduced font width by one step and widened the barcode margin in the shelf label layout. Reprinting Rack C now fits cleanly." }
+      ],
+      "internal_notes": []
+    },
+    {
+      "id": "TKT-29",
+      "subject": "Desktop RFID encoder not detected on Windows laptop",
+      "body": "Plugged the USB encoder pad into our dispatch laptop and the driver shows an exclamation mark in Device Manager.",
+      "customer": "CUST-10",
+      "raised_by": "safety@shevaroycast.example.com",
+      "assigned_to": "DEMO",
+      "opened_day": -11,
+      "opened_hour": 12,
+      "priority": "Medium",
+      "type": "Question",
+      "status": "Resolved",
+      "resolved_day": -10,
+      "rating_1_to_5": 4,
+      "feedback": "Driver link worked first try.",
+      "messages": [
+        { "from": "customer", "day": -11, "hour": 12, "text": "Plugged the USB encoder pad into our dispatch laptop and the driver shows an exclamation mark in Device Manager." },
+        { "from": "agent", "day": -10, "hour": 11, "text": "Shared the signed USB virtual COM driver package and walked through selecting the assigned port in the encoding utility." }
+      ],
+      "internal_notes": []
+    },
+    {
+      "id": "TKT-30",
+      "subject": "Request credit note for damaged rain-soaked cartons",
+      "body": "Forty outer cartons arrived damp during unloading in heavy rain; driver signed the shortage note on the delivery challan.",
+      "customer": "CUST-01",
+      "raised_by": "accounts@kovaigears.example.com",
+      "assigned_to": "MANAGER",
+      "opened_day": -32,
+      "opened_hour": 10,
+      "priority": "High",
+      "type": "Incident",
+      "status": "Closed",
+      "resolved_day": -28,
+      "rating_1_to_5": 4,
+      "feedback": "Replacement cartons and credit adjustment matched our signed note.",
+      "messages": [
+        { "from": "customer", "day": -32, "hour": 10, "text": "Forty outer cartons arrived damp during unloading in heavy rain; driver signed the shortage note on the delivery challan." },
+        { "from": "agent", "day": -31, "hour": 11, "text": "Thanks for sending the photo and signed challan. Return RET-01 is posted and credit note is queued with accounts." },
+        { "from": "customer", "day": -28, "hour": 15, "text": "Credit note received and matched against the bill. Closing from our side." }
+      ],
+      "internal_notes": [
+        { "author": "MANAGER", "day": -30, "text": "Instruct carrier to double-check tarpaulin ties during wet spells." }
+      ]
+    },
+    {
+      "id": "TKT-31",
+      "subject": "Stretch film rolls snapping along inner cardboard core",
+      "body": "Five rolls from the latest pallet tore cleanly near the inner core edge while running on our semi-auto turntable wrapper.",
+      "customer": "CUST-02",
+      "raised_by": "stores@noyyalknit.example.com",
+      "assigned_to": "DEMO",
+      "opened_day": -25,
+      "opened_hour": 9,
+      "priority": "High",
+      "type": "Incident",
+      "status": "Closed",
+      "resolved_day": -21,
+      "rating_1_to_5": 5,
+      "feedback": "Quick pickup and replacement rolls ran smoothly without snaps.",
+      "messages": [
+        { "from": "customer", "day": -25, "hour": 9, "text": "Five rolls from the latest pallet tore cleanly near the inner core edge while running on our semi-auto turntable wrapper." },
+        { "from": "agent", "day": -24, "hour": 12, "text": "Logged return RET-02 and sent five fresh coils from a verified batch. Defective cores are going back to our film supplier." },
+        { "from": "customer", "day": -21, "hour": 11, "text": "All replacement coils ran cleanly. Thanks for sorting it quickly." }
+      ],
+      "internal_notes": []
+    },
+    {
+      "id": "TKT-32",
+      "subject": "Role permission request for viewing safety gear stock only",
+      "body": "Our site supervisor only needs read access to safety gear quantities and reorder alerts, not pricing or customer ledgers.",
+      "customer": "CUST-10",
+      "raised_by": "safety@shevaroycast.example.com",
+      "assigned_to": "MANAGER",
+      "opened_day": -29,
+      "opened_hour": 11,
+      "priority": "Low",
+      "type": "Question",
+      "status": "Closed",
+      "resolved_day": -27,
+      "rating_1_to_5": 4,
+      "feedback": "Clean setup, supervisor sees exactly what is needed.",
+      "messages": [
+        { "from": "customer", "day": -29, "hour": 11, "text": "Our site supervisor only needs read access to safety gear quantities and reorder alerts, not pricing or customer ledgers." },
+        { "from": "agent", "day": -27, "hour": 13, "text": "Configured a scoped view limiting the login to stock balances and low-stock alerts without invoice or sales menus." }
+      ],
+      "internal_notes": []
+    },
+    {
+      "id": "TKT-33",
+      "subject": "Correct stock count mismatch for packing tape shelf",
+      "body": "Physical count on rack A3 showed six fewer packing tape rolls than the mobile stock balance after the afternoon rush.",
+      "customer": null,
+      "raised_by": "DEMO",
+      "assigned_to": "EMP-01",
+      "opened_day": -21,
+      "opened_hour": 14,
+      "priority": "Medium",
+      "type": "Question",
+      "status": "Closed",
+      "resolved_day": -20,
+      "rating_1_to_5": 5,
+      "feedback": "Found the missing rolls quickly at the overflow bench.",
+      "messages": [
+        { "from": "customer", "day": -21, "hour": 14, "text": "Physical count on rack A3 showed six fewer packing tape rolls than the mobile stock balance after the afternoon rush." },
+        { "from": "agent", "day": -20, "hour": 10, "text": "Located all six rolls on the export packing bench without an issue slip. Posted the internal move so rack A3 matches system quantity." }
+      ],
+      "internal_notes": [
+        { "author": "EMP-01", "day": -20, "text": "Reiterated bench sign-out rule during morning shift huddle." }
+      ]
+    },
+    {
+      "id": "TKT-34",
+      "subject": "Need thermal ribbon size confirmation for wide drum tags",
+      "body": "Confirm whether the 110 mm full-resin ribbon covers our 100x150 mm synthetic drum labels without edge smear.",
+      "customer": "CUST-05",
+      "raised_by": "hari@palakkadspices.example.com",
+      "assigned_to": "DEMO",
+      "opened_day": -26,
+      "opened_hour": 10,
+      "priority": "Low",
+      "type": "Question",
+      "status": "Closed",
+      "resolved_day": -25,
+      "rating_1_to_5": 5,
+      "feedback": "Exact fit confirmed and order placed.",
+      "messages": [
+        { "from": "customer", "day": -26, "hour": 10, "text": "Confirm whether the 110 mm full-resin ribbon covers our 100x150 mm synthetic drum labels without edge smear." },
+        { "from": "agent", "day": -25, "hour": 12, "text": "Yes, 110 mm leaves 5 mm clearance on both sides of a 100 mm label. Use coated-side-out loading and darkness 19 for smudge-proof print." }
+      ],
+      "internal_notes": []
+    },
+    {
+      "id": "TKT-35",
+      "subject": "Void seal roll leaving no tamper mark on smooth pouches",
+      "body": "Three security seal rolls peeled off glossy laminate pouches without revealing the void imprint pattern.",
+      "customer": "CUST-06",
+      "raised_by": "subhashini@vaigaipharma.example.com",
+      "assigned_to": "DEMO",
+      "opened_day": -17,
+      "opened_hour": 11,
+      "priority": "High",
+      "type": "Incident",
+      "status": "Closed",
+      "resolved_day": -14,
+      "rating_1_to_5": 3,
+      "feedback": "Credit handled well, though testing the replacement batch took an extra day.",
+      "messages": [
+        { "from": "customer", "day": -17, "hour": 11, "text": "Three security seal rolls peeled off glossy laminate pouches without revealing the void imprint pattern." },
+        { "from": "agent", "day": -16, "hour": 13, "text": "Void pattern transfer requires full cure on high-gloss film. Please confirm whether the rolls came from the latest shipment batch." },
+        { "from": "customer", "day": -15, "hour": 10, "text": "Yes, same batch; other cartons worked fine only after pressing firmly for ten seconds." },
+        { "from": "agent", "day": -14, "hour": 14, "text": "Processed return RET-03 for the three rolls and verified our replacement batch holds void transfer cleanly on glossy laminate." }
+      ],
+      "internal_notes": []
+    }
+  ],
+  "articles": [
+    {
+      "id": "ART-01",
+      "title": "Fix Skipped Blank Labels on Thermal Printers",
+      "category": "Printers",
+      "body": "When a thermal shipping printer skips a blank label between every printed carton slip, the media gap sensor usually needs recalibration or cleaning. Follow these steps before replacing parts. 1. Power off the printer and open the top printhead lid carefully so the head cools before touching it. 2. Remove the label roll and wipe the transmissive gap sensor path with a lint-free cloth lightly dampened in isopropyl alcohol. 3. Check that label guides hug the edges snugly without bowing the liner upward. 4. Reload the roll, pull two labels past the tear bar, and close both toggle latches until both sides click firmly. 5. Power the printer back on and hold the feed button until the status LED flashes twice to trigger automatic gap calibration. 6. Print three consecutive shipping labels and confirm alignment stays tight on the perforation line without drifting. 7. If skipping returns after five labels, check whether the driver page height matches the exact roll size and save the profile again before printing bulk dispatch batches."
+    },
+    {
+      "id": "ART-02",
+      "title": "Resolve Ribbon Wrinkles and Diagonal Blank Streaks",
+      "category": "Printers",
+      "body": "Diagonal unprinted streaks on thermal transfer labels almost always trace back to uneven ribbon tension or a tilted take-up core. Use this quick bench routine to restore sharp barcodes. 1. Pause the print queue and lift the printhead assembly fully open. 2. Inspect both the supply roll and cardboard take-up core to verify they sit squarely against the spindle stops without hanging off either edge. 3. Confirm the ribbon uses the correct coated side facing the label stock rather than the printhead element. 4. Pull out slack gently with two fingers until the ribbon lies flat and glossy across the entire width. 5. Close the printhead latches on both sides together so pressure distributes evenly across the platen roller. 6. Print a slow-speed darkness verification strip and look for diagonal creases. 7. If wrinkles continue on one edge only, rotate the slight pressure dial toward the lighter side in quarter-turn steps until print density looks uniform from left to right."
+    },
+    {
+      "id": "ART-03",
+      "title": "Extend Handheld UHF RFID Reader Battery Life",
+      "category": "Handhelds",
+      "body": "Heavy pallet scanning sessions can drain handheld batteries before shift handover when transmit power and screen brightness stay pinned at maximum. Apply these steps to reach a full shift on one charge. 1. Open Settings in the Inventory app and check the current RFID power level. 2. Lower output power from 30 dBm to 24 dBm for aisle-level carton counts where read distance stays under four metres. 3. Release the scan trigger between pallets so the radio idles while you walk to the next one. 4. Drop screen brightness to 60 percent indoors and shorten display sleep timeout to two minutes. 5. Disable Bluetooth when working purely through local Wi-Fi sync. 6. Inspect the gold battery latch contacts for dust and wipe them dry before clicking in a spare cell. 7. Rotate older packs onto shorter dock tasks and label cells showing sharp voltage drops so replacements can be scheduled before peak dispatch hours."
+    },
+    {
+      "id": "ART-04",
+      "title": "Improve UHF Tag Reads on Foil and Metal Cartons",
+      "category": "RFID",
+      "body": "Standard paper UHF inlays detune rapidly when applied flat over aluminium pouch liners, painted steel drums, or liquid-filled tins. Follow these placement checks to raise read rates across dock portals. 1. Identify whether the carton contains foil pouches, wet bottles, or machined steel parts inside the corrugated walls. 2. Never stick a flat inlay directly above an inner foil seam or metal rim; move it onto the upper outer flap corner where an air pocket reduces reflection. 3. Keep at least 10 mm clearance from carton staples and wide metallic strapping clips. 4. Test orientation with a handheld reader at waist height from two metres before encoding an entire pallet batch. 5. Rotate every second box tag by ninety degrees only when using linear antennas; circular antennas read mixed orientations reliably. 6. When packaging uses black carbon-pigmented stretch wrap, apply the tag outside the final wrap pass so the film does not absorb RF energy. 7. For direct metal tools, switch to foam-spacer or hard on-metal tags."
+    },
+    {
+      "id": "ART-05",
+      "title": "Recover Pending Offline Scans Without Losing Data",
+      "category": "Sync",
+      "body": "Warehouse dead zones near steel shutters and rear lorry yards push stock transfers into the local offline queue. Use this recovery routine when entries remain stuck waiting to sync. 1. Never uninstall the app or clear device storage while the pending badge shows a number greater than zero. 2. Walk the handheld to an area with reliable Wi-Fi coverage and confirm a normal web page loads. 3. Open the Sync screen in the Inventory app and tap Sync now once rather than tapping repeatedly. 4. Read the exact failure message on any row in the Failed section, such as closed warehouse, invalid batch, or expired login token. 5. Do not sign out if the server reports a login error, because signing out deletes unsent work; contact support first. 6. Fix any rejected warehouse or quantity mismatch in coordination with the store keeper before pushing again. 7. Verify the completed count inside the stock ledger and confirm duplicate drafts were not created."
+    },
+    {
+      "id": "ART-06",
+      "title": "Keep Wi-Fi Reliable Around Dock Shutters",
+      "category": "Sync",
+      "body": "Large rolling steel shutters reflect radio waves and create sudden signal drops during lorry unloading. Follow these practical guidelines to keep handheld receiving teams productive. 1. Survey signal bars with the shutter both fully open and half lowered so you catch worst-case reflection points. 2. Position wall-mounted access points slightly forward of steel pillars instead of tucked behind pallet racking. 3. Avoid letting devices cling to a weak distant router by checking roaming sensitivity on managed tablets. 4. Brief dock staff to scan entire lorry loads offline if reception fluctuates rapidly, then step inside the dry lobby for a single batch upload. 5. Check that access point channels do not overlap neighbouring warehouse bays on the 2.4 GHz band. 6. Prefer 5 GHz inside line-of-sight aisles to reduce interference from Bluetooth scanners and cordless phones. 7. Log recurring dead zones with pillar numbers so support engineers can check mounting angles and power levels during the next preventive site visit."
+    },
+    {
+      "id": "ART-07",
+      "title": "Apply Freezer-Grade Labels for Cold-Chain Crates",
+      "category": "RFID",
+      "body": "Even cold-temperature acrylic adhesive peels off if applied directly onto wet frosted crates inside a sub-zero room. Apply this workflow to stop curled corners during washdowns. 1. Stage dry, clean plastic crates inside the ambient packing lobby before chilling whenever possible. 2. Wipe surface dust, oil residue, or loose condensation droplets completely dry with a clean towel. 3. Apply the freezer-grade label firmly using full thumb pressure along every corner edge rather than lightly brushing the center. 4. Allow at least thirty minutes of ambient dwell time so the adhesive bonds fully before crates move into cold storage or water spray zones. 5. Avoid applying new labels directly over crinkled remnants of older shipping stickers. 6. Store spare label rolls flat inside sealed plastic bags away from humid dock doors to preserve edge tack. 7. If operators must label directly inside wet chillers, switch to polyester synthetic stock paired with full-resin thermal ribbon for reliable wash resistance."
+    },
+    {
+      "id": "ART-08",
+      "title": "Troubleshoot Wireless 2D Scanner Pairing Drops",
+      "category": "Handhelds",
+      "body": "Bluetooth barcode scanners lose pairing mid-pick when interference, weak cradle power, or range limits interrupt the radio link. Work through these checks before requesting hardware replacement. 1. Move the USB charging cradle directly into a rear motherboard port instead of an unpowered hub or monitor pass-through. 2. Clear metal clipboards or steel bin frames stacked immediately in front of the cradle antenna zone. 3. Check the working distance between pickers and the desk base; heavy pallet racks shorten indoor range well below open-floor ratings. 4. Scan the factory link-reset barcode from the quick card, hold the scanner two seconds in the cradle, and listen for the paired double beep. 5. Verify the battery indicator shows green before blaming wireless stability. 6. Switch the cradle out of batch-memory hold mode if scans appear to disappear into internal buffer memory. 7. If drops still happen within six metres on direct PC power, note the serial number and raise a warranty bench inspection."
+    },
+    {
+      "id": "ART-09",
+      "title": "Share GST Invoices and Receipts From Mobile",
+      "category": "Billing",
+      "body": "Field staff can send clean tax-ready invoice copies straight from the sales app without waiting for desktop billing access. Follow these steps during customer follow-up calls. 1. Open the Customers tab and select the exact customer account rather than searching across mixed records. 2. Scroll to Recent invoices to see the latest bills for that customer with their current status. 3. Select the required invoice number and confirm line quantities, GST rate slab, and remaining balance match the customer query. 4. Open the invoice PDF, which the ERPNext server generates, and tap Share. 5. Forward the file via email or approved business messaging straight to the customer accounts contact on file. 6. If the customer flags a wrong tax percentage or missing credit note, do not edit figures verbally; raise a billing support ticket referencing the invoice ID and HSN code. 7. Log a brief visit note summarizing the follow-up date so the collections team sees current payment status."
+    },
+    {
+      "id": "ART-10",
+      "title": "Handle Short Deliveries and Damaged Carton Claims",
+      "category": "Dispatch",
+      "body": "Fast, documented intake helps resolve transit crush damage or short carton packs without billing disputes. Walk through these steps as soon as a lorry arrives. 1. Count outer sealed bundles against the printed delivery challan before releasing the driver. 2. Photograph wet corners, punctured shrink wrap, or broken pallet bands while goods still sit on the lorry bed or receiving dock. 3. Record the exact short count or damaged bundle quantity on both copies of the challan and ask the driver to countersign clearly. 4. Move affected goods into the quarantine corner and tag them hold so pickers do not pull damaged stock for customer orders. 5. Open a support ticket attaching the signed slip photo, batch code, and item code within the same shift. 6. Coordinate credit note or replacement dispatch approval with operations before closing the receipt dispute. 7. Keep the original damaged outer label visible until supplier recovery closes so root cause tracking stays accurate."
+    },
+    {
+      "id": "ART-11",
+      "title": "Grant Scoped Mobile Access for New Staff",
+      "category": "Mobile App",
+      "body": "New hires should see only the screens required for their daily shift duties, keeping pricing and account settings safe. Follow this onboarding checklist when creating mobile logins. 1. Confirm the employee record exists in HR with correct department, supervisor, and work email address. 2. Assign the narrowest role set matching their work: Store Keeper for stock tasks, Support Associate for ticket queues, or Sales Executive for field visits. 3. Limit default warehouse scope so pickers view only their assigned site locations on receiving and transfer lists. 4. Remind the user to enter the full HTTPS server address without trailing spaces when signing in for the first time. 5. Verify notifications arrive on the handset for assigned tasks and leave approvals. 6. Never share manager logins between bench operators; every scan and approval needs an individual audit trail. 7. Review permissions promptly whenever someone transfers departments or completes probation, and disable inactive accounts on exit day."
+    },
+    {
+      "id": "ART-12",
+      "title": "Prevent Thermal Printhead Damage During Daily Shifts",
+      "category": "Printers",
+      "body": "Thermal printheads are precision ceramic strips easily scratched by adhesive dust, stray metal knives, or running excessive darkness settings. Protect spare life with this brief daily habit. 1. Wipe the printhead line lightly with an alcohol cleaning pen at every third label roll change to clear adhesive buildup. 2. Never use screwdrivers, scissors, or razor blades to pry stuck labels off the roller or tear bar. 3. Keep printer lids latched closed in dusty packing bays so corrugated lint stays off moving rubber guides. 4. Match darkness setting to the lowest number that produces crisp barcode scans instead of cranking heat to maximum for speed. 5. Pair full-resin ribbon only with synthetic label stock; running rough kraft paper under high pressure wears down dots early. 6. Inspect the rubber platen roller monthly for flat spots, razor nicks, or glossy glaze and schedule a kit swap before feeds slip. 7. Store spare 300 dpi printheads inside anti-static bags inside the locked service cabinet."
+    }
+  ],
+  "saved_replies": [
+    {
+      "id": "SR-01",
+      "title": "Thermal printer recalibration steps",
+      "text": "Please power off the printer, wipe the label gap sensor gently with isopropyl alcohol, reload the roll snug against the guides, latch both sides evenly, and hold the feed button until the light flashes twice to recalibrate."
+    },
+    {
+      "id": "SR-02",
+      "title": "Offline sync recovery reminder",
+      "text": "Please do not clear app storage or reinstall or sign out while scans are waiting to sync. Move to a strong Wi-Fi area, open the Sync screen, tap Sync now once, and share the exact error text if any row shows as failed."
+    },
+    {
+      "id": "SR-03",
+      "title": "Request photo for damaged stock",
+      "text": "Sorry about the damaged delivery. Please reply with a clear photo of the outer carton, the batch sticker, and the signed challan note showing the exact count so we can arrange replacement or credit immediately."
+    },
+    {
+      "id": "SR-04",
+      "title": "GST rate verification acknowledgement",
+      "text": "Thanks for flagging the tax rate question. I have asked our accounts team to verify the HSN slab mapped on this invoice and will share either a confirmation or a revised credit note shortly."
+    },
+    {
+      "id": "SR-05",
+      "title": "Request UTR for payment match",
+      "text": "Please share the NEFT or IMPS UTR reference number, transfer amount, and sending bank name so our accounts team can trace and allocate your payment against the open invoice."
+    },
+    {
+      "id": "SR-06",
+      "title": "Dispatch confirmation update",
+      "text": "Your order is packed and staged at our Dispatch Bay. I will share the vehicle registration number and driver contact as soon as the lorry completes outbound gate check."
+    },
+    {
+      "id": "SR-07",
+      "title": "Request serial number for warranty check",
+      "text": "Please send the serial number printed on the underside label (format BG-XX-00000) and a brief note on the fault so we can confirm warranty eligibility and spare availability."
+    },
+    {
+      "id": "SR-08",
+      "title": "Mobile login troubleshooting checklist",
+      "text": "Please verify the server URL starts with https:// with no trailing slash or space, confirm your web login works with the same password, and retry signing in after closing and reopening the app."
+    }
+  ],
+  "site_visits": [
+    {
+      "id": "SV-01",
+      "ticket": "TKT-21",
+      "engineer": "EMP-03",
+      "day": -14,
+      "status": "Completed",
+      "work_done": "Replaced faulty 300 dpi thermal printhead under warranty, cleaned platen sleeve, adjusted darkness to 18 and verified ten clean barcode scans.",
+      "parts_used": [
+        { "item_code": "SPR-5001", "qty": 1 }
+      ]
+    },
+    {
+      "id": "SV-02",
+      "ticket": "TKT-26",
+      "engineer": "EMP-03",
+      "day": -19,
+      "status": "Completed",
+      "work_done": "Inspected port three antenna feed on dock portal, swapped loose bulkhead lead, reflashed reader firmware and verified full pallet reads across all four ports.",
+      "parts_used": [
+        { "item_code": "RFD-4005", "qty": 1 }
+      ]
+    },
+    {
+      "id": "SV-03",
+      "ticket": "TKT-23",
+      "engineer": "DEMO",
+      "day": -12,
+      "status": "Completed",
+      "work_done": "Assigned static IP reservation on new warehouse switch, verified printer web console reachability and replaced worn platen roller sleeve.",
+      "parts_used": [
+        { "item_code": "SPR-5003", "qty": 1 }
+      ]
+    },
+    {
+      "id": "SV-04",
+      "ticket": "TKT-11",
+      "engineer": "EMP-03",
+      "day": 1,
+      "status": "Planned",
+      "work_done": null,
+      "parts_used": [
+        { "item_code": "SPR-5002", "qty": 1 }
+      ]
+    },
+    {
+      "id": "SV-05",
+      "ticket": "TKT-08",
+      "engineer": "DEMO",
+      "day": 0,
+      "status": "Planned",
+      "work_done": null,
+      "parts_used": [
+        { "item_code": "SPR-5003", "qty": 1 }
+      ]
+    },
+    {
+      "id": "SV-06",
+      "ticket": "TKT-04",
+      "engineer": "EMP-03",
+      "day": 3,
+      "status": "Planned",
+      "work_done": null,
+      "parts_used": [
+        { "item_code": "LBL-2002", "qty": 1 }
+      ]
+    }
+  ]
+}

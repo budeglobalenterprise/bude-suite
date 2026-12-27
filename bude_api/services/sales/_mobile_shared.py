@@ -17,6 +17,7 @@ from ...utils.pagination import Page, parse_page
 
 from ...utils.response import failure, success
 
+from ..common.fields import STANDARD_COLUMNS
 from ..common.permissions import has_any_role, permission_denied, require_sales_role
 
 SALES_MANAGER_ROLES = {"Sales Manager", "System Manager"}
@@ -71,7 +72,7 @@ def _existing_fields(doctype: str, fields: list[str]) -> list[str]:
         meta = frappe.get_meta(doctype)
         has_field = getattr(meta, "has_field", None)
         if callable(has_field):
-            return [field for field in fields if field == "name" or has_field(field)]
+            return [field for field in fields if field in STANDARD_COLUMNS or has_field(field)]
     except Exception:
         pass
     return fields

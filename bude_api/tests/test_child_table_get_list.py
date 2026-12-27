@@ -40,3 +40,16 @@ def test_child_table_get_list_passes_parent_doctype():
             if m.group(1) in CHILD_TABLES and "parent_doctype" not in _call_text(src, m.start()):
                 missing.append(f"{path.relative_to(root)}:{src[:m.start()].count(chr(10)) + 1} {m.group(1)}")
     assert not missing, "get_list on child table without parent_doctype:\n" + "\n".join(missing)
+
+
+def test_get_list_filtering_on_parent_passes_parent_doctype():
+    """Catches the same mistake when the DocType is a variable, not a literal."""
+    root = pathlib.Path(__file__).resolve().parents[1] / "services"
+    missing = []
+    for path in root.rglob("*.py"):
+        src = path.read_text(encoding="utf-8")
+        for m in re.finditer(r"frappe\.get_list\(", src):
+            call = _call_text(src, m.start())
+            if '"parenttype"' in call and "parent_doctype" not in call:
+                missing.append(f"{path.relative_to(root)}:{src[:m.start()].count(chr(10)) + 1}")
+    assert not missing, "get_list on child table without parent_doctype:\n" + "\n".join(missing)

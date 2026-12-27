@@ -16,7 +16,9 @@ def kpi_summary(
 
     days = _bounded_int(days, default=90, minimum=1, maximum=_MAX_RANGE_DAYS)
     warehouse = (warehouse or "").strip() or None
-    cache_key = f"bude_api:analytics:kpi:{warehouse or '*'}:{days}"
+    # Per user: what each may read differs, so the figures do too.
+    user = getattr(getattr(frappe, "session", None), "user", None) or ""
+    cache_key = f"bude_api:analytics:kpi:{user}:{warehouse or '*'}:{days}"
     cached = _cache_get(cache_key)
     if isinstance(cached, dict):
         return success(cached)

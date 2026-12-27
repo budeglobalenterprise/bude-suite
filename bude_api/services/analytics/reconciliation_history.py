@@ -18,13 +18,16 @@ def get_reconciliation_history(warehouse: str = None, limit: int = 20) -> dict:
     if warehouse and warehouse.strip():
         filters["set_warehouse"] = warehouse.strip()
 
-    recons = frappe.get_list(
-        "Stock Reconciliation",
-        filters=filters,
-        fields=["name", "posting_date", "set_warehouse"],
-        order_by="posting_date desc",
-        limit_page_length=limit,
-    )
+    try:
+        recons = frappe.get_list(
+            "Stock Reconciliation",
+            filters=filters,
+            fields=["name", "posting_date", "set_warehouse"],
+            order_by="posting_date desc",
+            limit_page_length=limit,
+        )
+    except frappe.PermissionError:
+        return permission_denied("Stock count history needs the Stock Manager role.")
 
     result = []
     for recon in recons:

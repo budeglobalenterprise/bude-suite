@@ -1,0 +1,1797 @@
+{
+  "customers": [
+    {
+      "id": "CUST-01",
+      "name": "Kovai Precision Gears",
+      "industry": "Automotive",
+      "city": "Coimbatore",
+      "owner": "DEMO",
+      "credit_limit": 450000,
+      "contacts": [
+        {
+          "name": "Suresh Balakrishnan",
+          "job_title": "Purchase Manager",
+          "email": "suresh@kovaigears.example.com",
+          "phone": "+91 00000 04101"
+        },
+        {
+          "name": "Nithya Raman",
+          "job_title": "Accounts Executive",
+          "email": "accounts@kovaigears.example.com",
+          "phone": "+91 00000 04102"
+        }
+      ],
+      "address": {
+        "line1": "18 Peelamedu Industrial Estate",
+        "city": "Coimbatore",
+        "state": "Tamil Nadu",
+        "pincode": "641004",
+        "latitude": 11.02,
+        "longitude": 77.01
+      }
+    },
+    {
+      "id": "CUST-02",
+      "name": "Noyyal Knit Exports",
+      "industry": "Textiles",
+      "city": "Tiruppur",
+      "owner": "DEMO",
+      "credit_limit": 600000,
+      "contacts": [
+        {
+          "name": "Prakash Velusamy",
+          "job_title": "Stores Head",
+          "email": "stores@noyyalknit.example.com",
+          "phone": "+91 00000 04103"
+        },
+        {
+          "name": "Meenakshi Devi",
+          "job_title": "Commercial Lead",
+          "email": "commercial@noyyalknit.example.com",
+          "phone": "+91 00000 04104"
+        }
+      ],
+      "address": {
+        "line1": "44 Avinashi Road Shed B",
+        "city": "Tiruppur",
+        "state": "Tamil Nadu",
+        "pincode": "641603",
+        "latitude": 11.11,
+        "longitude": 77.34
+      }
+    },
+    {
+      "id": "CUST-03",
+      "name": "Vembanad Cold Chain",
+      "industry": "Food Processing",
+      "city": "Kochi",
+      "owner": "DEMO",
+      "credit_limit": 350000,
+      "contacts": [
+        {
+          "name": "Rency Mathew",
+          "job_title": "Cold Store Supervisor",
+          "email": "rency@vembanadcold.example.com",
+          "phone": "+91 00000 04105"
+        },
+        {
+          "name": "Ajith Nair",
+          "job_title": "Procurement Officer",
+          "email": "ajith@vembanadcold.example.com",
+          "phone": "+91 00000 04106"
+        }
+      ],
+      "address": {
+        "line1": "Plot 9 Aroor Logistics Zone",
+        "city": "Kochi",
+        "state": "Kerala",
+        "pincode": "682506",
+        "latitude": 9.93,
+        "longitude": 76.27
+      }
+    },
+    {
+      "id": "CUST-04",
+      "name": "Amaravathi Pumps Pvt Ltd",
+      "industry": "Manufacturing",
+      "city": "Coimbatore",
+      "owner": "DEMO",
+      "credit_limit": 500000,
+      "contacts": [
+        {
+          "name": "Vigneshwaran T",
+          "job_title": "Dispatch Manager",
+          "email": "dispatch@amaravathipumps.example.com",
+          "phone": "+91 00000 04107"
+        }
+      ],
+      "address": {
+        "line1": "72 Kurichi SIDCO Park",
+        "city": "Coimbatore",
+        "state": "Tamil Nadu",
+        "pincode": "641021",
+        "latitude": 10.97,
+        "longitude": 76.96
+      }
+    },
+    {
+      "id": "CUST-05",
+      "name": "Palakkad Spices and Oils",
+      "industry": "Agro Products",
+      "city": "Palakkad",
+      "owner": "DEMO",
+      "credit_limit": 250000,
+      "contacts": [
+        {
+          "name": "Harikrishnan P",
+          "job_title": "Plant Coordinator",
+          "email": "hari@palakkadspices.example.com",
+          "phone": "+91 00000 04108"
+        },
+        {
+          "name": "Fathima Beevi",
+          "job_title": "Accounts Officer",
+          "email": "fathima@palakkadspices.example.com",
+          "phone": "+91 00000 04109"
+        }
+      ],
+      "address": {
+        "line1": "12 Kanjikode Industrial Area",
+        "city": "Palakkad",
+        "state": "Kerala",
+        "pincode": "678621",
+        "latitude": 10.79,
+        "longitude": 76.65
+      }
+    },
+    {
+      "id": "CUST-06",
+      "name": "Vaigai Pharma Logistics",
+      "industry": "Pharmaceuticals",
+      "city": "Madurai",
+      "owner": "DEMO",
+      "credit_limit": 400000,
+      "contacts": [
+        {
+          "name": "Subhashini K",
+          "job_title": "QA and Warehouse Lead",
+          "email": "subhashini@vaigaipharma.example.com",
+          "phone": "+91 00000 04110"
+        }
+      ],
+      "address": {
+        "line1": "31 Kappalur Bypass Road",
+        "city": "Madurai",
+        "state": "Tamil Nadu",
+        "pincode": "625008",
+        "latitude": 9.92,
+        "longitude": 78.12
+      }
+    },
+    {
+      "id": "CUST-07",
+      "name": "Bhavani Loom Works",
+      "industry": "Textiles",
+      "city": "Erode",
+      "owner": "DEMO",
+      "credit_limit": 300000,
+      "contacts": [
+        {
+          "name": "Saravanan M",
+          "job_title": "Managing Partner",
+          "email": "saravanan@bhavaniloom.example.com",
+          "phone": "+91 00000 04111"
+        },
+        {
+          "name": "Geetha Lakshmi",
+          "job_title": "Purchase Clerk",
+          "email": "purchase@bhavaniloom.example.com",
+          "phone": "+91 00000 04112"
+        }
+      ],
+      "address": {
+        "line1": "55 Perundurai Road Unit 2",
+        "city": "Erode",
+        "state": "Tamil Nadu",
+        "pincode": "638011",
+        "latitude": 11.34,
+        "longitude": 77.72
+      }
+    },
+    {
+      "id": "CUST-08",
+      "name": "Malabar Rubber Seals",
+      "industry": "Automotive",
+      "city": "Thrissur",
+      "owner": "DEMO",
+      "credit_limit": 280000,
+      "contacts": [
+        {
+          "name": "Biju Antony",
+          "job_title": "Operations Head",
+          "email": "biju@malabarrubber.example.com",
+          "phone": "+91 00000 04113"
+        }
+      ],
+      "address": {
+        "line1": "8 Athani Industrial Estate",
+        "city": "Thrissur",
+        "state": "Kerala",
+        "pincode": "680581",
+        "latitude": 10.53,
+        "longitude": 76.21
+      }
+    },
+    {
+      "id": "CUST-09",
+      "name": "Anamalai Tea Packers",
+      "industry": "Beverages",
+      "city": "Pollachi",
+      "owner": "DEMO",
+      "credit_limit": 220000,
+      "contacts": [
+        {
+          "name": "Arvind Swaminathan",
+          "job_title": "Packing Incharge",
+          "email": "arvind@anamalatea.example.com",
+          "phone": "+91 00000 04114"
+        }
+      ],
+      "address": {
+        "line1": "23 Udumalpet Road",
+        "city": "Pollachi",
+        "state": "Tamil Nadu",
+        "pincode": "642001",
+        "latitude": 10.66,
+        "longitude": 77.01
+      }
+    },
+    {
+      "id": "CUST-10",
+      "name": "Shevaroy Castings Ltd",
+      "industry": "Foundry",
+      "city": "Salem",
+      "owner": "MANAGER",
+      "credit_limit": 550000,
+      "contacts": [
+        {
+          "name": "Mohanraj S",
+          "job_title": "Safety Officer",
+          "email": "safety@shevaroycast.example.com",
+          "phone": "+91 00000 04115"
+        },
+        {
+          "name": "Padmavathi R",
+          "job_title": "Finance Manager",
+          "email": "finance@shevaroycast.example.com",
+          "phone": "+91 00000 04116"
+        }
+      ],
+      "address": {
+        "line1": "104 Steel Plant Main Road",
+        "city": "Salem",
+        "state": "Tamil Nadu",
+        "pincode": "636013",
+        "latitude": 11.66,
+        "longitude": 78.15
+      }
+    },
+    {
+      "id": "CUST-11",
+      "name": "Kozhikode Marine Foods",
+      "industry": "Food Processing",
+      "city": "Kozhikode",
+      "owner": "MANAGER",
+      "credit_limit": 420000,
+      "contacts": [
+        {
+          "name": "Nisar Ahmed",
+          "job_title": "Logistics Manager",
+          "email": "nisar@kozhikodemarine.example.com",
+          "phone": "+91 00000 04117"
+        }
+      ],
+      "address": {
+        "line1": "14 Beypore Harbour Road",
+        "city": "Kozhikode",
+        "state": "Kerala",
+        "pincode": "673015",
+        "latitude": 11.25,
+        "longitude": 75.78
+      }
+    },
+    {
+      "id": "CUST-12",
+      "name": "Cauvery Hydraulics",
+      "industry": "Engineering",
+      "city": "Tiruchirappalli",
+      "owner": "MANAGER",
+      "credit_limit": 360000,
+      "contacts": [
+        {
+          "name": "Balasubramanian V",
+          "job_title": "Materials Head",
+          "email": "materials@cauveryhyd.example.com",
+          "phone": "+91 00000 04118"
+        }
+      ],
+      "address": {
+        "line1": "6 Thuvakudi Estate",
+        "city": "Tiruchirappalli",
+        "state": "Tamil Nadu",
+        "pincode": "620015",
+        "latitude": 10.79,
+        "longitude": 78.7
+      }
+    },
+    {
+      "id": "CUST-13",
+      "name": "Coromandel Electronics",
+      "industry": "Electronics",
+      "city": "Chennai",
+      "owner": "MANAGER",
+      "credit_limit": 700000,
+      "contacts": [
+        {
+          "name": "Srinivas Rao",
+          "job_title": "Supply Chain Director",
+          "email": "srinivas@coromandelelec.example.com",
+          "phone": "+91 00000 04119"
+        },
+        {
+          "name": "Rebecca Samuel",
+          "job_title": "IT Operations",
+          "email": "it@coromandelelec.example.com",
+          "phone": "+91 00000 04120"
+        }
+      ],
+      "address": {
+        "line1": "88 Guindy Industrial Estate",
+        "city": "Chennai",
+        "state": "Tamil Nadu",
+        "pincode": "600032",
+        "latitude": 13.01,
+        "longitude": 80.22
+      }
+    },
+    {
+      "id": "CUST-14",
+      "name": "Kollam Cashew Co-op",
+      "industry": "Agro Products",
+      "city": "Kollam",
+      "owner": "EMP-02",
+      "credit_limit": 240000,
+      "contacts": [
+        {
+          "name": "Reshma Krishnan",
+          "job_title": "Export Executive",
+          "email": "reshma@kollamcashew.example.com",
+          "phone": "+91 00000 04121"
+        }
+      ],
+      "address": {
+        "line1": "29 Kilikollur Market Road",
+        "city": "Kollam",
+        "state": "Kerala",
+        "pincode": "691004",
+        "latitude": 8.89,
+        "longitude": 76.61
+      }
+    },
+    {
+      "id": "CUST-15",
+      "name": "Ambur Safety Footwear",
+      "industry": "Footwear",
+      "city": "Vellore",
+      "owner": "EMP-02",
+      "credit_limit": 310000,
+      "contacts": [
+        {
+          "name": "Rizwan Basha",
+          "job_title": "Production Planner",
+          "email": "rizwan@amburfootwear.example.com",
+          "phone": "+91 00000 04122"
+        }
+      ],
+      "address": {
+        "line1": "15 Bypass Industrial Belt",
+        "city": "Vellore",
+        "state": "Tamil Nadu",
+        "pincode": "635802",
+        "latitude": 12.92,
+        "longitude": 79.13
+      }
+    }
+  ],
+  "leads": [
+    {
+      "id": "LEAD-01",
+      "person": "Gokulakrishnan M",
+      "organisation": "Nilgiri Herbals",
+      "job_title": "Purchase Head",
+      "city": "Coimbatore",
+      "email": "gokul@nilgiriherbals.example.com",
+      "phone": "+91 00000 04201",
+      "owner": "DEMO",
+      "created_day": -58,
+      "source": "Exhibition",
+      "status": "Quotation",
+      "need": "Monthly cartons and moisture sachets for export herbal tins"
+    },
+    {
+      "id": "LEAD-02",
+      "person": "Vineeth Kumar",
+      "organisation": "Aluva Dairy Fresh",
+      "job_title": "Plant Manager",
+      "city": "Kochi",
+      "email": "vineeth@aluvadairy.example.com",
+      "phone": "+91 00000 04202",
+      "owner": "DEMO",
+      "created_day": -52,
+      "source": "Reference",
+      "status": "Opportunity",
+      "need": "Cold-chain label rolls rated for chilled crate washing"
+    },
+    {
+      "id": "LEAD-03",
+      "person": "Sharmila Begum",
+      "organisation": "Dindigul Lock Systems",
+      "job_title": "Stores Supervisor",
+      "city": "Dindigul",
+      "email": "sharmila@dindigullocks.example.com",
+      "phone": "+91 00000 04203",
+      "owner": "DEMO",
+      "created_day": -46,
+      "source": "Cold Calling",
+      "status": "Interested",
+      "need": "Tamper-evident seals and VCI bags for brass assemblies"
+    },
+    {
+      "id": "LEAD-04",
+      "person": "Naveen Reddy",
+      "organisation": "Hosur Ev Components",
+      "job_title": "Warehouse Architect",
+      "city": "Hosur",
+      "email": "naveen@hosurev.example.com",
+      "phone": "+91 00000 04204",
+      "owner": "DEMO",
+      "created_day": -41,
+      "source": "Campaign",
+      "status": "Opportunity",
+      "need": "Dock portal RFID readers and antennas for battery rack tracking"
+    },
+    {
+      "id": "LEAD-05",
+      "person": "Chitra Venkataraman",
+      "organisation": "Karur Home Linens",
+      "job_title": "Export Coordinator",
+      "city": "Karur",
+      "email": "chitra@karurlinens.example.com",
+      "phone": "+91 00000 04205",
+      "owner": "DEMO",
+      "created_day": -38,
+      "source": "Exhibition",
+      "status": "Replied",
+      "need": "Edge protectors and PP strapping for palletised fabric bales"
+    },
+    {
+      "id": "LEAD-06",
+      "person": "Ashok Pillai",
+      "organisation": "Kottayam Latex Gloves",
+      "job_title": "QA Lead",
+      "city": "Kottayam",
+      "email": "ashok@kottayamlatex.example.com",
+      "phone": "+91 00000 04206",
+      "owner": "DEMO",
+      "created_day": -33,
+      "source": "Advertisement",
+      "status": "Open",
+      "need": "Thermal printers and synthetic drum labels for washroom line"
+    },
+    {
+      "id": "LEAD-07",
+      "person": "Revathi Selvam",
+      "organisation": "Sivakasi Print Pack",
+      "job_title": "Director",
+      "city": "Sivakasi",
+      "email": "revathi@sivakasipack.example.com",
+      "phone": "+91 00000 04207",
+      "owner": "DEMO",
+      "created_day": -29,
+      "source": "Walk In",
+      "status": "Lead",
+      "need": "Replacement stretch film and hot-melt adhesive pallets"
+    },
+    {
+      "id": "LEAD-08",
+      "person": "Syed Ibrahim",
+      "organisation": "Thoothukudi Salt Works",
+      "job_title": "Operations Officer",
+      "city": "Thoothukudi",
+      "email": "syed@tuticorinsalt.example.com",
+      "phone": "+91 00000 04208",
+      "owner": "DEMO",
+      "created_day": -26,
+      "source": "Reference",
+      "status": "Interested",
+      "need": "Dust-proof goggles, helmets and reflective dock cones"
+    },
+    {
+      "id": "LEAD-09",
+      "person": "Anandhi Murthy",
+      "organisation": "Namakkal Egg Logistics",
+      "job_title": "Fleet Manager",
+      "city": "Namakkal",
+      "email": "anandhi@namakkaleggs.example.com",
+      "phone": "+91 00000 04209",
+      "owner": "DEMO",
+      "created_day": -22,
+      "source": "Cold Calling",
+      "status": "Replied",
+      "need": "Partition dividers and packing tape for highway tray crates"
+    },
+    {
+      "id": "LEAD-10",
+      "person": "Jithin Kurian",
+      "organisation": "Kannur Handloom Exports",
+      "job_title": "Merchandiser",
+      "city": "Kannur",
+      "email": "jithin@kannurloom.example.com",
+      "phone": "+91 00000 04210",
+      "owner": "DEMO",
+      "created_day": -19,
+      "source": "Exhibition",
+      "status": "Lead",
+      "need": "UHF tag reels for retail garment carton verification"
+    },
+    {
+      "id": "LEAD-11",
+      "person": "Manoj Tiwari",
+      "organisation": "Ranipet Chemical Drums",
+      "job_title": "Safety Head",
+      "city": "Vellore",
+      "email": "manoj@ranipetchem.example.com",
+      "phone": "+91 00000 04211",
+      "owner": "DEMO",
+      "created_day": -16,
+      "source": "Campaign",
+      "status": "Opportunity",
+      "need": "Polyester waterproof labels and full-resin ribbons"
+    },
+    {
+      "id": "LEAD-12",
+      "person": "Preethi Natarajan",
+      "organisation": "Coimbatore Valve Tech",
+      "job_title": "Materials Planner",
+      "city": "Coimbatore",
+      "email": "preethi@cbevalves.example.com",
+      "phone": "+91 00000 04212",
+      "owner": "DEMO",
+      "created_day": -12,
+      "source": "Walk In",
+      "status": "Quotation",
+      "need": "Handheld readers with spare battery packs for foundry yard"
+    },
+    {
+      "id": "LEAD-13",
+      "person": "Rakesh Sharma",
+      "organisation": "Attibele Auto Plastics",
+      "job_title": "Logistics Lead",
+      "city": "Hosur",
+      "email": "rakesh@attibeleplastics.example.com",
+      "phone": "+91 00000 04213",
+      "owner": "DEMO",
+      "created_day": -8,
+      "source": "Reference",
+      "status": "Open",
+      "need": "Wireless 2D scanners and charging cradles for dispatch desks"
+    },
+    {
+      "id": "LEAD-14",
+      "person": "Deepthi Joseph",
+      "organisation": "Munnar Estate Coffee",
+      "job_title": "Packing Manager",
+      "city": "Idukki",
+      "email": "deepthi@munnarcoffee.example.com",
+      "phone": "+91 00000 04214",
+      "owner": "DEMO",
+      "created_day": -5,
+      "source": "Advertisement",
+      "status": "Lead",
+      "need": "Desiccant boxes and bubble rolls for monsoon transit protection"
+    },
+    {
+      "id": "LEAD-15",
+      "person": "Sathish Kumar",
+      "organisation": "Mettupalayam Cold Hubs",
+      "job_title": "Owner",
+      "city": "Coimbatore",
+      "email": "sathish@mpcoldhubs.example.com",
+      "phone": "+91 00000 04215",
+      "owner": "DEMO",
+      "created_day": -2,
+      "source": "Cold Calling",
+      "status": "Open",
+      "need": "Bulk earplug jars and nitrile glove cartons for packing staff"
+    },
+    {
+      "id": "LEAD-16",
+      "person": "Venugopal Iyer",
+      "organisation": "Theni Agro Exports",
+      "job_title": "Purchase Officer",
+      "city": "Theni",
+      "email": "venu@theniagro.example.com",
+      "phone": "+91 00000 04216",
+      "owner": "MANAGER",
+      "created_day": -49,
+      "source": "Exhibition",
+      "status": "Do Not Contact",
+      "need": "Locked into annual carton supplier contract for now"
+    },
+    {
+      "id": "LEAD-17",
+      "person": "Nandini Gopal",
+      "organisation": "Kanchipuram Silk Depot",
+      "job_title": "Inventory Manager",
+      "city": "Chennai",
+      "email": "nandini@kanchisilk.example.com",
+      "phone": "+91 00000 04217",
+      "owner": "MANAGER",
+      "created_day": -35,
+      "source": "Reference",
+      "status": "Opportunity",
+      "need": "Desktop RFID encoders and thermal label rolls for sari boxes"
+    },
+    {
+      "id": "LEAD-18",
+      "person": "Faisal Rahman",
+      "organisation": "Malappuram Solar Mounts",
+      "job_title": "Operations Manager",
+      "city": "Malappuram",
+      "email": "faisal@malappuramsolar.example.com",
+      "phone": "+91 00000 04218",
+      "owner": "MANAGER",
+      "created_day": -24,
+      "source": "Campaign",
+      "status": "Interested",
+      "need": "Safety shoes, vests and helmets for 80 field installers"
+    },
+    {
+      "id": "LEAD-19",
+      "person": "Gayathri Subbu",
+      "organisation": "Thanjavur Rice Mills",
+      "job_title": "Dispatch Lead",
+      "city": "Thanjavur",
+      "email": "gayathri@thanjavurrice.example.com",
+      "phone": "+91 00000 04219",
+      "owner": "MANAGER",
+      "created_day": -17,
+      "source": "Walk In",
+      "status": "Replied",
+      "need": "Stretch film rolls and barcode scanner cradles"
+    },
+    {
+      "id": "LEAD-20",
+      "person": "Rameshwar Prasad",
+      "organisation": "Cuddalore Marine Paints",
+      "job_title": "Store Keeper",
+      "city": "Cuddalore",
+      "email": "rameshwar@cuddalorepaints.example.com",
+      "phone": "+91 00000 04220",
+      "owner": "MANAGER",
+      "created_day": -11,
+      "source": "Cold Calling",
+      "status": "Open",
+      "need": "Solvent-resistant synthetic labels for drum batch codes"
+    },
+    {
+      "id": "LEAD-21",
+      "person": "Sujatha Menon",
+      "organisation": "Alappuzha Coir Mats",
+      "job_title": "Export Manager",
+      "city": "Alappuzha",
+      "email": "sujatha@alappuzhacoir.example.com",
+      "phone": "+91 00000 04221",
+      "owner": "MANAGER",
+      "created_day": -4,
+      "source": "Exhibition",
+      "status": "Lead",
+      "need": "Corrugated corner protectors for containerised bale exports"
+    },
+    {
+      "id": "LEAD-22",
+      "person": "Bharathwaj S",
+      "organisation": "Nagercoil Wind Spares",
+      "job_title": "Maintenance Lead",
+      "city": "Nagercoil",
+      "email": "bharath@nagercoilwind.example.com",
+      "phone": "+91 00000 04222",
+      "owner": "EMP-02",
+      "created_day": -42,
+      "source": "Campaign",
+      "status": "Interested",
+      "need": "Annual safety gear kit replenishment for turbine crews"
+    },
+    {
+      "id": "LEAD-23",
+      "person": "Latha Madhavan",
+      "organisation": "Krishnagiri Mango Pulp",
+      "job_title": "Plant Coordinator",
+      "city": "Krishnagiri",
+      "email": "latha@krishnagirimango.example.com",
+      "phone": "+91 00000 04223",
+      "owner": "EMP-02",
+      "created_day": -21,
+      "source": "Advertisement",
+      "status": "Replied",
+      "need": "Hot-melt adhesive granules for automated aseptic carton line"
+    },
+    {
+      "id": "LEAD-24",
+      "person": "Kiran Shetty",
+      "organisation": "Ooty Bakery Supply",
+      "job_title": "Proprietor",
+      "city": "Nilgiris",
+      "email": "kiran@ootybakery.example.com",
+      "phone": "+91 00000 04224",
+      "owner": "EMP-02",
+      "created_day": -9,
+      "source": "Walk In",
+      "status": "Lead",
+      "need": "Small-batch thermal shipping labels and packing tape"
+    },
+    {
+      "id": "LEAD-25",
+      "person": "Shabana Parveen",
+      "organisation": "Thiruvananthapuram MedTech",
+      "job_title": "Procurement Lead",
+      "city": "Thiruvananthapuram",
+      "email": "shabana@tvmmedtech.example.com",
+      "phone": "+91 00000 04225",
+      "owner": "EMP-02",
+      "created_day": -3,
+      "source": "Reference",
+      "status": "Opportunity",
+      "need": "Void security seals and sterile room nitrile gloves"
+    }
+  ],
+  "deals": [
+    {
+      "id": "DEAL-01",
+      "party": "LEAD-01",
+      "owner": "DEMO",
+      "created_day": -50,
+      "close_day": 9,
+      "amount": 185000,
+      "probability": 70,
+      "outcome": "Open",
+      "lost_reason": null,
+      "stage": "Proposal/Price Quote"
+    },
+    {
+      "id": "DEAL-02",
+      "party": "LEAD-02",
+      "owner": "DEMO",
+      "created_day": -45,
+      "close_day": 14,
+      "amount": 240000,
+      "probability": 55,
+      "outcome": "Open",
+      "lost_reason": null,
+      "stage": "Value Proposition"
+    },
+    {
+      "id": "DEAL-03",
+      "party": "LEAD-04",
+      "owner": "DEMO",
+      "created_day": -39,
+      "close_day": 6,
+      "amount": 495000,
+      "probability": 80,
+      "outcome": "Open",
+      "lost_reason": null,
+      "stage": "Negotiation/Review"
+    },
+    {
+      "id": "DEAL-04",
+      "party": "LEAD-11",
+      "owner": "DEMO",
+      "created_day": -14,
+      "close_day": 21,
+      "amount": 142000,
+      "probability": 40,
+      "outcome": "Open",
+      "lost_reason": null,
+      "stage": "Needs Analysis"
+    },
+    {
+      "id": "DEAL-05",
+      "party": "LEAD-12",
+      "owner": "DEMO",
+      "created_day": -10,
+      "close_day": 11,
+      "amount": 310000,
+      "probability": 65,
+      "outcome": "Open",
+      "lost_reason": null,
+      "stage": "Proposal/Price Quote"
+    },
+    {
+      "id": "DEAL-06",
+      "party": "CUST-01",
+      "owner": "DEMO",
+      "created_day": -48,
+      "close_day": -18,
+      "amount": 275000,
+      "probability": 100,
+      "outcome": "Won",
+      "lost_reason": null,
+      "stage": "Negotiation/Review"
+    },
+    {
+      "id": "DEAL-07",
+      "party": "CUST-02",
+      "owner": "DEMO",
+      "created_day": -40,
+      "close_day": -11,
+      "amount": 340000,
+      "probability": 100,
+      "outcome": "Won",
+      "lost_reason": null,
+      "stage": "Negotiation/Review"
+    },
+    {
+      "id": "DEAL-08",
+      "party": "CUST-05",
+      "owner": "DEMO",
+      "created_day": -35,
+      "close_day": -9,
+      "amount": 96000,
+      "probability": 0,
+      "outcome": "Lost",
+      "lost_reason": "Local carton mill undercut pricing by 8 percent",
+      "stage": "Proposal/Price Quote"
+    },
+    {
+      "id": "DEAL-09",
+      "party": "CUST-03",
+      "owner": "DEMO",
+      "created_day": -20,
+      "close_day": 18,
+      "amount": 165000,
+      "probability": 45,
+      "outcome": "Open",
+      "lost_reason": null,
+      "stage": "Identifying Decision Makers"
+    },
+    {
+      "id": "DEAL-10",
+      "party": "CUST-06",
+      "owner": "DEMO",
+      "created_day": -15,
+      "close_day": 25,
+      "amount": 128000,
+      "probability": 30,
+      "outcome": "Open",
+      "lost_reason": null,
+      "stage": "Qualification"
+    },
+    {
+      "id": "DEAL-11",
+      "party": "LEAD-03",
+      "owner": "DEMO",
+      "created_day": -32,
+      "close_day": -4,
+      "amount": 88000,
+      "probability": 0,
+      "outcome": "Lost",
+      "lost_reason": "Project deferred until plant expansion clears",
+      "stage": "Value Proposition"
+    },
+    {
+      "id": "DEAL-12",
+      "party": "LEAD-17",
+      "owner": "MANAGER",
+      "created_day": -30,
+      "close_day": 12,
+      "amount": 225000,
+      "probability": 60,
+      "outcome": "Open",
+      "lost_reason": null,
+      "stage": "Proposal/Price Quote"
+    },
+    {
+      "id": "DEAL-13",
+      "party": "CUST-10",
+      "owner": "MANAGER",
+      "created_day": -44,
+      "close_day": -14,
+      "amount": 410000,
+      "probability": 100,
+      "outcome": "Won",
+      "lost_reason": null,
+      "stage": "Negotiation/Review"
+    },
+    {
+      "id": "DEAL-14",
+      "party": "CUST-13",
+      "owner": "MANAGER",
+      "created_day": -28,
+      "close_day": 19,
+      "amount": 520000,
+      "probability": 50,
+      "outcome": "Open",
+      "lost_reason": null,
+      "stage": "Identifying Decision Makers"
+    },
+    {
+      "id": "DEAL-15",
+      "party": "LEAD-18",
+      "owner": "MANAGER",
+      "created_day": -18,
+      "close_day": 28,
+      "amount": 195000,
+      "probability": 25,
+      "outcome": "Open",
+      "lost_reason": null,
+      "stage": "Qualification"
+    },
+    {
+      "id": "DEAL-16",
+      "party": "LEAD-25",
+      "owner": "EMP-02",
+      "created_day": -3,
+      "close_day": 16,
+      "amount": 154000,
+      "probability": 35,
+      "outcome": "Open",
+      "lost_reason": null,
+      "stage": "Needs Analysis"
+    },
+    {
+      "id": "DEAL-17",
+      "party": "CUST-14",
+      "owner": "EMP-02",
+      "created_day": -34,
+      "close_day": -6,
+      "amount": 112000,
+      "probability": 100,
+      "outcome": "Won",
+      "lost_reason": null,
+      "stage": "Negotiation/Review"
+    },
+    {
+      "id": "DEAL-18",
+      "party": "CUST-15",
+      "owner": "EMP-02",
+      "created_day": -27,
+      "close_day": -2,
+      "amount": 79000,
+      "probability": 0,
+      "outcome": "Lost",
+      "lost_reason": "Required credit window longer than approved limit",
+      "stage": "Negotiation/Review"
+    }
+  ],
+  "activities": [
+    { "id": "ACT-01", "about": "LEAD-01", "owner": "DEMO", "day": -55, "type": "Call", "text": "Spoke with Gokul about monthly carton dimensions and liner ply strength." },
+    { "id": "ACT-02", "about": "DEAL-01", "owner": "DEMO", "day": -41, "type": "Email", "text": "Sent revised unit pricing for 500 cartons and desiccant packs." },
+    { "id": "ACT-03", "about": "LEAD-02", "owner": "DEMO", "day": -48, "type": "Meeting", "text": "Walked through Aroor dairy cold room to check condensation on crates." },
+    { "id": "ACT-04", "about": "DEAL-02", "owner": "DEMO", "day": -30, "type": "Note", "text": "Freezer label peel test passed on wet polycarbonate totes." },
+    { "id": "ACT-05", "about": "LEAD-03", "owner": "DEMO", "day": -42, "type": "Call", "text": "Asked for void seal pricing in rolls of 500." },
+    { "id": "ACT-06", "about": "DEAL-11", "owner": "DEMO", "day": -4, "type": "Email", "text": "Logged hold reason after buyer postponed line expansion." },
+    { "id": "ACT-07", "about": "LEAD-04", "owner": "DEMO", "day": -37, "type": "Meeting", "text": "Site survey for two dock portals and antenna clearance above roller doors." },
+    { "id": "ACT-08", "about": "DEAL-03", "owner": "DEMO", "day": -12, "type": "Email", "text": "Shared fixed reader warranty terms and installation lead time." },
+    { "id": "ACT-09", "about": "DEAL-03", "owner": "DEMO", "day": -3, "type": "Call", "text": "Procurement finalizing PO sign-off; asked for 5 percent antenna discount." },
+    { "id": "ACT-10", "about": "LEAD-05", "owner": "DEMO", "day": -33, "type": "Call", "text": "Confirmed corner board thickness used for US bale shipments." },
+    { "id": "ACT-11", "about": "LEAD-06", "owner": "DEMO", "day": -28, "type": "Email", "text": "Forwarded industrial printer brochure and resin ribbon compatibility chart." },
+    { "id": "ACT-12", "about": "LEAD-07", "owner": "DEMO", "day": -24, "type": "Note", "text": "Walked into counter asking for urgent film roll price list." },
+    { "id": "ACT-13", "about": "LEAD-08", "owner": "DEMO", "day": -21, "type": "Call", "text": "Discussed dock safety cone weight for windy coastal yards." },
+    { "id": "ACT-14", "about": "LEAD-09", "owner": "DEMO", "day": -18, "type": "Email", "text": "Sent tape roll carton count and freight slab from Coimbatore." },
+    { "id": "ACT-15", "about": "LEAD-10", "owner": "DEMO", "day": -16, "type": "Note", "text": "Needs follow-up after trade show catalogue review." },
+    { "id": "ACT-16", "about": "LEAD-11", "owner": "DEMO", "day": -13, "type": "Meeting", "text": "Checked solvent drum surfaces to match polyester stock adhesive." },
+    { "id": "ACT-17", "about": "DEAL-04", "owner": "DEMO", "day": -6, "type": "Call", "text": "Confirmed printhead compatibility with existing shipping printers." },
+    { "id": "ACT-18", "about": "LEAD-12", "owner": "DEMO", "day": -9, "type": "Meeting", "text": "Tested handheld range in valve yard with steel racks." },
+    { "id": "ACT-19", "about": "DEAL-05", "owner": "DEMO", "day": -2, "type": "Email", "text": "Sent combined quote covering three handhelds and six spare batteries." },
+    { "id": "ACT-20", "about": "LEAD-13", "owner": "DEMO", "day": -5, "type": "Call", "text": "Buyer asked for wireless scanner cradle replacement lead time." },
+    { "id": "ACT-21", "about": "DEAL-06", "owner": "DEMO", "day": -19, "type": "Meeting", "text": "Signed annual carton and tape supply terms with Suresh." },
+    { "id": "ACT-22", "about": "DEAL-07", "owner": "DEMO", "day": -11, "type": "Call", "text": "Order confirmed for knit export packaging lot." },
+    { "id": "ACT-23", "about": "DEAL-09", "owner": "DEMO", "day": -7, "type": "Call", "text": "Need finance director intro before finalising cold-chain label slab." },
+    { "id": "ACT-24", "about": "DEAL-10", "owner": "DEMO", "day": -1, "type": "Note", "text": "Waiting on QA team sign-off for void seal tamper specs." },
+    { "id": "ACT-25", "about": "LEAD-17", "owner": "MANAGER", "day": -31, "type": "Call", "text": "Explained desktop encoder setup for silk sari box barcodes." },
+    { "id": "ACT-26", "about": "DEAL-12", "owner": "MANAGER", "day": -15, "type": "Email", "text": "Shared pricing sheet with two-year support option." },
+    { "id": "ACT-27", "about": "LEAD-18", "owner": "MANAGER", "day": -20, "type": "Meeting", "text": "Reviewed safety vest size breakdown across installer teams." },
+    { "id": "ACT-28", "about": "DEAL-15", "owner": "MANAGER", "day": -8, "type": "Note", "text": "Requested GST certificate before issuing credit approval." },
+    { "id": "ACT-29", "about": "LEAD-19", "owner": "MANAGER", "day": -14, "type": "Call", "text": "Discussed monthly stretch film dispatch frequency." },
+    { "id": "ACT-30", "about": "LEAD-20", "owner": "MANAGER", "day": -9, "type": "Email", "text": "Sent chemical resistance spec note for synthetic labels." },
+    { "id": "ACT-31", "about": "DEAL-13", "owner": "MANAGER", "day": -14, "type": "Meeting", "text": "Closed foundry PPE order with quarterly restock schedule." },
+    { "id": "ACT-32", "about": "DEAL-14", "owner": "MANAGER", "day": -5, "type": "Call", "text": "Technical team asked for fixed reader PoE wiring diagram." },
+    { "id": "ACT-33", "about": "LEAD-21", "owner": "MANAGER", "day": -2, "type": "Note", "text": "Asked to send corner protector freight quote to Alappuzha." },
+    { "id": "ACT-34", "about": "LEAD-16", "owner": "MANAGER", "day": -40, "type": "Call", "text": "Marked closed after buyer confirmed existing contract lock-in." },
+    { "id": "ACT-35", "about": "LEAD-22", "owner": "EMP-02", "day": -36, "type": "Call", "text": "Shared full safety shoe and helmet sizing sheet." },
+    { "id": "ACT-36", "about": "LEAD-23", "owner": "EMP-02", "day": -17, "type": "Email", "text": "Confirmed pellet bag batch shelf life and MOQ." },
+    { "id": "ACT-37", "about": "LEAD-24", "owner": "EMP-02", "day": -6, "type": "Note", "text": "Buyer wants walk-in pickup pricing for thermal label rolls." },
+    { "id": "ACT-38", "about": "DEAL-16", "owner": "EMP-02", "day": -2, "type": "Call", "text": "Reviewed cleanroom nitrile glove box volumes with procurement." },
+    { "id": "ACT-39", "about": "DEAL-03", "owner": "EMP-03", "day": -4, "type": "Note", "text": "Checked antenna bracket dimensions against roller shutter gap." },
+    { "id": "ACT-40", "about": "DEAL-07", "owner": "EMP-01", "day": -10, "type": "Note", "text": "Verified pallet stock before dispatch promised to Tiruppur." }
+  ],
+  "tasks": [
+    { "id": "TSK-01", "about": "DEAL-01", "owner": "DEMO", "due_day": -4, "priority": "High", "text": "Chase purchase order sign-off for export cartons" },
+    { "id": "TSK-02", "about": "DEAL-03", "owner": "DEMO", "due_day": -2, "priority": "High", "text": "Send antenna discount approval note to Hosur buyer" },
+    { "id": "TSK-03", "about": "LEAD-06", "owner": "DEMO", "due_day": -1, "priority": "Medium", "text": "Follow up on industrial printer brochure email" },
+    { "id": "TSK-04", "about": "DEAL-09", "owner": "DEMO", "due_day": 0, "priority": "High", "text": "Call Kochi finance contact about cold-chain label slab" },
+    { "id": "TSK-05", "about": "LEAD-08", "owner": "DEMO", "due_day": 0, "priority": "Medium", "text": "Confirm freight charges for dock cones to Thoothukudi" },
+    { "id": "TSK-06", "about": "DEAL-05", "owner": "DEMO", "due_day": 0, "priority": "High", "text": "Check spare battery stock before confirming lead time" },
+    { "id": "TSK-07", "about": "LEAD-13", "owner": "DEMO", "due_day": 2, "priority": "Medium", "text": "Send scanner cradle datasheet and warranty copy" },
+    { "id": "TSK-08", "about": "LEAD-05", "owner": "DEMO", "due_day": 3, "priority": "Low", "text": "Share corner board quote for monthly export bales" },
+    { "id": "TSK-09", "about": "DEAL-04", "owner": "DEMO", "due_day": 5, "priority": "Medium", "text": "Confirm resin ribbon test result on chemical drums" },
+    { "id": "TSK-10", "about": "LEAD-14", "owner": "DEMO", "due_day": 7, "priority": "Low", "text": "Call coffee packing manager after monsoon stock check" },
+    { "id": "TSK-11", "about": "DEAL-10", "owner": "DEMO", "due_day": 9, "priority": "Medium", "text": "Prepare tamper seal compliance sheet for QA" },
+    { "id": "TSK-12", "about": "LEAD-15", "owner": "DEMO", "due_day": 11, "priority": "Low", "text": "Send bulk glove and earplug price tiers" },
+    { "id": "TSK-13", "about": "DEAL-12", "owner": "MANAGER", "due_day": -3, "priority": "High", "text": "Review discount cap on desktop RFID encoder quote" },
+    { "id": "TSK-14", "about": "DEAL-14", "owner": "MANAGER", "due_day": 0, "priority": "High", "text": "Forward PoE wiring guide to Chennai IT team" },
+    { "id": "TSK-15", "about": "LEAD-18", "owner": "MANAGER", "due_day": 4, "priority": "Medium", "text": "Verify GST registration document before quoting" },
+    { "id": "TSK-16", "about": "LEAD-19", "owner": "MANAGER", "due_day": 6, "priority": "Low", "text": "Schedule call on quarterly stretch film blanket order" },
+    { "id": "TSK-17", "about": "LEAD-21", "owner": "MANAGER", "due_day": 10, "priority": "Low", "text": "Prepare Alappuzha lorry freight slab estimate" },
+    { "id": "TSK-18", "about": "DEAL-16", "owner": "EMP-02", "due_day": -2, "priority": "Medium", "text": "Check expiry shelf life on nitrile glove lot" },
+    { "id": "TSK-19", "about": "LEAD-22", "owner": "EMP-02", "due_day": 3, "priority": "Medium", "text": "Confirm helmet colour preference for wind crew" },
+    { "id": "TSK-20", "about": "LEAD-23", "owner": "EMP-02", "due_day": 8, "priority": "Low", "text": "Follow up on adhesive pellet trial feedback" }
+  ],
+  "quotations": [
+    {
+      "id": "QTN-01",
+      "customer": "CUST-01",
+      "owner": "DEMO",
+      "day": -46,
+      "valid_until_day": -16,
+      "status": "Ordered",
+      "lines": [
+        { "item_code": "PKG-1001", "qty": 600, "rate": 56 },
+        { "item_code": "PKG-1004", "qty": 80, "rate": 74 }
+      ]
+    },
+    {
+      "id": "QTN-02",
+      "customer": "CUST-02",
+      "owner": "DEMO",
+      "day": -38,
+      "valid_until_day": -8,
+      "status": "Ordered",
+      "lines": [
+        { "item_code": "PKG-1002", "qty": 45, "rate": 510 },
+        { "item_code": "LBL-2001", "qty": 30, "rate": 350 }
+      ]
+    },
+    {
+      "id": "QTN-03",
+      "customer": "CUST-03",
+      "owner": "DEMO",
+      "day": -29,
+      "valid_until_day": -5,
+      "status": "Expired",
+      "lines": [
+        { "item_code": "LBL-2004", "qty": 40, "rate": 490 },
+        { "item_code": "SAF-3006", "qty": 20, "rate": 560 }
+      ]
+    },
+    {
+      "id": "QTN-04",
+      "customer": "CUST-04",
+      "owner": "DEMO",
+      "day": -22,
+      "valid_until_day": 8,
+      "status": "Ordered",
+      "lines": [
+        { "item_code": "RFD-4001", "qty": 2, "rate": 68500 },
+        { "item_code": "SPR-5004", "qty": 4, "rate": 4250 }
+      ]
+    },
+    {
+      "id": "QTN-05",
+      "customer": "CUST-05",
+      "owner": "DEMO",
+      "day": -33,
+      "valid_until_day": -3,
+      "status": "Lost",
+      "lines": [
+        { "item_code": "PKG-1001", "qty": 800, "rate": 57 },
+        { "item_code": "PKG-1005", "qty": 400, "rate": 26 }
+      ]
+    },
+    {
+      "id": "QTN-06",
+      "customer": "CUST-06",
+      "owner": "DEMO",
+      "day": -9,
+      "valid_until_day": 21,
+      "status": "Open",
+      "lines": [
+        { "item_code": "LBL-2005", "qty": 25, "rate": 1220 },
+        { "item_code": "PKG-1009", "qty": 12, "rate": 710 }
+      ]
+    },
+    {
+      "id": "QTN-07",
+      "customer": "CUST-07",
+      "owner": "DEMO",
+      "day": -4,
+      "valid_until_day": 26,
+      "status": "Open",
+      "lines": [
+        { "item_code": "PKG-1006", "qty": 20, "rate": 885 },
+        { "item_code": "PKG-1010", "qty": 120, "rate": 43 }
+      ]
+    },
+    {
+      "id": "QTN-08",
+      "customer": "CUST-10",
+      "owner": "MANAGER",
+      "day": -41,
+      "valid_until_day": -11,
+      "status": "Ordered",
+      "lines": [
+        { "item_code": "SAF-3004", "qty": 40, "rate": 1600 },
+        { "item_code": "SAF-3003", "qty": 50, "rate": 430 }
+      ]
+    },
+    {
+      "id": "QTN-09",
+      "customer": "CUST-11",
+      "owner": "MANAGER",
+      "day": -36,
+      "valid_until_day": -6,
+      "status": "Expired",
+      "lines": [
+        { "item_code": "LBL-2004", "qty": 30, "rate": 490 },
+        { "item_code": "PKG-1003", "qty": 10, "rate": 1280 }
+      ]
+    },
+    {
+      "id": "QTN-10",
+      "customer": "CUST-13",
+      "owner": "MANAGER",
+      "day": -6,
+      "valid_until_day": 24,
+      "status": "Open",
+      "lines": [
+        { "item_code": "RFD-4002", "qty": 2, "rate": 59000 },
+        { "item_code": "RFD-4005", "qty": 8, "rate": 7500 }
+      ]
+    },
+    {
+      "id": "QTN-11",
+      "customer": "CUST-14",
+      "owner": "EMP-02",
+      "day": -31,
+      "valid_until_day": -1,
+      "status": "Ordered",
+      "lines": [
+        { "item_code": "PKG-1007", "qty": 6, "rate": 5600 },
+        { "item_code": "LBL-2003", "qty": 15, "rate": 640 }
+      ]
+    },
+    {
+      "id": "QTN-12",
+      "customer": "CUST-15",
+      "owner": "EMP-02",
+      "day": -26,
+      "valid_until_day": -2,
+      "status": "Lost",
+      "lines": [
+        { "item_code": "SAF-3004", "qty": 30, "rate": 1620 },
+        { "item_code": "SAF-3007", "qty": 8, "rate": 1390 }
+      ]
+    }
+  ],
+  "sales_orders": [
+    {
+      "id": "SO-01",
+      "customer": "CUST-01",
+      "owner": "DEMO",
+      "quotation": "QTN-01",
+      "order_day": -44,
+      "delivery_day": -38,
+      "delivered_percent": 100,
+      "lines": [
+        { "item_code": "PKG-1001", "qty": 600, "rate": 56 },
+        { "item_code": "PKG-1004", "qty": 80, "rate": 74 }
+      ]
+    },
+    {
+      "id": "SO-02",
+      "customer": "CUST-02",
+      "owner": "DEMO",
+      "quotation": "QTN-02",
+      "order_day": -35,
+      "delivery_day": -29,
+      "delivered_percent": 100,
+      "lines": [
+        { "item_code": "PKG-1002", "qty": 45, "rate": 510 },
+        { "item_code": "LBL-2001", "qty": 30, "rate": 350 }
+      ]
+    },
+    {
+      "id": "SO-03",
+      "customer": "CUST-03",
+      "owner": "DEMO",
+      "quotation": null,
+      "order_day": -32,
+      "delivery_day": -25,
+      "delivered_percent": 100,
+      "lines": [
+        { "item_code": "LBL-2004", "qty": 25, "rate": 490 },
+        { "item_code": "SAF-3006", "qty": 15, "rate": 560 }
+      ]
+    },
+    {
+      "id": "SO-04",
+      "customer": "CUST-04",
+      "owner": "DEMO",
+      "quotation": "QTN-04",
+      "order_day": -19,
+      "delivery_day": -12,
+      "delivered_percent": 100,
+      "lines": [
+        { "item_code": "RFD-4001", "qty": 2, "rate": 68500 },
+        { "item_code": "SPR-5004", "qty": 4, "rate": 4250 }
+      ]
+    },
+    {
+      "id": "SO-05",
+      "customer": "CUST-05",
+      "owner": "DEMO",
+      "quotation": null,
+      "order_day": -28,
+      "delivery_day": -21,
+      "delivered_percent": 100,
+      "lines": [
+        { "item_code": "PKG-1009", "qty": 10, "rate": 710 },
+        { "item_code": "PKG-1003", "qty": 8, "rate": 1280 }
+      ]
+    },
+    {
+      "id": "SO-06",
+      "customer": "CUST-06",
+      "owner": "DEMO",
+      "quotation": null,
+      "order_day": -24,
+      "delivery_day": -16,
+      "delivered_percent": 60,
+      "lines": [
+        { "item_code": "LBL-2005", "qty": 15, "rate": 1240 },
+        { "item_code": "SAF-3006", "qty": 20, "rate": 560 }
+      ]
+    },
+    {
+      "id": "SO-07",
+      "customer": "CUST-07",
+      "owner": "DEMO",
+      "quotation": null,
+      "order_day": -18,
+      "delivery_day": -10,
+      "delivered_percent": 100,
+      "lines": [
+        { "item_code": "PKG-1006", "qty": 12, "rate": 890 },
+        { "item_code": "PKG-1010", "qty": 80, "rate": 44 }
+      ]
+    },
+    {
+      "id": "SO-08",
+      "customer": "CUST-08",
+      "owner": "DEMO",
+      "quotation": null,
+      "order_day": -14,
+      "delivery_day": -5,
+      "delivered_percent": 50,
+      "lines": [
+        { "item_code": "PKG-1008", "qty": 20, "rate": 980 },
+        { "item_code": "SAF-3002", "qty": 40, "rate": 128 }
+      ]
+    },
+    {
+      "id": "SO-09",
+      "customer": "CUST-09",
+      "owner": "DEMO",
+      "quotation": null,
+      "order_day": -9,
+      "delivery_day": -2,
+      "delivered_percent": 0,
+      "lines": [
+        { "item_code": "PKG-1001", "qty": 200, "rate": 57 },
+        { "item_code": "LBL-2001", "qty": 12, "rate": 350 }
+      ]
+    },
+    {
+      "id": "SO-10",
+      "customer": "CUST-01",
+      "owner": "DEMO",
+      "quotation": null,
+      "order_day": -5,
+      "delivery_day": 3,
+      "delivered_percent": 0,
+      "lines": [
+        { "item_code": "PKG-1005", "qty": 150, "rate": 26 },
+        { "item_code": "RFD-4004", "qty": 1, "rate": 15400 }
+      ]
+    },
+    {
+      "id": "SO-11",
+      "customer": "CUST-02",
+      "owner": "DEMO",
+      "quotation": null,
+      "order_day": -2,
+      "delivery_day": 6,
+      "delivered_percent": 0,
+      "lines": [
+        { "item_code": "LBL-2002", "qty": 3, "rate": 8350 },
+        { "item_code": "LBL-2003", "qty": 10, "rate": 645 }
+      ]
+    },
+    {
+      "id": "SO-12",
+      "customer": "CUST-10",
+      "owner": "MANAGER",
+      "quotation": "QTN-08",
+      "order_day": -39,
+      "delivery_day": -31,
+      "delivered_percent": 100,
+      "lines": [
+        { "item_code": "SAF-3004", "qty": 40, "rate": 1600 },
+        { "item_code": "SAF-3003", "qty": 50, "rate": 430 }
+      ]
+    },
+    {
+      "id": "SO-13",
+      "customer": "CUST-11",
+      "owner": "MANAGER",
+      "quotation": null,
+      "order_day": -26,
+      "delivery_day": -19,
+      "delivered_percent": 100,
+      "lines": [
+        { "item_code": "LBL-2004", "qty": 18, "rate": 490 },
+        { "item_code": "SAF-3001", "qty": 30, "rate": 245 }
+      ]
+    },
+    {
+      "id": "SO-14",
+      "customer": "CUST-12",
+      "owner": "MANAGER",
+      "quotation": null,
+      "order_day": -15,
+      "delivery_day": -6,
+      "delivered_percent": 75,
+      "lines": [
+        { "item_code": "SAF-3005", "qty": 25, "rate": 220 },
+        { "item_code": "SAF-3008", "qty": 12, "rate": 590 }
+      ]
+    },
+    {
+      "id": "SO-15",
+      "customer": "CUST-13",
+      "owner": "MANAGER",
+      "quotation": null,
+      "order_day": -6,
+      "delivery_day": 4,
+      "delivered_percent": 0,
+      "lines": [
+        { "item_code": "LBL-2008", "qty": 1, "rate": 49500 },
+        { "item_code": "LBL-2007", "qty": 8, "rate": 1120 }
+      ]
+    },
+    {
+      "id": "SO-16",
+      "customer": "CUST-14",
+      "owner": "EMP-02",
+      "quotation": "QTN-11",
+      "order_day": -29,
+      "delivery_day": -22,
+      "delivered_percent": 100,
+      "lines": [
+        { "item_code": "PKG-1007", "qty": 6, "rate": 5600 },
+        { "item_code": "LBL-2003", "qty": 15, "rate": 640 }
+      ]
+    },
+    {
+      "id": "SO-17",
+      "customer": "CUST-15",
+      "owner": "EMP-02",
+      "quotation": null,
+      "order_day": -12,
+      "delivery_day": -4,
+      "delivered_percent": 100,
+      "lines": [
+        { "item_code": "SAF-3007", "qty": 10, "rate": 1390 },
+        { "item_code": "PKG-1004", "qty": 30, "rate": 74 }
+      ]
+    },
+    {
+      "id": "SO-18",
+      "customer": "CUST-14",
+      "owner": "EMP-02",
+      "quotation": null,
+      "order_day": -3,
+      "delivery_day": 8,
+      "delivered_percent": 0,
+      "lines": [
+        { "item_code": "PKG-1002", "qty": 20, "rate": 510 },
+        { "item_code": "LBL-2006", "qty": 6, "rate": 860 }
+      ]
+    }
+  ],
+  "invoices": [
+    {
+      "id": "INV-01",
+      "customer": "CUST-01",
+      "owner": "DEMO",
+      "sales_order": "SO-01",
+      "day": -40,
+      "due_day": -10,
+      "paid_percent": 100,
+      "payment_day": -18,
+      "lines": [
+        { "item_code": "PKG-1001", "qty": 600, "rate": 56 },
+        { "item_code": "PKG-1004", "qty": 80, "rate": 74 }
+      ]
+    },
+    {
+      "id": "INV-02",
+      "customer": "CUST-02",
+      "owner": "DEMO",
+      "sales_order": "SO-02",
+      "day": -34,
+      "due_day": -4,
+      "paid_percent": 100,
+      "payment_day": -12,
+      "lines": [
+        { "item_code": "PKG-1002", "qty": 45, "rate": 510 },
+        { "item_code": "LBL-2001", "qty": 30, "rate": 350 }
+      ]
+    },
+    {
+      "id": "INV-03",
+      "customer": "CUST-03",
+      "owner": "DEMO",
+      "sales_order": "SO-03",
+      "day": -30,
+      "due_day": 0,
+      "paid_percent": 100,
+      "payment_day": -9,
+      "lines": [
+        { "item_code": "LBL-2004", "qty": 25, "rate": 490 },
+        { "item_code": "SAF-3006", "qty": 15, "rate": 560 }
+      ]
+    },
+    {
+      "id": "INV-04",
+      "customer": "CUST-04",
+      "owner": "DEMO",
+      "sales_order": "SO-04",
+      "day": -18,
+      "due_day": 12,
+      "paid_percent": 100,
+      "payment_day": -4,
+      "lines": [
+        { "item_code": "RFD-4001", "qty": 2, "rate": 68500 },
+        { "item_code": "SPR-5004", "qty": 4, "rate": 4250 }
+      ]
+    },
+    {
+      "id": "INV-05",
+      "customer": "CUST-10",
+      "owner": "MANAGER",
+      "sales_order": "SO-12",
+      "day": -37,
+      "due_day": -7,
+      "paid_percent": 100,
+      "payment_day": -15,
+      "lines": [
+        { "item_code": "SAF-3004", "qty": 40, "rate": 1600 },
+        { "item_code": "SAF-3003", "qty": 50, "rate": 430 }
+      ]
+    },
+    {
+      "id": "INV-06",
+      "customer": "CUST-11",
+      "owner": "MANAGER",
+      "sales_order": "SO-13",
+      "day": -24,
+      "due_day": 6,
+      "paid_percent": 100,
+      "payment_day": -6,
+      "lines": [
+        { "item_code": "LBL-2004", "qty": 18, "rate": 490 },
+        { "item_code": "SAF-3001", "qty": 30, "rate": 245 }
+      ]
+    },
+    {
+      "id": "INV-07",
+      "customer": "CUST-14",
+      "owner": "EMP-02",
+      "sales_order": "SO-16",
+      "day": -27,
+      "due_day": 3,
+      "paid_percent": 100,
+      "payment_day": -7,
+      "lines": [
+        { "item_code": "PKG-1007", "qty": 6, "rate": 5600 },
+        { "item_code": "LBL-2003", "qty": 15, "rate": 640 }
+      ]
+    },
+    {
+      "id": "INV-08",
+      "customer": "CUST-07",
+      "owner": "DEMO",
+      "sales_order": "SO-07",
+      "day": -16,
+      "due_day": 14,
+      "paid_percent": 100,
+      "payment_day": -3,
+      "lines": [
+        { "item_code": "PKG-1006", "qty": 12, "rate": 890 },
+        { "item_code": "PKG-1010", "qty": 80, "rate": 44 }
+      ]
+    },
+    {
+      "id": "INV-09",
+      "customer": "CUST-05",
+      "owner": "DEMO",
+      "sales_order": "SO-05",
+      "day": -26,
+      "due_day": -2,
+      "paid_percent": 50,
+      "payment_day": -10,
+      "lines": [
+        { "item_code": "PKG-1009", "qty": 10, "rate": 710 },
+        { "item_code": "PKG-1003", "qty": 8, "rate": 1280 }
+      ]
+    },
+    {
+      "id": "INV-10",
+      "customer": "CUST-06",
+      "owner": "DEMO",
+      "sales_order": "SO-06",
+      "day": -21,
+      "due_day": 9,
+      "paid_percent": 40,
+      "payment_day": -8,
+      "lines": [
+        { "item_code": "LBL-2005", "qty": 15, "rate": 1240 },
+        { "item_code": "SAF-3006", "qty": 20, "rate": 560 }
+      ]
+    },
+    {
+      "id": "INV-11",
+      "customer": "CUST-08",
+      "owner": "DEMO",
+      "sales_order": "SO-08",
+      "day": -12,
+      "due_day": 18,
+      "paid_percent": 60,
+      "payment_day": -2,
+      "lines": [
+        { "item_code": "PKG-1008", "qty": 20, "rate": 980 },
+        { "item_code": "SAF-3002", "qty": 40, "rate": 128 }
+      ]
+    },
+    {
+      "id": "INV-12",
+      "customer": "CUST-12",
+      "owner": "MANAGER",
+      "sales_order": "SO-14",
+      "day": -13,
+      "due_day": 17,
+      "paid_percent": 35,
+      "payment_day": -1,
+      "lines": [
+        { "item_code": "SAF-3005", "qty": 25, "rate": 220 },
+        { "item_code": "SAF-3008", "qty": 12, "rate": 590 }
+      ]
+    },
+    {
+      "id": "INV-13",
+      "customer": "CUST-15",
+      "owner": "EMP-02",
+      "sales_order": "SO-17",
+      "day": -10,
+      "due_day": 20,
+      "paid_percent": 50,
+      "payment_day": -2,
+      "lines": [
+        { "item_code": "SAF-3007", "qty": 10, "rate": 1390 },
+        { "item_code": "PKG-1004", "qty": 30, "rate": 74 }
+      ]
+    },
+    {
+      "id": "INV-14",
+      "customer": "CUST-01",
+      "owner": "DEMO",
+      "sales_order": null,
+      "day": -52,
+      "due_day": -22,
+      "paid_percent": 0,
+      "payment_day": null,
+      "lines": [
+        { "item_code": "LBL-2003", "qty": 20, "rate": 645 },
+        { "item_code": "SPR-5003", "qty": 2, "rate": 1950 }
+      ]
+    },
+    {
+      "id": "INV-15",
+      "customer": "CUST-05",
+      "owner": "DEMO",
+      "sales_order": null,
+      "day": -46,
+      "due_day": -16,
+      "paid_percent": 0,
+      "payment_day": null,
+      "lines": [
+        { "item_code": "PKG-1001", "qty": 250, "rate": 57 },
+        { "item_code": "PKG-1004", "qty": 40, "rate": 74 }
+      ]
+    },
+    {
+      "id": "INV-16",
+      "customer": "CUST-13",
+      "owner": "MANAGER",
+      "sales_order": null,
+      "day": -39,
+      "due_day": -9,
+      "paid_percent": 0,
+      "payment_day": null,
+      "lines": [
+        { "item_code": "RFD-4003", "qty": 1, "rate": 22800 },
+        { "item_code": "LBL-2002", "qty": 2, "rate": 8350 }
+      ]
+    },
+    {
+      "id": "INV-17",
+      "customer": "CUST-15",
+      "owner": "EMP-02",
+      "sales_order": null,
+      "day": -35,
+      "due_day": -5,
+      "paid_percent": 0,
+      "payment_day": null,
+      "lines": [
+        { "item_code": "SAF-3004", "qty": 10, "rate": 1620 }
+      ]
+    },
+    {
+      "id": "INV-18",
+      "customer": "CUST-09",
+      "owner": "DEMO",
+      "sales_order": "SO-09",
+      "day": -7,
+      "due_day": 23,
+      "paid_percent": 0,
+      "payment_day": null,
+      "lines": [
+        { "item_code": "PKG-1001", "qty": 200, "rate": 57 },
+        { "item_code": "LBL-2001", "qty": 12, "rate": 350 }
+      ]
+    },
+    {
+      "id": "INV-19",
+      "customer": "CUST-02",
+      "owner": "DEMO",
+      "sales_order": "SO-11",
+      "day": -1,
+      "due_day": 29,
+      "paid_percent": 0,
+      "payment_day": null,
+      "lines": [
+        { "item_code": "LBL-2002", "qty": 3, "rate": 8350 },
+        { "item_code": "LBL-2003", "qty": 10, "rate": 645 }
+      ]
+    },
+    {
+      "id": "INV-20",
+      "customer": "CUST-13",
+      "owner": "MANAGER",
+      "sales_order": "SO-15",
+      "day": -3,
+      "due_day": 27,
+      "paid_percent": 0,
+      "payment_day": null,
+      "lines": [
+        { "item_code": "LBL-2008", "qty": 1, "rate": 49500 },
+        { "item_code": "LBL-2007", "qty": 8, "rate": 1120 }
+      ]
+    }
+  ],
+  "returns": [
+    {
+      "id": "RET-01",
+      "invoice": "INV-01",
+      "day": -32,
+      "item_code": "PKG-1001",
+      "qty": 40,
+      "reason": "Outer bundle crushed by rain moisture during unloading"
+    },
+    {
+      "id": "RET-02",
+      "invoice": "INV-02",
+      "day": -24,
+      "item_code": "PKG-1002",
+      "qty": 5,
+      "reason": "Film rolls snapped along inner core edge on wrapper arm"
+    },
+    {
+      "id": "RET-03",
+      "invoice": "INV-10",
+      "day": -14,
+      "item_code": "LBL-2005",
+      "qty": 3,
+      "reason": "Silver backing peeled cleanly without leaving void mark"
+    },
+    {
+      "id": "RET-04",
+      "invoice": "INV-12",
+      "day": -7,
+      "item_code": "SAF-3005",
+      "qty": 6,
+      "reason": "Scratched lenses noticed inside sealed inner carton"
+    }
+  ],
+  "visits": [
+    { "id": "VIS-01", "customer": "CUST-01", "owner": "DEMO", "day": 0, "status": "Planned", "notes": "Collect overdue balance confirmation and review next carton schedule", "next_follow_up_day": 5 },
+    { "id": "VIS-02", "customer": "CUST-02", "owner": "DEMO", "day": 0, "status": "Planned", "notes": "Walk packing bay to check RFID tag reel feeding tension", "next_follow_up_day": 7 },
+    { "id": "VIS-03", "customer": "CUST-04", "owner": "DEMO", "day": 0, "status": "Planned", "notes": "Post-delivery check on handheld UHF readers and spare batteries", "next_follow_up_day": 10 },
+    { "id": "VIS-04", "customer": "CUST-07", "owner": "DEMO", "day": 0, "status": "Planned", "notes": "Discuss open quotation for PP strapping and corner boards", "next_follow_up_day": 4 },
+    { "id": "VIS-05", "customer": "CUST-09", "owner": "DEMO", "day": 0, "status": "Planned", "notes": "Confirm revised lorry slot for delayed tea carton order", "next_follow_up_day": 3 },
+    { "id": "VIS-06", "customer": "CUST-03", "owner": "DEMO", "day": -14, "status": "Completed", "notes": "Reviewed freezer label adhesion on chilled crates; ordered next batch", "next_follow_up_day": 6 },
+    { "id": "VIS-07", "customer": "CUST-05", "owner": "DEMO", "day": -11, "status": "Completed", "notes": "Part cheque promised next week; accounts asked for statement copy", "next_follow_up_day": 2 },
+    { "id": "VIS-08", "customer": "CUST-06", "owner": "DEMO", "day": -8, "status": "Completed", "notes": "Inspected void seal rejection lot and raised credit note request", "next_follow_up_day": 4 },
+    { "id": "VIS-09", "customer": "CUST-08", "owner": "DEMO", "day": -5, "status": "Completed", "notes": "Delivered half of VCI bag order; balance due on next route", "next_follow_up_day": 5 },
+    { "id": "VIS-10", "customer": "CUST-01", "owner": "DEMO", "day": -19, "status": "Completed", "notes": "Replaced damaged carton bundle and logged return slip", "next_follow_up_day": -5 },
+    { "id": "VIS-11", "customer": "CUST-02", "owner": "DEMO", "day": -16, "status": "Completed", "notes": "Discussed repeat monthly tape and thermal label volume", "next_follow_up_day": 0 },
+    { "id": "VIS-12", "customer": "CUST-04", "owner": "DEMO", "day": 3, "status": "Planned", "notes": "Follow up on dock antenna expansion proposal", "next_follow_up_day": 14 },
+    { "id": "VIS-13", "customer": "CUST-10", "owner": "MANAGER", "day": -12, "status": "Completed", "notes": "Reviewed safety shoe sizing audit with plant safety officer", "next_follow_up_day": 9 },
+    { "id": "VIS-14", "customer": "CUST-11", "owner": "MANAGER", "day": -7, "status": "Completed", "notes": "Discussed quarterly cold-chain label contract renewal", "next_follow_up_day": 12 },
+    { "id": "VIS-15", "customer": "CUST-12", "owner": "MANAGER", "day": -4, "status": "Completed", "notes": "Verified scratched goggles return and balance delivery plan", "next_follow_up_day": 5 },
+    { "id": "VIS-16", "customer": "CUST-13", "owner": "MANAGER", "day": 1, "status": "Planned", "notes": "Present fixed reader portal layout to supply chain team", "next_follow_up_day": 8 },
+    { "id": "VIS-17", "customer": "CUST-10", "owner": "MANAGER", "day": 6, "status": "Planned", "notes": "Check helmet replenishment forecast for foundry floor", "next_follow_up_day": 20 },
+    { "id": "VIS-18", "customer": "CUST-14", "owner": "EMP-02", "day": -10, "status": "Completed", "notes": "Confirmed hot-melt adhesive melt temperature settings with line head", "next_follow_up_day": 4 },
+    { "id": "VIS-19", "customer": "CUST-15", "owner": "EMP-02", "day": -3, "status": "Completed", "notes": "Followed up on overdue shoe invoice; accounts promised transfer", "next_follow_up_day": 3 },
+    { "id": "VIS-20", "customer": "CUST-14", "owner": "EMP-02", "day": 4, "status": "Planned", "notes": "Drop waterproof label swatches for wet cashew packing desk", "next_follow_up_day": 15 }
+  ],
+  "warranty_claims": [
+    {
+      "id": "WC-01",
+      "customer": "CUST-04",
+      "item_code": "RFD-4001",
+      "day": -9,
+      "complaint": "Trigger switch sticks intermittently during continuous pallet scanning",
+      "status": "Open",
+      "resolution": null
+    },
+    {
+      "id": "WC-02",
+      "customer": "CUST-13",
+      "item_code": "LBL-2008",
+      "day": -15,
+      "complaint": "Printhead leaves a thin vertical white streak across barcode bars",
+      "status": "Closed",
+      "resolution": "Replaced thermal printhead assembly under warranty and recalibrated darkness setting"
+    },
+    {
+      "id": "WC-03",
+      "customer": "CUST-01",
+      "item_code": "RFD-4004",
+      "day": -4,
+      "complaint": "Wireless scanner drops Bluetooth link every ten minutes near metal shelving",
+      "status": "Open",
+      "resolution": null
+    },
+    {
+      "id": "WC-04",
+      "customer": "CUST-13",
+      "item_code": "RFD-4002",
+      "day": -22,
+      "complaint": "Port three antenna connector intermittently reports no tag reads",
+      "status": "Closed",
+      "resolution": "Reflashed reader firmware and replaced loose RP-TNC bulkhead cable"
+    }
+  ]
+}
