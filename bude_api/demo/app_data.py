@@ -145,7 +145,7 @@ class AppDataSeeder(HrDemoSeeder):
         team = frappe.get_all("Employee", filters={"name": ["like", "HR-EMP-DEMO-%"]},
                               order_by="name asc", pluck="name")
         for i, emp in enumerate(team):
-            frappe.db.set_value("Employee", emp, "cell_number", f"+91 98400 1{i:04d}")
+            frappe.db.set_value("Employee", emp, "cell_number", f"+91 00000 0{i + 1000:04d}")
             if shift:
                 self._once({"employee": emp, "shift_type": shift, "docstatus": 1},
                            {"doctype": "Shift Assignment", "employee": emp, "shift_type": shift,
@@ -305,7 +305,7 @@ class AppDataSeeder(HrDemoSeeder):
                 "utm_source": source if frappe.db.exists("UTM Source", source) else None,
                 "territory": "India", "lead_owner": EMAIL, "company": self.company,
                 "email_id": f"{first.lower()}@{org.split()[0].lower()}.example.com",
-                "mobile_no": f"+91 94430 2{i:04d}",
+                "mobile_no": f"+91 00000 0{i + 2000:04d}",
             }))
         for party, stage, amount, prob, close in DEALS:
             kind, idx = party.split(":")

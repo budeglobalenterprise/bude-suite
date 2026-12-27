@@ -27,6 +27,7 @@ from ...utils.pagination import parse_page
 
 from ...utils.response import failure, success
 
+from ..common.fields import STANDARD_COLUMNS
 from ..common.permissions import HELPDESK_AGENT_ROLES, has_any_role, require_helpdesk_agent_role
 
 DEFAULT_PAGE_LIMIT = 20
@@ -115,7 +116,7 @@ def _ticket_fields(*extra: str) -> list[str]:
         meta = frappe.get_meta("HD Ticket")
         has_field = getattr(meta, "has_field", None)
         if callable(has_field):
-            return [field for field in fields if field == "name" or has_field(field)]
+            return [field for field in fields if field in STANDARD_COLUMNS or has_field(field)]
     except Exception:
         pass
     # Description is part of every supported HD Ticket detail schema. Other

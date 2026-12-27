@@ -11,7 +11,7 @@ except ImportError:
 
 from ...utils.response import failure, success
 
-from ..common.permissions import require_stock_execution_role
+from ..common.permissions import permission_denied, require_stock_execution_role
 
 _CACHE_TTL_SEC = 300
 
@@ -168,13 +168,16 @@ def _variance_trend(warehouse: str | None, from_date: str) -> list[dict]:
     filters = {"docstatus": 1}
     if warehouse:
         filters["set_warehouse"] = warehouse
-    recons = frappe.get_list(
-        "Stock Reconciliation",
-        filters=filters,
-        fields=["name", "posting_date", "set_warehouse"],
-        order_by="posting_date asc",
-        limit_page_length=5000,
-    )
+    try:
+        recons = frappe.get_list(
+            "Stock Reconciliation",
+            filters=filters,
+            fields=["name", "posting_date", "set_warehouse"],
+            order_by="posting_date asc",
+            limit_page_length=5000,
+        )
+    except frappe.PermissionError:
+        return []  # a Stock User may not read counts; the other KPIs still apply
     trend = []
     for recon in recons:
         if str(recon.get("posting_date") or "") < str(from_date):

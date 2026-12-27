@@ -64,6 +64,18 @@ def test_bootstrap_defaults_to_erpnext_and_returns_normalized_capabilities(mock_
 
 
 @patch("bude_api.api.sales_crm.frappe")
+def test_bootstrap_lists_the_sites_own_stages_to_sales_users(mock_frappe):
+    _grant(mock_frappe, roles=["Sales User"])
+    # Sales users may not list Sales Stage records, only pick them.
+    mock_frappe.get_list.side_effect = PermissionError
+    mock_frappe.get_all.side_effect = lambda doctype, **kw: ["Value Proposition"] if doctype == "Sales Stage" else []
+
+    stages = crm_api.bootstrap()["data"]["deal_stages"]
+
+    assert [row["label"] for row in stages] == ["Value Proposition"]
+
+
+@patch("bude_api.api.sales_crm.frappe")
 def test_bootstrap_selects_optional_frappe_crm_provider(mock_frappe):
     _grant(mock_frappe, provider="frappe_crm", installed=["frappe", "erpnext", "crm"])
     mock_frappe.get_list.return_value = []

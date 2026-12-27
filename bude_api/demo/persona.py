@@ -25,8 +25,8 @@ from .hr_seed import HrDemoSeeder
 EMAIL = "demo.manager@budeglobal.in"
 FIRST, LAST = "Meena", "Raghavan"
 ROLES = (
-    "Employee", "HR User", "HR Manager", "Leave Approver", "Expense Approver",
-    "Stock User", "Stock Manager", "Sales User", "Sales Manager", "Accounts User",
+    "Employee", "Employee Self Service", "HR User", "HR Manager", "Leave Approver", "Expense Approver",
+    "Stock User", "Stock Manager", "Quality Manager", "Sales User", "Sales Manager", "Accounts User",
     "Agent", "Agent Manager",
 )
 # (first, last, department suffix, designation) — departments exist on the
@@ -123,7 +123,7 @@ class PersonaSeeder(HrDemoSeeder):
             "leave_approver": approver or EMAIL,
             "expense_approver": approver or EMAIL,
             "shift_request_approver": approver or EMAIL,
-            "cell_number": "+91 98400 12345",
+            "cell_number": "+91 00000 02345",
             "company_email": user,
         })
 

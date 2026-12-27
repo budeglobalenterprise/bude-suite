@@ -1,0 +1,1428 @@
+{
+  "items": [
+    {
+      "id": "ITEM-01",
+      "item_code": "PKG-1005",
+      "item_name": "Corrugated partition divider 5-ply",
+      "item_group": "Packaging",
+      "uom": "Nos",
+      "buying_rate": 18,
+      "selling_rate": 26,
+      "opening_qty": 140,
+      "reorder_level": 250,
+      "tracking": "none",
+      "description": "Slotted 5-ply inner divider sheet for 18x12 carton loads"
+    },
+    {
+      "id": "ITEM-02",
+      "item_code": "PKG-1006",
+      "item_name": "PP strapping roll 12 mm white",
+      "item_group": "Packaging",
+      "uom": "Roll",
+      "buying_rate": 640,
+      "selling_rate": 890,
+      "opening_qty": 48,
+      "reorder_level": 20,
+      "tracking": "none",
+      "description": "Virgin polypropylene machine-grade strap, 2000 m per coil"
+    },
+    {
+      "id": "ITEM-03",
+      "item_code": "PKG-1007",
+      "item_name": "Hot-melt adhesive granules 25 kg",
+      "item_group": "Packaging",
+      "uom": "Bag",
+      "buying_rate": 4200,
+      "selling_rate": 5650,
+      "opening_qty": 22,
+      "reorder_level": 10,
+      "tracking": "batch",
+      "description": "Fast-setting carton sealing pellets for auto case erectors"
+    },
+    {
+      "id": "ITEM-04",
+      "item_code": "PKG-1008",
+      "item_name": "VCI anti-corrosion poly bag 100/pack",
+      "item_group": "Packaging",
+      "uom": "Pack",
+      "buying_rate": 720,
+      "selling_rate": 980,
+      "opening_qty": 65,
+      "reorder_level": 25,
+      "tracking": "batch",
+      "description": "Vapour-phase rust inhibitor gusset bag for machined auto parts"
+    },
+    {
+      "id": "ITEM-05",
+      "item_code": "PKG-1009",
+      "item_name": "Silica gel desiccant sachet 500/box",
+      "item_group": "Packaging",
+      "uom": "Box",
+      "buying_rate": 510,
+      "selling_rate": 710,
+      "opening_qty": 14,
+      "reorder_level": 25,
+      "tracking": "batch",
+      "description": "Indicating moisture absorber pouches, 5 g each, sealed foil liner"
+    },
+    {
+      "id": "ITEM-06",
+      "item_code": "PKG-1010",
+      "item_name": "Edge protector angle board 1 m",
+      "item_group": "Packaging",
+      "uom": "Nos",
+      "buying_rate": 29,
+      "selling_rate": 44,
+      "opening_qty": 320,
+      "reorder_level": 120,
+      "tracking": "none",
+      "description": "Laminated kraft corner board 50x50x4 mm for palletised export"
+    },
+    {
+      "id": "ITEM-07",
+      "item_code": "LBL-2004",
+      "item_name": "Freezer-grade label roll 100x75 mm",
+      "item_group": "Labels and Barcodes",
+      "uom": "Roll",
+      "buying_rate": 340,
+      "selling_rate": 490,
+      "opening_qty": 54,
+      "reorder_level": 20,
+      "tracking": "batch",
+      "description": "Acrylic cold-chain adhesive stock rated down to -20 C, 1000/roll"
+    },
+    {
+      "id": "ITEM-08",
+      "item_code": "LBL-2005",
+      "item_name": "Tamper-evident void seal roll 500/roll",
+      "item_group": "Labels and Barcodes",
+      "uom": "Roll",
+      "buying_rate": 880,
+      "selling_rate": 1240,
+      "opening_qty": 36,
+      "reorder_level": 12,
+      "tracking": "batch",
+      "description": "Silver matte security seal leaving void pattern when peeled"
+    },
+    {
+      "id": "ITEM-09",
+      "item_code": "LBL-2006",
+      "item_name": "Polyester waterproof label roll 75x50 mm",
+      "item_group": "Labels and Barcodes",
+      "uom": "Roll",
+      "buying_rate": 610,
+      "selling_rate": 860,
+      "opening_qty": 9,
+      "reorder_level": 20,
+      "tracking": "none",
+      "description": "Tear-resistant synthetic matte white stock for chemical drums"
+    },
+    {
+      "id": "ITEM-10",
+      "item_code": "LBL-2007",
+      "item_name": "Resin thermal ribbon 110 mm x 300 m",
+      "item_group": "Labels and Barcodes",
+      "uom": "Roll",
+      "buying_rate": 790,
+      "selling_rate": 1120,
+      "opening_qty": 44,
+      "reorder_level": 15,
+      "tracking": "none",
+      "description": "Full-resin smear-proof ribbon for synthetic and polyester labels"
+    },
+    {
+      "id": "ITEM-11",
+      "item_code": "LBL-2008",
+      "item_name": "Industrial thermal transfer printer 300 dpi",
+      "item_group": "Labels and Barcodes",
+      "uom": "Nos",
+      "buying_rate": 38500,
+      "selling_rate": 49500,
+      "opening_qty": 5,
+      "reorder_level": 2,
+      "tracking": "serial",
+      "description": "Metal-frame 4-inch shipping label printer with Ethernet and USB"
+    },
+    {
+      "id": "ITEM-12",
+      "item_code": "SAF-3004",
+      "item_name": "Steel-toe safety shoe size 9",
+      "item_group": "Safety Gear",
+      "uom": "Pair",
+      "buying_rate": 1150,
+      "selling_rate": 1620,
+      "opening_qty": 62,
+      "reorder_level": 20,
+      "tracking": "none",
+      "description": "Double-density PU sole oil-resistant boot with 200 J toe cap"
+    },
+    {
+      "id": "ITEM-13",
+      "item_code": "SAF-3005",
+      "item_name": "Anti-fog clear safety goggles",
+      "item_group": "Safety Gear",
+      "uom": "Nos",
+      "buying_rate": 145,
+      "selling_rate": 220,
+      "opening_qty": 30,
+      "reorder_level": 40,
+      "tracking": "none",
+      "description": "Indirect-vent polycarbonate splash goggles with elastic headband"
+    },
+    {
+      "id": "ITEM-14",
+      "item_code": "SAF-3006",
+      "item_name": "Disposable nitrile gloves 100/box",
+      "item_group": "Safety Gear",
+      "uom": "Box",
+      "buying_rate": 390,
+      "selling_rate": 560,
+      "opening_qty": 84,
+      "reorder_level": 30,
+      "tracking": "batch",
+      "description": "Powder-free textured blue examination gloves, medium size"
+    },
+    {
+      "id": "ITEM-15",
+      "item_code": "SAF-3007",
+      "item_name": "Foam earplug refill jar 200 pairs",
+      "item_group": "Safety Gear",
+      "uom": "Jar",
+      "buying_rate": 980,
+      "selling_rate": 1390,
+      "opening_qty": 28,
+      "reorder_level": 10,
+      "tracking": "batch",
+      "description": "Slow-recovery polyurethane noise plugs rated NRR 32 dB"
+    },
+    {
+      "id": "ITEM-16",
+      "item_code": "SAF-3008",
+      "item_name": "Reflective road safety cone 750 mm",
+      "item_group": "Safety Gear",
+      "uom": "Nos",
+      "buying_rate": 410,
+      "selling_rate": 590,
+      "opening_qty": 75,
+      "reorder_level": 25,
+      "tracking": "none",
+      "description": "Weighted rubber-base PVC dock cone with twin reflective sleeves"
+    },
+    {
+      "id": "ITEM-17",
+      "item_code": "RFD-4001",
+      "item_name": "Handheld UHF RFID reader",
+      "item_group": "RFID Hardware",
+      "uom": "Nos",
+      "buying_rate": 54000,
+      "selling_rate": 69000,
+      "opening_qty": 4,
+      "reorder_level": 2,
+      "tracking": "serial",
+      "description": "Pistol-grip long-range reader with integrated 2D scan engine"
+    },
+    {
+      "id": "ITEM-18",
+      "item_code": "RFD-4002",
+      "item_name": "Fixed 4-port UHF RFID reader",
+      "item_group": "RFID Hardware",
+      "uom": "Nos",
+      "buying_rate": 46000,
+      "selling_rate": 59500,
+      "opening_qty": 3,
+      "reorder_level": 1,
+      "tracking": "serial",
+      "description": "PoE-enabled portal reader for dock door pallet verification"
+    },
+    {
+      "id": "ITEM-19",
+      "item_code": "RFD-4003",
+      "item_name": "Desktop UHF RFID encoder unit",
+      "item_group": "RFID Hardware",
+      "uom": "Nos",
+      "buying_rate": 16500,
+      "selling_rate": 22800,
+      "opening_qty": 3,
+      "reorder_level": 1,
+      "tracking": "serial",
+      "description": "USB near-field pad for encoding single cartons and return totes"
+    },
+    {
+      "id": "ITEM-20",
+      "item_code": "RFD-4004",
+      "item_name": "Rugged wireless 2D barcode scanner",
+      "item_group": "RFID Hardware",
+      "uom": "Nos",
+      "buying_rate": 11200,
+      "selling_rate": 15400,
+      "opening_qty": 3,
+      "reorder_level": 2,
+      "tracking": "serial",
+      "description": "IP65 Bluetooth gun reading scratched and low-contrast codes"
+    },
+    {
+      "id": "ITEM-21",
+      "item_code": "RFD-4005",
+      "item_name": "Circular UHF panel antenna 9 dBi",
+      "item_group": "RFID Hardware",
+      "uom": "Nos",
+      "buying_rate": 5400,
+      "selling_rate": 7600,
+      "opening_qty": 16,
+      "reorder_level": 6,
+      "tracking": "none",
+      "description": "Indoor/outdoor directional portal antenna with RP-TNC bulkhead"
+    },
+    {
+      "id": "ITEM-22",
+      "item_code": "SPR-5001",
+      "item_name": "Thermal printhead 300 dpi spare",
+      "item_group": "Spares",
+      "uom": "Nos",
+      "buying_rate": 12800,
+      "selling_rate": 17500,
+      "opening_qty": 2,
+      "reorder_level": 1,
+      "tracking": "serial",
+      "description": "OEM replacement printhead assembly for 4-inch industrial printers"
+    },
+    {
+      "id": "ITEM-23",
+      "item_code": "SPR-5002",
+      "item_name": "Barcode scanner USB charging cradle",
+      "item_group": "Spares",
+      "uom": "Nos",
+      "buying_rate": 2400,
+      "selling_rate": 3400,
+      "opening_qty": 4,
+      "reorder_level": 10,
+      "tracking": "none",
+      "description": "Single-slot desk base with status LED and coiled host cable"
+    },
+    {
+      "id": "ITEM-24",
+      "item_code": "SPR-5003",
+      "item_name": "Platen roller kit 4-inch printer",
+      "item_group": "Spares",
+      "uom": "Set",
+      "buying_rate": 1350,
+      "selling_rate": 1950,
+      "opening_qty": 18,
+      "reorder_level": 6,
+      "tracking": "none",
+      "description": "Rubber drive roller with end bushings and retaining clips"
+    },
+    {
+      "id": "ITEM-25",
+      "item_code": "SPR-5004",
+      "item_name": "Li-ion battery pack 5200 mAh",
+      "item_group": "Spares",
+      "uom": "Nos",
+      "buying_rate": 3100,
+      "selling_rate": 4300,
+      "opening_qty": 24,
+      "reorder_level": 8,
+      "tracking": "none",
+      "description": "Snap-in shift spare battery for handheld UHF reader grip"
+    }
+  ],
+  "suppliers": [
+    {
+      "id": "SUP-01",
+      "name": "Cheran Kraft and Cartons",
+      "city": "Coimbatore",
+      "contact_name": "Senthil Murugan",
+      "email": "senthil@cherankraft.example.com",
+      "phone": "+91 00000 01102"
+    },
+    {
+      "id": "SUP-02",
+      "name": "Malabar Poly Films Pvt Ltd",
+      "city": "Ernakulam",
+      "contact_name": "Anju Nair",
+      "email": "anju@malabarpoly.example.com",
+      "phone": "+91 00000 01204"
+    },
+    {
+      "id": "SUP-03",
+      "name": "Deccan Adhesives and Seals",
+      "city": "Hyderabad",
+      "contact_name": "Venkatesh Reddy",
+      "email": "venkatesh@deccanadhesives.example.com",
+      "phone": "+91 00000 01307"
+    },
+    {
+      "id": "SUP-04",
+      "name": "Kaveri Print Media",
+      "city": "Bengaluru",
+      "contact_name": "Kavitha Rao",
+      "email": "kavitha@kaveriprint.example.com",
+      "phone": "+91 00000 01409"
+    },
+    {
+      "id": "SUP-05",
+      "name": "Noor AutoID Systems",
+      "city": "Chennai",
+      "contact_name": "Imran Siddiqui",
+      "email": "imran@noorautoid.example.com",
+      "phone": "+91 00000 01511"
+    },
+    {
+      "id": "SUP-06",
+      "name": "Surya Protective Gear",
+      "city": "Pune",
+      "contact_name": "Rajesh Kulkarni",
+      "email": "rajesh@suryagear.example.com",
+      "phone": "+91 00000 01614"
+    },
+    {
+      "id": "SUP-07",
+      "name": "St. Joseph Industrial Spares",
+      "city": "Thrissur",
+      "contact_name": "Jobin Thomas",
+      "email": "jobin@stjosephspares.example.com",
+      "phone": "+91 00000 01718"
+    },
+    {
+      "id": "SUP-08",
+      "name": "Vellore Safety Polymers",
+      "city": "Vellore",
+      "contact_name": "Priyadharshini Balaji",
+      "email": "priya@velloresafety.example.com",
+      "phone": "+91 00000 01822"
+    }
+  ],
+  "batches": [
+    {
+      "id": "BAT-01",
+      "item_code": "PKG-1007",
+      "batch_no": "HM-26A1",
+      "qty": 6,
+      "warehouse": "Stores",
+      "made_day": -380,
+      "expiry_day": -15
+    },
+    {
+      "id": "BAT-02",
+      "item_code": "PKG-1007",
+      "batch_no": "HM-26B4",
+      "qty": 10,
+      "warehouse": "Stores",
+      "made_day": -160,
+      "expiry_day": 205
+    },
+    {
+      "id": "BAT-03",
+      "item_code": "PKG-1007",
+      "batch_no": "HM-26C2",
+      "qty": 6,
+      "warehouse": "Receiving Dock",
+      "made_day": -40,
+      "expiry_day": 325
+    },
+    {
+      "id": "BAT-04",
+      "item_code": "PKG-1008",
+      "batch_no": "VCI-410",
+      "qty": 25,
+      "warehouse": "Stores",
+      "made_day": -340,
+      "expiry_day": 25
+    },
+    {
+      "id": "BAT-05",
+      "item_code": "PKG-1008",
+      "batch_no": "VCI-429",
+      "qty": 40,
+      "warehouse": "Finished Goods",
+      "made_day": -120,
+      "expiry_day": 245
+    },
+    {
+      "id": "BAT-06",
+      "item_code": "PKG-1009",
+      "batch_no": "SG-108",
+      "qty": 6,
+      "warehouse": "Stores",
+      "made_day": -290,
+      "expiry_day": -5
+    },
+    {
+      "id": "BAT-07",
+      "item_code": "PKG-1009",
+      "batch_no": "SG-119",
+      "qty": 8,
+      "warehouse": "Stores",
+      "made_day": -95,
+      "expiry_day": 180
+    },
+    {
+      "id": "BAT-08",
+      "item_code": "LBL-2004",
+      "batch_no": "FRZ-771",
+      "qty": 18,
+      "warehouse": "Stores",
+      "made_day": -315,
+      "expiry_day": 12
+    },
+    {
+      "id": "BAT-09",
+      "item_code": "LBL-2004",
+      "batch_no": "FRZ-795",
+      "qty": 36,
+      "warehouse": "Dispatch Bay",
+      "made_day": -80,
+      "expiry_day": 285
+    },
+    {
+      "id": "BAT-10",
+      "item_code": "LBL-2005",
+      "batch_no": "TVS-302",
+      "qty": 14,
+      "warehouse": "Stores",
+      "made_day": -210,
+      "expiry_day": 155
+    },
+    {
+      "id": "BAT-11",
+      "item_code": "LBL-2005",
+      "batch_no": "TVS-318",
+      "qty": 22,
+      "warehouse": "Finished Goods",
+      "made_day": -45,
+      "expiry_day": 320
+    },
+    {
+      "id": "BAT-12",
+      "item_code": "SAF-3006",
+      "batch_no": "NG-512",
+      "qty": 24,
+      "warehouse": "Stores",
+      "made_day": -350,
+      "expiry_day": 19
+    },
+    {
+      "id": "BAT-13",
+      "item_code": "SAF-3006",
+      "batch_no": "NG-541",
+      "qty": 60,
+      "warehouse": "Stores",
+      "made_day": -60,
+      "expiry_day": 305
+    },
+    {
+      "id": "BAT-14",
+      "item_code": "SAF-3007",
+      "batch_no": "EP-204",
+      "qty": 12,
+      "warehouse": "Stores",
+      "made_day": -240,
+      "expiry_day": 125
+    },
+    {
+      "id": "BAT-15",
+      "item_code": "SAF-3007",
+      "batch_no": "EP-219",
+      "qty": 16,
+      "warehouse": "Receiving Dock",
+      "made_day": -30,
+      "expiry_day": 335
+    }
+  ],
+  "serials": [
+    {
+      "id": "SER-01",
+      "item_code": "RFD-4001",
+      "serial_no": "BG-HR-00101",
+      "warehouse": "Stores",
+      "warranty_end_day": -42
+    },
+    {
+      "id": "SER-02",
+      "item_code": "RFD-4001",
+      "serial_no": "BG-HR-00102",
+      "warehouse": "Dispatch Bay",
+      "warranty_end_day": 18
+    },
+    {
+      "id": "SER-03",
+      "item_code": "RFD-4001",
+      "serial_no": "BG-HR-00103",
+      "warehouse": "Stores",
+      "warranty_end_day": 210
+    },
+    {
+      "id": "SER-04",
+      "item_code": "RFD-4001",
+      "serial_no": "BG-HR-00104",
+      "warehouse": "Stores",
+      "warranty_end_day": 340
+    },
+    {
+      "id": "SER-05",
+      "item_code": "RFD-4002",
+      "serial_no": "BG-FR-00201",
+      "warehouse": "Stores",
+      "warranty_end_day": -10
+    },
+    {
+      "id": "SER-06",
+      "item_code": "RFD-4002",
+      "serial_no": "BG-FR-00202",
+      "warehouse": "Receiving Dock",
+      "warranty_end_day": 145
+    },
+    {
+      "id": "SER-07",
+      "item_code": "RFD-4002",
+      "serial_no": "BG-FR-00203",
+      "warehouse": "Finished Goods",
+      "warranty_end_day": 310
+    },
+    {
+      "id": "SER-08",
+      "item_code": "RFD-4003",
+      "serial_no": "BG-EN-00301",
+      "warehouse": "Stores",
+      "warranty_end_day": 24
+    },
+    {
+      "id": "SER-09",
+      "item_code": "RFD-4003",
+      "serial_no": "BG-EN-00302",
+      "warehouse": "Stores",
+      "warranty_end_day": 190
+    },
+    {
+      "id": "SER-10",
+      "item_code": "RFD-4003",
+      "serial_no": "BG-EN-00303",
+      "warehouse": "Dispatch Bay",
+      "warranty_end_day": 295
+    },
+    {
+      "id": "SER-11",
+      "item_code": "RFD-4004",
+      "serial_no": "BG-SC-00401",
+      "warehouse": "Stores",
+      "warranty_end_day": -75
+    },
+    {
+      "id": "SER-12",
+      "item_code": "RFD-4004",
+      "serial_no": "BG-SC-00402",
+      "warehouse": "Stores",
+      "warranty_end_day": 8
+    },
+    {
+      "id": "SER-13",
+      "item_code": "RFD-4004",
+      "serial_no": "BG-SC-00403",
+      "warehouse": "Dispatch Bay",
+      "warranty_end_day": 265
+    },
+    {
+      "id": "SER-14",
+      "item_code": "LBL-2008",
+      "serial_no": "BG-PR-00501",
+      "warehouse": "Stores",
+      "warranty_end_day": -18
+    },
+    {
+      "id": "SER-15",
+      "item_code": "LBL-2008",
+      "serial_no": "BG-PR-00502",
+      "warehouse": "Stores",
+      "warranty_end_day": 29
+    },
+    {
+      "id": "SER-16",
+      "item_code": "LBL-2008",
+      "serial_no": "BG-PR-00503",
+      "warehouse": "Receiving Dock",
+      "warranty_end_day": 175
+    },
+    {
+      "id": "SER-17",
+      "item_code": "LBL-2008",
+      "serial_no": "BG-PR-00504",
+      "warehouse": "Finished Goods",
+      "warranty_end_day": 240
+    },
+    {
+      "id": "SER-18",
+      "item_code": "LBL-2008",
+      "serial_no": "BG-PR-00505",
+      "warehouse": "Stores",
+      "warranty_end_day": 355
+    },
+    {
+      "id": "SER-19",
+      "item_code": "SPR-5001",
+      "serial_no": "BG-PH-00601",
+      "warehouse": "Stores",
+      "warranty_end_day": 95
+    },
+    {
+      "id": "SER-20",
+      "item_code": "SPR-5001",
+      "serial_no": "BG-PH-00602",
+      "warehouse": "Stores",
+      "warranty_end_day": 220
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "ALT-01",
+      "item_code": "LBL-2003",
+      "alternative_item_code": "LBL-2007"
+    },
+    {
+      "id": "ALT-02",
+      "item_code": "LBL-2001",
+      "alternative_item_code": "LBL-2004"
+    },
+    {
+      "id": "ALT-03",
+      "item_code": "LBL-2004",
+      "alternative_item_code": "LBL-2006"
+    },
+    {
+      "id": "ALT-04",
+      "item_code": "SAF-3002",
+      "alternative_item_code": "SAF-3006"
+    },
+    {
+      "id": "ALT-05",
+      "item_code": "PKG-1002",
+      "alternative_item_code": "PKG-1006"
+    },
+    {
+      "id": "ALT-06",
+      "item_code": "PKG-1001",
+      "alternative_item_code": "PKG-1005"
+    },
+    {
+      "id": "ALT-07",
+      "item_code": "RFD-4001",
+      "alternative_item_code": "RFD-4004"
+    },
+    {
+      "id": "ALT-08",
+      "item_code": "PKG-1003",
+      "alternative_item_code": "PKG-1010"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "id": "PO-01",
+      "supplier": "SUP-01",
+      "order_day": -62,
+      "due_day": -50,
+      "received_percent": 100,
+      "lines": [
+        { "item_code": "PKG-1001", "qty": 400, "rate": 41 },
+        { "item_code": "PKG-1005", "qty": 200, "rate": 18 }
+      ]
+    },
+    {
+      "id": "PO-02",
+      "supplier": "SUP-02",
+      "order_day": -48,
+      "due_day": -36,
+      "received_percent": 100,
+      "lines": [
+        { "item_code": "PKG-1002", "qty": 60, "rate": 375 },
+        { "item_code": "PKG-1006", "qty": 30, "rate": 635 }
+      ]
+    },
+    {
+      "id": "PO-03",
+      "supplier": "SUP-03",
+      "order_day": -35,
+      "due_day": -21,
+      "received_percent": 60,
+      "lines": [
+        { "item_code": "PKG-1007", "qty": 15, "rate": 4180 },
+        { "item_code": "PKG-1009", "qty": 30, "rate": 505 }
+      ]
+    },
+    {
+      "id": "PO-04",
+      "supplier": "SUP-04",
+      "order_day": -29,
+      "due_day": -14,
+      "received_percent": 100,
+      "lines": [
+        { "item_code": "LBL-2004", "qty": 40, "rate": 338 },
+        { "item_code": "LBL-2007", "qty": 25, "rate": 785 }
+      ]
+    },
+    {
+      "id": "PO-05",
+      "supplier": "SUP-05",
+      "order_day": -24,
+      "due_day": -8,
+      "received_percent": 50,
+      "lines": [
+        { "item_code": "RFD-4001", "qty": 2, "rate": 53800 },
+        { "item_code": "RFD-4005", "qty": 8, "rate": 5350 }
+      ]
+    },
+    {
+      "id": "PO-06",
+      "supplier": "SUP-06",
+      "order_day": -19,
+      "due_day": -4,
+      "received_percent": 0,
+      "lines": [
+        { "item_code": "SAF-3005", "qty": 60, "rate": 142 },
+        { "item_code": "SAF-3004", "qty": 25, "rate": 1140 }
+      ]
+    },
+    {
+      "id": "PO-07",
+      "supplier": "SUP-07",
+      "order_day": -12,
+      "due_day": -2,
+      "received_percent": 40,
+      "lines": [
+        { "item_code": "SPR-5002", "qty": 15, "rate": 2380 },
+        { "item_code": "SPR-5003", "qty": 10, "rate": 1340 }
+      ]
+    },
+    {
+      "id": "PO-08",
+      "supplier": "SUP-08",
+      "order_day": -7,
+      "due_day": 5,
+      "received_percent": 0,
+      "lines": [
+        { "item_code": "SAF-3006", "qty": 50, "rate": 388 },
+        { "item_code": "SAF-3007", "qty": 18, "rate": 970 }
+      ]
+    },
+    {
+      "id": "PO-09",
+      "supplier": "SUP-04",
+      "order_day": -3,
+      "due_day": 9,
+      "received_percent": 0,
+      "lines": [
+        { "item_code": "LBL-2006", "qty": 35, "rate": 605 },
+        { "item_code": "LBL-2008", "qty": 2, "rate": 38200 }
+      ]
+    },
+    {
+      "id": "PO-10",
+      "supplier": "SUP-01",
+      "order_day": -1,
+      "due_day": 12,
+      "received_percent": 0,
+      "lines": [
+        { "item_code": "PKG-1005", "qty": 300, "rate": 18 },
+        { "item_code": "PKG-1010", "qty": 180, "rate": 28 }
+      ]
+    }
+  ],
+  "stock_moves": [
+    {
+      "id": "SM-01",
+      "type": "receipt",
+      "day": -88,
+      "item_code": "PKG-1006",
+      "qty": 20,
+      "from_warehouse": null,
+      "to_warehouse": "Receiving Dock",
+      "remark": "Coils unloaded from Ernakulam lorry"
+    },
+    {
+      "id": "SM-02",
+      "type": "transfer",
+      "day": -85,
+      "item_code": "PKG-1006",
+      "qty": 20,
+      "from_warehouse": "Receiving Dock",
+      "to_warehouse": "Stores",
+      "remark": "Put away on pallet rack C2"
+    },
+    {
+      "id": "SM-03",
+      "type": "issue",
+      "day": -81,
+      "item_code": "PKG-1001",
+      "qty": 80,
+      "from_warehouse": "Stores",
+      "to_warehouse": null,
+      "remark": "Packed urgent export order for pump line"
+    },
+    {
+      "id": "SM-04",
+      "type": "receipt",
+      "day": -76,
+      "item_code": "SAF-3004",
+      "qty": 20,
+      "from_warehouse": null,
+      "to_warehouse": "Receiving Dock",
+      "remark": "Replacement size 9 batch from Pune"
+    },
+    {
+      "id": "SM-05",
+      "type": "transfer",
+      "day": -74,
+      "item_code": "SAF-3004",
+      "qty": 20,
+      "from_warehouse": "Receiving Dock",
+      "to_warehouse": "Stores",
+      "remark": "Moved after box count matched slip"
+    },
+    {
+      "id": "SM-06",
+      "type": "issue",
+      "day": -70,
+      "item_code": "PKG-1004",
+      "qty": 45,
+      "from_warehouse": "Stores",
+      "to_warehouse": null,
+      "remark": "Issued to packing bench for knit shipment"
+    },
+    {
+      "id": "SM-07",
+      "type": "receipt",
+      "day": -66,
+      "item_code": "LBL-2007",
+      "qty": 15,
+      "from_warehouse": null,
+      "to_warehouse": "Stores",
+      "remark": "Direct counter receipt for rush job"
+    },
+    {
+      "id": "SM-08",
+      "type": "transfer",
+      "day": -62,
+      "item_code": "PKG-1010",
+      "qty": 60,
+      "from_warehouse": "Stores",
+      "to_warehouse": "Dispatch Bay",
+      "remark": "Staged for pallet corner wrapping"
+    },
+    {
+      "id": "SM-09",
+      "type": "issue",
+      "day": -58,
+      "item_code": "SAF-3001",
+      "qty": 12,
+      "from_warehouse": "Stores",
+      "to_warehouse": null,
+      "remark": "Issued to new dock loaders"
+    },
+    {
+      "id": "SM-10",
+      "type": "receipt",
+      "day": -54,
+      "item_code": "PKG-1005",
+      "qty": 120,
+      "from_warehouse": null,
+      "to_warehouse": "Receiving Dock",
+      "remark": "Part receipt from local board supplier"
+    },
+    {
+      "id": "SM-11",
+      "type": "transfer",
+      "day": -52,
+      "item_code": "PKG-1005",
+      "qty": 120,
+      "from_warehouse": "Receiving Dock",
+      "to_warehouse": "Stores",
+      "remark": "Stacked dry away from bay shutters"
+    },
+    {
+      "id": "SM-12",
+      "type": "issue",
+      "day": -48,
+      "item_code": "PKG-1005",
+      "qty": 90,
+      "from_warehouse": "Stores",
+      "to_warehouse": null,
+      "remark": "Used for auto components partition kits"
+    },
+    {
+      "id": "SM-13",
+      "type": "receipt",
+      "day": -44,
+      "item_code": "SPR-5004",
+      "qty": 10,
+      "from_warehouse": null,
+      "to_warehouse": "Receiving Dock",
+      "remark": "Spare battery cells delivered sealed"
+    },
+    {
+      "id": "SM-14",
+      "type": "transfer",
+      "day": -41,
+      "item_code": "SPR-5004",
+      "qty": 10,
+      "from_warehouse": "Receiving Dock",
+      "to_warehouse": "Stores",
+      "remark": "Placed inside locked electronics cage"
+    },
+    {
+      "id": "SM-15",
+      "type": "issue",
+      "day": -38,
+      "item_code": "LBL-2003",
+      "qty": 10,
+      "from_warehouse": "Stores",
+      "to_warehouse": null,
+      "remark": "Swapped across both dispatch printers"
+    },
+    {
+      "id": "SM-16",
+      "type": "transfer",
+      "day": -34,
+      "item_code": "SAF-3008",
+      "qty": 15,
+      "from_warehouse": "Stores",
+      "to_warehouse": "Dispatch Bay",
+      "remark": "Cones placed along lorry reversing lane"
+    },
+    {
+      "id": "SM-17",
+      "type": "receipt",
+      "day": -31,
+      "item_code": "PKG-1002",
+      "qty": 24,
+      "from_warehouse": null,
+      "to_warehouse": "Stores",
+      "remark": "Short shipment received; 6 rolls pending"
+    },
+    {
+      "id": "SM-18",
+      "type": "issue",
+      "day": -28,
+      "item_code": "PKG-1002",
+      "qty": 18,
+      "from_warehouse": "Stores",
+      "to_warehouse": null,
+      "remark": "Consumed on weekly export palletizing"
+    },
+    {
+      "id": "SM-19",
+      "type": "transfer",
+      "day": -25,
+      "item_code": "RFD-4005",
+      "qty": 4,
+      "from_warehouse": "Stores",
+      "to_warehouse": "Finished Goods",
+      "remark": "Held for gate portal retrofit job"
+    },
+    {
+      "id": "SM-20",
+      "type": "issue",
+      "day": -22,
+      "item_code": "SAF-3006",
+      "qty": 10,
+      "from_warehouse": "Stores",
+      "to_warehouse": null,
+      "remark": "Handed over to inspection desk staff"
+    },
+    {
+      "id": "SM-21",
+      "type": "receipt",
+      "day": -19,
+      "item_code": "SPR-5003",
+      "qty": 6,
+      "from_warehouse": null,
+      "to_warehouse": "Receiving Dock",
+      "remark": "Roller kits from Thrissur courier"
+    },
+    {
+      "id": "SM-22",
+      "type": "transfer",
+      "day": -17,
+      "item_code": "SPR-5003",
+      "qty": 6,
+      "from_warehouse": "Receiving Dock",
+      "to_warehouse": "Stores",
+      "remark": "Tagged and binned at drawer E4"
+    },
+    {
+      "id": "SM-23",
+      "type": "issue",
+      "day": -15,
+      "item_code": "PKG-1006",
+      "qty": 8,
+      "from_warehouse": "Stores",
+      "to_warehouse": null,
+      "remark": "Loaded on semi-auto strapping machine"
+    },
+    {
+      "id": "SM-24",
+      "type": "receipt",
+      "day": -12,
+      "item_code": "PKG-1007",
+      "qty": 4,
+      "from_warehouse": null,
+      "to_warehouse": "Receiving Dock",
+      "remark": "Fresh pellet bags, seal intact"
+    },
+    {
+      "id": "SM-25",
+      "type": "issue",
+      "day": -10,
+      "item_code": "LBL-2007",
+      "qty": 6,
+      "from_warehouse": "Stores",
+      "to_warehouse": null,
+      "remark": "Sent to chemical drum labelling line"
+    },
+    {
+      "id": "SM-26",
+      "type": "transfer",
+      "day": -8,
+      "item_code": "PKG-1008",
+      "qty": 10,
+      "from_warehouse": "Stores",
+      "to_warehouse": "Dispatch Bay",
+      "remark": "Kitted with machined shaft cartons"
+    },
+    {
+      "id": "SM-27",
+      "type": "issue",
+      "day": -6,
+      "item_code": "SAF-3005",
+      "qty": 5,
+      "from_warehouse": "Stores",
+      "to_warehouse": null,
+      "remark": "Issued after scratches noted on old pairs"
+    },
+    {
+      "id": "SM-28",
+      "type": "receipt",
+      "day": -4,
+      "item_code": "SAF-3007",
+      "qty": 4,
+      "from_warehouse": null,
+      "to_warehouse": "Receiving Dock",
+      "remark": "Short refill drop; invoice mismatch logged"
+    },
+    {
+      "id": "SM-29",
+      "type": "transfer",
+      "day": -2,
+      "item_code": "PKG-1001",
+      "qty": 50,
+      "from_warehouse": "Stores",
+      "to_warehouse": "Dispatch Bay",
+      "remark": "Morning top-up for outbound cages"
+    },
+    {
+      "id": "SM-30",
+      "type": "issue",
+      "day": -1,
+      "item_code": "LBL-2001",
+      "qty": 4,
+      "from_warehouse": "Stores",
+      "to_warehouse": null,
+      "remark": "Pulled for afternoon carrier manifests"
+    }
+  ],
+  "quality_checks": [
+    {
+      "id": "QC-01",
+      "item_code": "PKG-1001",
+      "day": -55,
+      "result": "Accepted",
+      "remark": "Edge crush and flute moisture passed dry check"
+    },
+    {
+      "id": "QC-02",
+      "item_code": "PKG-1002",
+      "day": -42,
+      "result": "Rejected",
+      "remark": "Three outer rolls telescoped and snapped under light stretch"
+    },
+    {
+      "id": "QC-03",
+      "item_code": "PKG-1007",
+      "day": -30,
+      "result": "Accepted",
+      "remark": "Clean pellets, no clumping, melt flow within spec"
+    },
+    {
+      "id": "QC-04",
+      "item_code": "LBL-2004",
+      "day": -24,
+      "result": "Accepted",
+      "remark": "Adhesion held on chilled carton after overnight soak"
+    },
+    {
+      "id": "QC-05",
+      "item_code": "SAF-3004",
+      "day": -19,
+      "result": "Accepted",
+      "remark": "Stitching, toe cap clearance and sole tread ok"
+    },
+    {
+      "id": "QC-06",
+      "item_code": "SAF-3005",
+      "day": -14,
+      "result": "Rejected",
+      "remark": "Fogged within minutes; batch coating uneven across lens edge"
+    },
+    {
+      "id": "QC-07",
+      "item_code": "LBL-2005",
+      "day": -11,
+      "result": "Accepted",
+      "remark": "Void imprint transferred cleanly on kraft and painted steel"
+    },
+    {
+      "id": "QC-08",
+      "item_code": "RFD-4001",
+      "day": -7,
+      "result": "Accepted",
+      "remark": "Read range hit 6 m cleanly; trigger latch firm"
+    },
+    {
+      "id": "QC-09",
+      "item_code": "PKG-1009",
+      "day": -3,
+      "result": "Rejected",
+      "remark": "Two inner foil liners punctured; beads turned pink"
+    },
+    {
+      "id": "QC-10",
+      "item_code": "SPR-5003",
+      "day": -1,
+      "result": "Accepted",
+      "remark": "Shore hardness fine, no flat spots on roller sleeve"
+    }
+  ],
+  "stock_counts": [
+    {
+      "id": "SC-01",
+      "warehouse": "Stores",
+      "day": -45,
+      "lines": [
+        { "item_code": "PKG-1001", "system_qty": 440, "counted_qty": 436 },
+        { "item_code": "PKG-1004", "system_qty": 305, "counted_qty": 305 },
+        { "item_code": "PKG-1005", "system_qty": 170, "counted_qty": 162 }
+      ]
+    },
+    {
+      "id": "SC-02",
+      "warehouse": "Receiving Dock",
+      "day": -33,
+      "lines": [
+        { "item_code": "PKG-1007", "system_qty": 6, "counted_qty": 6 },
+        { "item_code": "SAF-3007", "system_qty": 16, "counted_qty": 15 },
+        { "item_code": "LBL-2008", "system_qty": 1, "counted_qty": 1 }
+      ]
+    },
+    {
+      "id": "SC-03",
+      "warehouse": "Dispatch Bay",
+      "day": -21,
+      "lines": [
+        { "item_code": "PKG-1001", "system_qty": 120, "counted_qty": 118 },
+        { "item_code": "PKG-1010", "system_qty": 60, "counted_qty": 63 },
+        { "item_code": "SAF-3008", "system_qty": 15, "counted_qty": 15 }
+      ]
+    },
+    {
+      "id": "SC-04",
+      "warehouse": "Finished Goods",
+      "day": -14,
+      "lines": [
+        { "item_code": "PKG-1008", "system_qty": 40, "counted_qty": 38 },
+        { "item_code": "LBL-2005", "system_qty": 22, "counted_qty": 22 },
+        { "item_code": "RFD-4005", "system_qty": 4, "counted_qty": 4 }
+      ]
+    },
+    {
+      "id": "SC-05",
+      "warehouse": "Stores",
+      "day": -7,
+      "lines": [
+        { "item_code": "LBL-2001", "system_qty": 18, "counted_qty": 16 },
+        { "item_code": "LBL-2006", "system_qty": 9, "counted_qty": 9 },
+        { "item_code": "SPR-5002", "system_qty": 4, "counted_qty": 3 }
+      ]
+    },
+    {
+      "id": "SC-06",
+      "warehouse": "Stores",
+      "day": -1,
+      "lines": [
+        { "item_code": "SAF-3005", "system_qty": 25, "counted_qty": 24 },
+        { "item_code": "SAF-3006", "system_qty": 74, "counted_qty": 76 },
+        { "item_code": "SPR-5004", "system_qty": 34, "counted_qty": 34 }
+      ]
+    }
+  ],
+  "exceptions": [
+    {
+      "id": "EXC-01",
+      "type": "shortage",
+      "item_code": "PKG-1005",
+      "barcode": null,
+      "counted_qty": 132,
+      "warehouse": "Stores",
+      "note": "Eight dividers damp near floor pallet and pulled aside",
+      "assigned_to": "DEMO"
+    },
+    {
+      "id": "EXC-02",
+      "type": "unknown_scan",
+      "item_code": null,
+      "barcode": "8901234088412",
+      "counted_qty": 1,
+      "warehouse": "Receiving Dock",
+      "note": "Supplier outer label not mapped in catalogue yet",
+      "assigned_to": "DEMO"
+    },
+    {
+      "id": "EXC-03",
+      "type": "blocked_stock",
+      "item_code": "PKG-1009",
+      "barcode": null,
+      "counted_qty": null,
+      "warehouse": "Stores",
+      "note": "Two boxes held pending moisture rejection claim",
+      "assigned_to": "MANAGER"
+    },
+    {
+      "id": "EXC-04",
+      "type": "shortage",
+      "item_code": "LBL-2001",
+      "barcode": null,
+      "counted_qty": 12,
+      "warehouse": "Stores",
+      "note": "Two rolls missing from open box on bench two",
+      "assigned_to": "DEMO"
+    },
+    {
+      "id": "EXC-05",
+      "type": "blocked_stock",
+      "item_code": "SAF-3005",
+      "barcode": null,
+      "counted_qty": null,
+      "warehouse": "Stores",
+      "note": "Quarantined after anti-fog lens check failed",
+      "assigned_to": "MANAGER"
+    },
+    {
+      "id": "EXC-06",
+      "type": "unknown_scan",
+      "item_code": null,
+      "barcode": "8901234077309",
+      "counted_qty": 2,
+      "warehouse": "Dispatch Bay",
+      "note": "Faded thermal barcode on return tote; needs re-labelling",
+      "assigned_to": "EMP-01"
+    },
+    {
+      "id": "EXC-07",
+      "type": "shortage",
+      "item_code": "SPR-5002",
+      "barcode": null,
+      "counted_qty": 3,
+      "warehouse": "Stores",
+      "note": "One cradle borrowed by service desk without issue slip",
+      "assigned_to": "DEMO"
+    },
+    {
+      "id": "EXC-08",
+      "type": "blocked_stock",
+      "item_code": "PKG-1007",
+      "barcode": null,
+      "counted_qty": null,
+      "warehouse": "Stores",
+      "note": "Six expired pellet bags tagged for disposal approval",
+      "assigned_to": "DEMO"
+    }
+  ],
+  "asset_maintenance": [
+    {
+      "id": "AM-01",
+      "asset_name": "Dispatch Thermal Printer 1",
+      "task": "Clean printhead and check platen pressure",
+      "due_day": -3,
+      "status": "Overdue",
+      "assigned_to": "DEMO"
+    },
+    {
+      "id": "AM-02",
+      "asset_name": "Pallet Strapping Machine A",
+      "task": "Replace cutting blade and clear strap dust",
+      "due_day": 4,
+      "status": "Planned",
+      "assigned_to": "DEMO"
+    },
+    {
+      "id": "AM-03",
+      "asset_name": "Forklift Bay 2",
+      "task": "Check hydraulic hose joints and horn switch",
+      "due_day": -6,
+      "status": "Overdue",
+      "assigned_to": "EMP-01"
+    },
+    {
+      "id": "AM-04",
+      "asset_name": "Dock Gate RFID Portal",
+      "task": "Tighten antenna brackets and verify cable seals",
+      "due_day": 7,
+      "status": "Planned",
+      "assigned_to": "EMP-03"
+    },
+    {
+      "id": "AM-05",
+      "asset_name": "Weighing Scale Bench 1",
+      "task": "Run dead-weight calibration check at 50 kg",
+      "due_day": -10,
+      "status": "Completed",
+      "assigned_to": "DEMO"
+    },
+    {
+      "id": "AM-06",
+      "asset_name": "Stretch Wrapper Turntable",
+      "task": "Grease drive chain and inspect film tension roller",
+      "due_day": 11,
+      "status": "Planned",
+      "assigned_to": "DEMO"
+    },
+    {
+      "id": "AM-07",
+      "asset_name": "Shrink Tunnel Unit",
+      "task": "Verify heater thermostat cutoff and curtain strips",
+      "due_day": 2,
+      "status": "Planned",
+      "assigned_to": "MANAGER"
+    },
+    {
+      "id": "AM-08",
+      "asset_name": "Handheld Reader Charging Rack",
+      "task": "Test bay contacts and replace worn USB leads",
+      "due_day": -5,
+      "status": "Completed",
+      "assigned_to": "DEMO"
+    },
+    {
+      "id": "AM-09",
+      "asset_name": "Packing Floor Compressor",
+      "task": "Drain condensate valve and inspect intake filter",
+      "due_day": -1,
+      "status": "Overdue",
+      "assigned_to": "DEMO"
+    },
+    {
+      "id": "AM-10",
+      "asset_name": "Fire Extinguisher Rack East",
+      "task": "Pressure gauge inspection and tag sign-off",
+      "due_day": 14,
+      "status": "Planned",
+      "assigned_to": "MANAGER"
+    }
+  ]
+}

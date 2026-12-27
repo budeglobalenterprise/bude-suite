@@ -9,12 +9,14 @@ def test_list_companies_returns_rows(mock_frappe):
         {"name": "Acme Inc", "company_name": "Acme Inc", "default_currency": "USD", "country": "United States"},
         {"name": "Acme Gulf", "company_name": "Acme Gulf", "default_currency": "AED", "country": "UAE"},
     ]
+    mock_frappe.defaults.get_user_default.return_value = "Acme Gulf"
 
     result = companies_api.list_companies()
 
     assert result["ok"] is True
     assert len(result["data"]) == 2
     assert result["data"][0]["name"] == "Acme Inc"
+    assert [c["is_default"] for c in result["data"]] == [False, True]
 
 
 @patch("bude_api.api.companies.frappe")

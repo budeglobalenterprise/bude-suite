@@ -16,7 +16,8 @@ from __future__ import annotations
 import frappe
 
 DEMO_USER = "demo@budeglobal.in"
-DEMO_ROLES = ["Employee", "Stock User", "HR User", "Sales User", "Accounts User", "Agent"]
+DEMO_ROLES = ["Employee", "Employee Self Service", "Stock User", "HR User", "Sales User",
+              "Accounts User", "Agent", "Quality Manager"]
 
 
 def ensure(password: str) -> str:

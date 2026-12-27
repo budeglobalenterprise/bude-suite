@@ -69,8 +69,9 @@ def shift_roster(month: str | None = None, limit: int = 50, offset: int = 0) -> 
         filters=[
             ["employee", "=", employee["name"]],
             ["start_date", "<=", end.isoformat()],
-            ["end_date", ">=", start.isoformat()],
         ],
+        # HRMS leaves the end date blank on an ongoing assignment.
+        or_filters=[["end_date", ">=", start.isoformat()], ["end_date", "is", "not set"]],
         fields=["name", "shift_type", "start_date", "end_date", "status", "shift_location"],
         order_by="start_date asc",
         limit_start=page_offset,

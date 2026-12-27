@@ -17,6 +17,7 @@ except ImportError:
 
 from ...utils.response import failure, success
 from .batches import batch_quantities, read_batches
+from ..common.fields import STANDARD_COLUMNS
 
 _ITEM_FIELDS = [
     "name",
@@ -54,7 +55,7 @@ def _existing_fields(doctype: str, fields: list[str]) -> list[str]:
         meta = frappe.get_meta(doctype)
         has_field = getattr(meta, "has_field", None)
         if callable(has_field):
-            return [field for field in fields if field == "name" or has_field(field)]
+            return [field for field in fields if field in STANDARD_COLUMNS or has_field(field)]
     except Exception:
         pass
     return fields

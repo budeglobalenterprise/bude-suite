@@ -1255,7 +1255,7 @@ class SalesCrmService:
         values = (
             ["Lead", "Open", "Replied", "Interested", "Opportunity", "Quotation", "Converted", "Do Not Contact"]
             if kind == "lead"
-            else [row["name"] for row in self._safe_list("Sales Stage", ["name"], order_by="name asc")]
+            else self._names("Sales Stage")
         )
         if not values and kind == "deal":
             values = ["Prospecting", "Qualification", "Proposal", "Negotiation", "Converted", "Lost"]

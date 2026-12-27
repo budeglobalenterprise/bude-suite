@@ -125,7 +125,18 @@ class DemoCleaner:
         }
 
     def cleanup(self) -> dict:
+        # Newest first, when the manifest says what that is: stock and ledger
+        # documents only cancel cleanly after everything built on them has.
+        undone: dict[str, list[str]] = {}
+        for doctype, name in reversed(self.manifest.get("order") or []):
+            if self._delete_doc(doctype, name, permanently=True):
+                undone.setdefault(doctype, []).append(name)
+                self._delete_side_records(doctype, name)
+        for doctype, names in undone.items():
+            self.report["deleted"][doctype] = {"count": len(names), "names": names[:50]}
         for doctype in DELETE_ORDER:
+            if doctype in undone:
+                continue
             names = self._demo_names(doctype)
             deleted = []
             for name in names:
@@ -135,6 +146,30 @@ class DemoCleaner:
         if frappe and not self.dry_run:
             frappe.db.commit()
         return self.report
+
+    def _delete_side_records(self, doctype: str, name: str) -> None:
+        """Rows ERPNext made on its own for a document that is now gone."""
+        if self.dry_run or not frappe:
+            return
+        voucher = {"voucher_type": doctype, "voucher_no": name}
+        reference = {"reference_doctype": doctype, "reference_name": name}
+        side = [
+            ("ToDo", {"reference_type": doctype, "reference_name": name}),
+            ("Communication", reference),
+            ("Comment", reference),
+            ("Comment", {"comment_type": "Deleted", "reference_doctype": doctype,
+                         "subject": f"{doctype} {name}"}),
+            # Only cancelled rows: a live one still counts towards a balance.
+            ("Stock Ledger Entry", {**voucher, "is_cancelled": 1}),
+            ("GL Entry", {**voucher, "is_cancelled": 1}),
+            ("Payment Ledger Entry", {**voucher, "delinked": 1}),
+        ]
+        if doctype == "Item":
+            side += [("Batch", {"item": name}), ("Serial No", {"item_code": name})]
+        if doctype == "Leave Application":
+            side.append(("Attendance", {"leave_application": name, "docstatus": 2}))
+        for other, filters in side:
+            frappe.db.delete(other, filters)
 
     def write_report(self, report: dict) -> Path:
         root = demo_runs_root() / self.run_id
@@ -193,7 +228,7 @@ class DemoCleaner:
             names.extend(records["Stock Operation"].get("names") or [])
         return list(dict.fromkeys(names))
 
-    def _delete_doc(self, doctype: str, name: str) -> bool:
+    def _delete_doc(self, doctype: str, name: str, permanently: bool = False) -> bool:
         if not self._is_tagged(doctype, name):
             self.report["warnings"].append(f"Refused untagged {doctype} {name}")
             return False
@@ -228,10 +263,14 @@ class DemoCleaner:
                     # demo row: the alternative is data this tool created and
                     # can no longer remove.
                     frappe.db.rollback(save_point=savepoint)
+                    self.report["warnings"].append(f"Forced {doctype} {name} to cancelled")
                     frappe.db.set_value(
                         doctype, name, "docstatus", 2, update_modified=False
                     )
-            frappe.delete_doc(doctype, name, ignore_permissions=True, force=True)
+            if doctype == "HD Article":  # Helpdesk refuses to empty a category
+                frappe.db.set_value(doctype, name, "category", None, update_modified=False)
+            frappe.delete_doc(doctype, name, ignore_permissions=True, force=True,
+                              delete_permanently=permanently)
             return True
         except Exception as exc:  # pragma: no cover - depends on ERPNext state
             self.report["warnings"].append(f"Could not delete {doctype} {name}: {exc}")

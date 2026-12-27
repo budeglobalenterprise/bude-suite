@@ -10,6 +10,7 @@ except ImportError:  # pragma: no cover - bench runtime dependency
     frappe = None
 
 from ..admin.notification_fanout import fan_out_notification_logs
+from ..common.fields import STANDARD_COLUMNS
 from .service import ERPNEXT_CRM_TASK_FILTERS
 
 FALSE_VALUES = {False, 0, "0", "false", "False", "no", "off"}
@@ -216,7 +217,7 @@ def _safe_list(doctype, fields, filters) -> list[dict]:
 def _existing_fields(doctype, fields):
     try:
         meta = frappe.get_meta(doctype)
-        return [field for field in fields if field == "name" or meta.has_field(field)]
+        return [field for field in fields if field in STANDARD_COLUMNS or meta.has_field(field)]
     except Exception:
         return fields
 

@@ -41,6 +41,7 @@ import frappe
 # ever needed.
 READ_ONLY_USERS = frozenset({
     "demo@budeglobal.in",
+    "demo.manager@budeglobal.in",
 })
 
 # Always allowed for a read-only user, regardless of the allowlist below.
@@ -52,6 +53,8 @@ _ALWAYS_ALLOWED_METHODS = frozenset({
     "bude_api.api.auth.logout",
 })
 
+# admin_onboarding stays out: it lists every real user to a stock manager.
+#
 # Exact `bude_api.api.*` dotted paths a read-only user may call. Generated
 # from every whitelisted function in bude_api/api/ by prefix (get_, list_,
 # search, ...), then hand-corrected: obvious false negatives (safe reads the
@@ -63,9 +66,6 @@ _ALWAYS_ALLOWED_METHODS = frozenset({
 # native frappe/erpnext/hrms/helpdesk/crm whitelisted method this app never
 # needed to enumerate in the first place.
 ALLOWED_METHODS = frozenset({
-    "bude_api.api.admin_onboarding.role_profiles",
-    "bude_api.api.admin_onboarding.users",
-    "bude_api.api.admin_onboarding.devices",
     "bude_api.api.alerts.list_alerts",
     "bude_api.api.alerts.low_stock",
     "bude_api.api.alerts.summary",
@@ -85,6 +85,7 @@ ALLOWED_METHODS = frozenset({
     "bude_api.api.cockpit.today",
     "bude_api.api.companies.list_companies",
     "bude_api.api.exceptions.list_open",
+    "bude_api.api.field_service.job_site",
     "bude_api.api.health.ping",
     "bude_api.api.helpdesk.my_tickets",
     "bude_api.api.helpdesk.support_pulse",
@@ -247,6 +248,11 @@ def _is_read_only_user() -> bool:
 # (contacts, employees, check-in locations, pay, ledgers) is refused.
 _READ_DOCTYPES = frozenset({"Item", "Warehouse", "Stock Entry"})
 
+# Pages outside /api a read-only user may open. Everything else is refused:
+# /printview and /private/files would show real people's pay and leave, because
+# the demo roles can read those records.
+_READ_PAGES = re.compile(r"/((app|desk|helpdesk|crm|assets|files|login)(/.*)?)?")
+
 
 def _deny():
     frappe.throw("This is a read-only demo account.", frappe.PermissionError)
@@ -285,6 +291,6 @@ def enforce():
             _deny()
         return
 
-    # /api/v2 and anything added later; pages outside /api may only be read.
-    if path.startswith("/api") or method not in ("GET", "HEAD", "OPTIONS"):
+    # /api/v2, print pages, private files and anything added later.
+    if not _READ_PAGES.fullmatch(path) or method not in ("GET", "HEAD", "OPTIONS"):
         _deny()

@@ -13,6 +13,7 @@ except ImportError:
 
 from ...utils.response import failure, success
 from ..admin.notification_fanout import fan_out_notification_logs
+from ..common.fields import STANDARD_COLUMNS
 from ..common.permissions import HELPDESK_MANAGER_ROLES, require_any_role
 
 AUTOMATION_SERVICE = "bude_helpdesk_automation"
@@ -686,7 +687,7 @@ def _conf_set(key: str) -> set[str]:
 def _existing_fields(doctype: str, fields: list[str]) -> list[str]:
     try:
         meta = frappe.get_meta(doctype)
-        return [field for field in fields if field == "name" or meta.has_field(field)]
+        return [field for field in fields if field in STANDARD_COLUMNS or meta.has_field(field)]
     except Exception:
         return fields
 

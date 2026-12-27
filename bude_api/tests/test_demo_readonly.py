@@ -41,11 +41,23 @@ def test_it_runs_after_token_sign_in():
         ("/api/method/logout", "POST", {}),
         ("/api/resource/Item", "GET", {}),
         ("/api/resource/Stock%20Entry/X", "GET", {}),
+        ("/", "GET", {}),
         ("/app", "GET", {}),
+        ("/desk/item", "GET", {}),
     ],
 )
 def test_the_demo_account_can_read(path, method, form):
     _request(path, method, **form)
+
+
+def test_the_manager_demo_account_is_read_only_too():
+    manager = "demo.manager@budeglobal.in"
+    _request(READ, user=manager)
+    # Lists every real user's name and email to a stock manager.
+    users = "/api/method/bude_api.api.admin_onboarding.users"
+    for path, method in ((WRITE, "POST"), (users, "GET")):
+        with pytest.raises(Denied):
+            _request(path, method, user=manager)
 
 
 @pytest.mark.parametrize(
@@ -64,6 +76,11 @@ def test_the_demo_account_can_read(path, method, form):
         ("/", "POST", {"cmd": "bude_api.api.hr.check_in"}),
         (READ, "POST", {"cmd": "frappe.client.insert"}),
         ("/contact", "POST", {}),
+        ("/printview", "GET", {"doctype": "Salary Slip"}),
+        ("/printview.html", "GET", {}),
+        ("//printview", "GET", {}),
+        ("/private/files/a.pdf", "GET", {}),
+        ("/app", "POST", {}),
     ],
 )
 def test_the_demo_account_cannot_write(path, method, form):

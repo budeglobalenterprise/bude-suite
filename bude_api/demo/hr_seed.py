@@ -274,6 +274,10 @@ class HrDemoSeeder:
                 continue
             if self._before_joining(day):
                 break
+            if frappe and not self.dry_run and frappe.db.exists("Attendance", {
+                    "employee": self.employee["name"], "attendance_date": str(day),
+                    "docstatus": ["<", 2]}):
+                continue  # on leave, or marked by an earlier run
             status = "Present"
             if offset % 17 == 0:
                 status = "Absent"
@@ -802,6 +806,8 @@ class HrDemoSeeder:
         entry = self.manifest["records"].setdefault(doctype, {"count": 0, "names": []})
         entry["names"].append(name)
         entry["count"] = len(entry["names"])
+        # Creation order across doctypes: cleanup undoes it exactly in reverse.
+        self.manifest.setdefault("order", []).append([doctype, name])
 
     def _warn(self, message: str) -> None:
         self.manifest["warnings"].append(message)
