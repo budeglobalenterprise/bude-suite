@@ -445,3 +445,9 @@ for rollout, permissions, acceptance criteria, support, and packaging.
 - [Helpdesk market roadmap](docs/helpdesk/market-roadmap.md) and release notes: [0.3](docs/helpdesk/release-0.3.md) · [0.4](docs/helpdesk/release-0.4.md) · [0.5](docs/helpdesk/release-0.5.md)
 - [Field sales market roadmap](docs/sales/field-sales-market-roadmap.md) · [commercial pilot runbook](docs/sales/bude-sales-commercial-pilot.md)
 - [UI continuation notes](docs/ui/UI_CONTINUATION.md)
+
+## What this repository contains
+
+- This repository holds the open source backend API layer for Bude Suite, licensed under GPL-3.0.
+- The four Flutter apps are not published as source here. Their builds are available from the Releases page.
+- Stock entries, attendance, and orders are saved as standard ERPNext records, so the data stays in ERPNext rather than in a separate app database.
