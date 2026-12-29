@@ -15,6 +15,7 @@ _PUBLIC_NAMES = {
     "search",
     "list_groups",
     "get_by_barcode",
+    "get_offline_catalog",
     "get_ledger",
     "get_stock",
     "get_storage_locations",
@@ -117,6 +118,11 @@ def list_groups():
 @_whitelist()
 def get_by_barcode(barcode: str):
     return _call("get_by_barcode", barcode)
+
+
+@_whitelist()
+def get_offline_catalog(after: str = "", limit: int = 500):
+    return _call("get_offline_catalog", after, limit)
 
 
 @_whitelist()

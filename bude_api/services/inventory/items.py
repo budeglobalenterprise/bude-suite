@@ -49,6 +49,22 @@ _ITEM_FIELDS = [
 ]
 
 
+# What a scan needs while the phone is offline. No stock figures or prices.
+_OFFLINE_FIELDS = [
+    "name",
+    "item_code",
+    "item_name",
+    "stock_uom",
+    "item_group",
+    "has_batch_no",
+    "has_serial_no",
+    "create_new_batch",
+    "is_stock_item",
+    "is_sales_item",
+    "is_purchase_item",
+]
+
+
 def _existing_fields(doctype: str, fields: list[str]) -> list[str]:
     """Return fields available on the installed schema version."""
     try:
@@ -219,6 +235,59 @@ def get_by_barcode(barcode: str) -> dict:
         return failure("Barcode points to a missing item.", code="ITEM_NOT_FOUND")
 
     return success(items[0])
+
+
+@_whitelist()
+def get_offline_catalog(after: str = "", limit: int = 500) -> dict:
+    """One page of enabled items that have barcodes, for scanning offline.
+
+    Pass the returned `next` back as `after` until it is None. A page can hold
+    few or no items and still have a `next`, because items without a barcode
+    are left out.
+    """
+    if frappe is None:
+        return failure("Frappe not available.", code="ENV_NO_FRAPPE")
+    if not frappe.has_permission("Item", "read"):
+        return failure("You are not allowed to read items.", code="PERMISSION_DENIED")
+
+    limit = max(1, min(int(limit), 1000))
+    filters: list = [["disabled", "=", 0]]
+    if after:
+        filters.append(["name", ">", after])
+    # ponytail: full download every time, add a modified-since filter if large
+    # catalogs prove slow.
+    items = frappe.get_list(
+        "Item",
+        filters=filters,
+        fields=_existing_fields("Item", _OFFLINE_FIELDS),
+        order_by="name asc",
+        limit=limit,
+    )
+    if not items:
+        return success({"items": [], "next": None})
+
+    # Item Barcode is a child table, so access was already decided by the
+    # permission-aware Item query above.
+    barcodes: dict[str, list[str]] = {}
+    for row in frappe.get_all(
+        "Item Barcode",
+        filters=[["parenttype", "=", "Item"], ["parent", "in", [i["name"] for i in items]]],
+        fields=["parent", "barcode"],
+        limit=0,
+    ):
+        if row["barcode"]:
+            barcodes.setdefault(row["parent"], []).append(row["barcode"])
+
+    return success(
+        {
+            "items": [
+                {**item, "barcodes": barcodes[item["name"]]}
+                for item in items
+                if item["name"] in barcodes
+            ],
+            "next": items[-1]["name"] if len(items) == limit else None,
+        }
+    )
 
 
 @_whitelist()
