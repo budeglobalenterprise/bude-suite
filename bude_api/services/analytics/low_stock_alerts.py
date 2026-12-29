@@ -17,6 +17,9 @@ def low_stock(
     permission_error = require_stock_execution_role(frappe)
     if permission_error:
         return permission_error
+    permission_error = require_read(frappe, "Item") or require_read(frappe, "Bin")
+    if permission_error:
+        return permission_error
 
     page = parse_page(limit, offset, default_limit=50, max_limit=200)
     if not isinstance(page, Page):

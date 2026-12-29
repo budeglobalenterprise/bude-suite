@@ -6,7 +6,8 @@
     GET/POST /api/method/bude_api.api.reports.asset_utilization
 
 Everything is read-only and computed from Asset, Asset Movement, Asset
-Maintenance Log, and Asset Repair. No custom DocTypes.
+Maintenance Log, and Asset Repair. No custom DocTypes. Each report follows the
+signed-in user's own ERPNext read permissions.
 """
 
 try:
@@ -15,6 +16,7 @@ except ImportError:
     frappe = None
 
 from ...utils.response import failure, success
+from ..common.permissions import require_read
 
 
 def _whitelist():
@@ -32,8 +34,11 @@ def asset_summary() -> dict:
     """KPIs for the dashboard: counts + total book value."""
     if frappe is None:
         return failure("Frappe not available.", code="ENV_NO_FRAPPE")
+    permission_error = require_read(frappe, "Asset")
+    if permission_error is not None:
+        return permission_error
 
-    assets = frappe.get_all(
+    assets = frappe.get_list(
         "Asset",
         fields=["status", "value_after_depreciation"],
         limit_page_length=10000,
@@ -45,19 +50,24 @@ def asset_summary() -> dict:
     total_value = sum(float(row.get("value_after_depreciation") or 0) for row in assets)
 
     horizon = frappe.utils.add_days(frappe.utils.nowdate(), 30)
-    upcoming_logs = frappe.get_all(
-        "Asset Maintenance Log",
-        filters=[["maintenance_status", "=", "Planned"], ["due_date", "<=", horizon]],
-        fields=["name"],
-        limit_page_length=10000,
-    )
+    # None, not 0, when this user may not read maintenance logs.
+    upcoming = None
+    if frappe.has_permission("Asset Maintenance Log", "read"):
+        upcoming = len(
+            frappe.get_list(
+                "Asset Maintenance Log",
+                filters=[["maintenance_status", "=", "Planned"], ["due_date", "<=", horizon]],
+                fields=["name"],
+                limit_page_length=10000,
+            )
+        )
 
     return success(
         {
             "total_assets": total_assets,
             "total_value": total_value,
             "in_maintenance": in_maintenance,
-            "upcoming_maintenance": len(upcoming_logs),
+            "upcoming_maintenance": upcoming,
         }
     )
 
@@ -72,6 +82,9 @@ def asset_register(
     """Flat asset rows for a register / CSV export."""
     if frappe is None:
         return failure("Frappe not available.", code="ENV_NO_FRAPPE")
+    permission_error = require_read(frappe, "Asset")
+    if permission_error is not None:
+        return permission_error
     limit = max(1, min(int(limit), 2000))
     filters: list = []
     if location:
@@ -81,7 +94,7 @@ def asset_register(
     if category:
         filters.append(["asset_category", "=", category])
 
-    rows = frappe.get_all(
+    rows = frappe.get_list(
         "Asset",
         filters=filters,
         fields=[
@@ -110,6 +123,10 @@ def maintenance_history(asset: str | None = None, limit: int = 100) -> dict:
     """Merged Asset Maintenance Log + Asset Repair timeline."""
     if frappe is None:
         return failure("Frappe not available.", code="ENV_NO_FRAPPE")
+    can_read_logs = frappe.has_permission("Asset Maintenance Log", "read")
+    can_read_repairs = frappe.has_permission("Asset Repair", "read")
+    if not can_read_logs and not can_read_repairs:
+        return require_read(frappe, "Asset Maintenance Log")
     limit = max(1, min(int(limit), 500))
 
     log_filters: list = []
@@ -118,7 +135,7 @@ def maintenance_history(asset: str | None = None, limit: int = 100) -> dict:
         log_filters.append(["asset_name", "=", asset])
         repair_filters.append(["asset", "=", asset])
 
-    logs = frappe.get_all(
+    logs = [] if not can_read_logs else frappe.get_list(
         "Asset Maintenance Log",
         filters=log_filters,
         fields=[
@@ -132,7 +149,7 @@ def maintenance_history(asset: str | None = None, limit: int = 100) -> dict:
         order_by="modified desc",
         limit_page_length=limit,
     )
-    repairs = frappe.get_all(
+    repairs = [] if not can_read_repairs else frappe.get_list(
         "Asset Repair",
         filters=repair_filters,
         fields=[
@@ -180,35 +197,35 @@ def asset_utilization(days: int = 90, limit: int = 100) -> dict:
     """Movement counts per asset over the last [days] — idle vs active."""
     if frappe is None:
         return failure("Frappe not available.", code="ENV_NO_FRAPPE")
+    permission_error = require_read(frappe, "Asset Movement")
+    if permission_error is not None:
+        return permission_error
     days = max(1, min(int(days), 730))
     limit = max(1, min(int(limit), 500))
     since = frappe.utils.add_days(frappe.utils.nowdate(), -days)
 
-    movement_items = frappe.get_all(
-        "Asset Movement Item",
-        fields=["parent", "asset"],
+    movement_rows = frappe.get_list(
+        "Asset Movement",
+        filters=[["transaction_date", ">=", since], ["docstatus", "=", 1]],
+        fields=["name", "transaction_date"],
+        order_by="transaction_date desc",
         limit_page_length=5000,
     )
-    parents = list({row["parent"] for row in movement_items})
-    movements = {}
-    if parents:
-        movement_rows = frappe.get_all(
-            "Asset Movement",
-            filters=[
-                ["name", "in", parents],
-                ["transaction_date", ">=", since],
-                ["docstatus", "=", 1],
-            ],
-            fields=["name", "transaction_date"],
-            limit_page_length=len(parents),
+    movements = {row["name"]: row.get("transaction_date") for row in movement_rows}
+    # Child rows carry no permissions of their own, so read them only for the
+    # movements above.
+    movement_items = []
+    if movements:
+        movement_items = frappe.get_all(
+            "Asset Movement Item",
+            filters=[["parent", "in", list(movements)]],
+            fields=["parent", "asset"],
+            limit_page_length=5000,
         )
-        movements = {row["name"]: row.get("transaction_date") for row in movement_rows}
 
     by_asset = {}
     for item in movement_items:
         parent = item["parent"]
-        if parent not in movements:
-            continue
         asset = item["asset"]
         bucket = by_asset.setdefault(asset, {"asset": asset, "moves": 0, "last_move": None})
         bucket["moves"] += 1

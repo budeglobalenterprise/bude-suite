@@ -16,7 +16,7 @@ from ...utils.pagination import Page, parse_page
 
 from ...utils.response import failure, success
 
-from ..common.permissions import require_stock_execution_role
+from ..common.permissions import require_read, require_stock_execution_role
 
 _PER_CATEGORY = 50
 
@@ -44,8 +44,10 @@ def _alert(category, severity, title, subtitle, ref_doctype, ref_name):
     }
 
 def _maintenance_due() -> list:
+    if not frappe.has_permission("Asset Maintenance Log", "read"):
+        return []
     today = frappe.utils.nowdate()
-    rows = frappe.get_all(
+    rows = frappe.get_list(
         "Asset Maintenance Log",
         filters=[
             ["maintenance_status", "in", ["Planned", "Overdue"]],
@@ -68,7 +70,9 @@ def _maintenance_due() -> list:
     ]
 
 def _assets_in_maintenance() -> list:
-    rows = frappe.get_all(
+    if not frappe.has_permission("Asset", "read"):
+        return []
+    rows = frappe.get_list(
         "Asset",
         filters=[["status", "in", ["In Maintenance", "Out of Order"]]],
         fields=["name", "asset_name", "status", "location"],
@@ -88,7 +92,9 @@ def _assets_in_maintenance() -> list:
     ]
 
 def _stock_alerts() -> list:
-    bins = frappe.get_all(
+    if not frappe.has_permission("Bin", "read"):
+        return []
+    bins = frappe.get_list(
         "Bin",
         fields=["item_code", "warehouse", "actual_qty"],
         order_by="actual_qty asc",
@@ -140,7 +146,18 @@ def _stock_alerts() -> list:
     ]
     return out + low
 
+def _visible(doctype: str, names: list[str]) -> set[str]:
+    rows = frappe.get_list(
+        doctype,
+        filters=[["name", "in", names]],
+        fields=["name"],
+        limit_page_length=len(names),
+    )
+    return {row["name"] for row in rows}
+
 def _low_stock_rows(warehouse: str | None = None) -> list[dict]:
+    if not (frappe.has_permission("Item", "read") and frappe.has_permission("Bin", "read")):
+        return []
     warehouse = (warehouse or "").strip()
     reorder_filters = []
     if warehouse:
@@ -163,7 +180,7 @@ def _low_stock_rows(warehouse: str | None = None) -> list[dict]:
 
     item_codes = sorted({row["parent"] for row in reorder_rows if row.get("parent")})
     warehouses = sorted({row["warehouse"] for row in reorder_rows if row.get("warehouse")})
-    bin_rows = frappe.get_all(
+    bin_rows = frappe.get_list(
         "Bin",
         filters=[
             ["item_code", "in", item_codes],
@@ -174,11 +191,20 @@ def _low_stock_rows(warehouse: str | None = None) -> list[dict]:
     )
     bin_by_key = {(row["item_code"], row["warehouse"]): row for row in bin_rows}
 
+    # Reorder rows are a child table, which ERPNext does not filter per record.
+    # Keep those whose item and warehouse this user may read.
+    visible_items = _visible("Item", item_codes)
+    if frappe.has_permission("Warehouse", "read"):
+        visible_warehouses = _visible("Warehouse", warehouses)
+    else:
+        # Stock Manager alone has no Warehouse access in ERPNext, only Bin.
+        visible_warehouses = {row["warehouse"] for row in bin_rows}
+
     rows = []
     for reorder in reorder_rows:
         item_code = reorder.get("parent")
         row_warehouse = reorder.get("warehouse")
-        if not item_code or not row_warehouse:
+        if item_code not in visible_items or row_warehouse not in visible_warehouses:
             continue
         reorder_level = float(reorder.get("warehouse_reorder_level") or 0)
         if reorder_level <= 0:

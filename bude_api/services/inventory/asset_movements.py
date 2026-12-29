@@ -9,6 +9,9 @@ def get_asset_movements(asset: str, limit: int = 20) -> dict:
         return failure("asset is required.", code="VALIDATION_REQUIRED")
     if frappe is None:
         return failure("Frappe not available.", code="ENV_NO_FRAPPE")
+    permission_error = require_read(frappe, "Asset Movement")
+    if permission_error is not None:
+        return permission_error
 
     limit = max(1, min(int(limit), 100))
     # Asset Movement Item child rows carry the per-asset source/target.
@@ -29,15 +32,18 @@ def get_asset_movements(asset: str, limit: int = 20) -> dict:
     parents = {r["parent"] for r in rows}
     meta = {}
     if parents:
-        for m in frappe.get_all(
+        for m in frappe.get_list(
             "Asset Movement",
             filters=[["name", "in", list(parents)]],
             fields=["name", "transaction_date", "purpose"],
             limit_page_length=len(parents),
         ):
             meta[m["name"]] = m
+    # Child rows carry no permissions of their own: keep those whose movement
+    # this user may read.
+    rows = [r for r in rows if r["parent"] in meta]
     for r in rows:
-        parent = meta.get(r["parent"], {})
+        parent = meta[r["parent"]]
         r["transaction_date"] = str(parent.get("transaction_date") or "")
         r["purpose"] = parent.get("purpose")
     return success(rows)

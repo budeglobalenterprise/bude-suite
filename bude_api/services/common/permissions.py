@@ -65,6 +65,15 @@ def require_helpdesk_agent_role(frappe_module) -> dict | None:
     )
 
 
+def require_read(frappe_module, doctype: str) -> dict | None:
+    """The user's own ERPNext read permission, as an envelope the apps can show."""
+    if _session_expired(frappe_module):
+        return auth_expired()
+    if frappe_module.has_permission(doctype, "read"):
+        return None
+    return permission_denied(f"You do not have permission to read {doctype} records.")
+
+
 def _session_user(frappe_module) -> str | None:
     try:
         return getattr(getattr(frappe_module, "session", None), "user", None)

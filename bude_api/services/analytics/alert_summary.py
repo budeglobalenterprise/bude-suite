@@ -10,8 +10,12 @@ def summary(warehouse: str | None = None) -> dict:
     permission_error = require_stock_execution_role(frappe)
     if permission_error:
         return permission_error
+    permission_error = require_read(frappe, "Item") or require_read(frappe, "Bin")
+    if permission_error:
+        return permission_error
 
-    cache_key = f"bude_api:alerts:summary:{(warehouse or '').strip() or '*'}"
+    # Per user: what each may read differs, so the count does too.
+    cache_key = f"bude_api:alerts:summary:{frappe.session.user}:{(warehouse or '').strip() or '*'}"
     cached = _cache_get(cache_key)
     if isinstance(cached, dict):
         return success(cached)
