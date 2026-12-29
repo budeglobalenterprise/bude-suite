@@ -27,10 +27,24 @@ def _whitelist(allow_guest: bool = False):
 _service = AuthService()
 
 
+def _device(device_id, device_name, platform, app) -> dict | None:
+    """Apps before v2026.12.9 send none of this and get the user's shared key."""
+    if not device_id:
+        return None
+    return {"device_id": device_id, "device_name": device_name, "platform": platform, "app": app}
+
+
 @_whitelist(allow_guest=True)
-def login(usr: str, pwd: str) -> dict:
+def login(
+    usr: str,
+    pwd: str,
+    device_id: str | None = None,
+    device_name: str | None = None,
+    platform: str | None = None,
+    app: str | None = None,
+) -> dict:
     try:
-        session = _service.login(usr, pwd)
+        session = _service.login(usr, pwd, _device(device_id, device_name, platform, app))
     except AuthError as exc:
         return failure(str(exc), code="AUTH_INVALID_CREDENTIALS")
     return success(session)
@@ -42,9 +56,17 @@ def google_config() -> dict:
 
 
 @_whitelist(allow_guest=True)
-def login_with_google(id_token: str) -> dict:
+def login_with_google(
+    id_token: str,
+    device_id: str | None = None,
+    device_name: str | None = None,
+    platform: str | None = None,
+    app: str | None = None,
+) -> dict:
     try:
-        session = _service.login_with_google(id_token)
+        session = _service.login_with_google(
+            id_token, _device(device_id, device_name, platform, app)
+        )
     except AuthError as exc:
         return failure(str(exc), code="AUTH_GOOGLE_DENIED")
     return success(session)
@@ -63,10 +85,12 @@ def session_info() -> dict:
         return failure("No active session.", code="AUTH_NO_SESSION")
 
     full_name = None
+    user_image = ""
     roles: list = []
     default_warehouse = ""
     if frappe is not None:
         full_name = frappe.db.get_value("User", user, "full_name")
+        user_image = frappe.db.get_value("User", user, "user_image") or ""
         roles = frappe.get_roles(user)
         default_warehouse = default_warehouse_for(user)
 
@@ -74,6 +98,7 @@ def session_info() -> dict:
         {
             "user": user,
             "full_name": full_name,
+            "user_image": user_image,
             "roles": roles,
             "default_warehouse": default_warehouse,
         }

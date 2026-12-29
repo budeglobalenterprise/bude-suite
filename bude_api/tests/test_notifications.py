@@ -348,3 +348,61 @@ def test_fcm_v1_body_omits_absent_notification_and_data():
     from bude_api.services.admin._notifications_shared import _fcm_v1_body
 
     assert _fcm_v1_body("tok", {}) == {"message": {"token": "tok"}}
+
+
+def _leave_log():
+    return {"name": "LOG-LV", "for_user": "operator@example.com", "subject": "<b>Leave</b> approved",
+            "email_content": "", "document_type": "Leave Application", "document_name": "LV-1"}
+
+
+@patch("bude_api.api.notifications._send_fcm_message")
+@patch("bude_api.api.notifications.frappe")
+def test_leave_goes_only_to_the_hr_app_with_an_hr_route(mock_frappe, mock_send):
+    _login(mock_frappe)
+    store = _cache_store(mock_frappe)
+    store["bude_api:notifications:devices:operator@example.com"] = {
+        "a": {"token": "stock-phone"}, "b": {"token": "hr-phone", "app": "hr"}}
+    mock_frappe.get_list.return_value = [_leave_log()]
+
+    notifications_api.fan_out_notification_logs()
+
+    mock_send.assert_called_once()
+    token, payload = mock_send.call_args.args
+    assert token == "hr-phone"
+    assert payload["data"]["route"] == "/requests"
+    assert payload["notification"]["title"] == "Leave approved"
+
+
+@patch("bude_api.api.notifications._send_fcm_message")
+@patch("bude_api.api.notifications.frappe")
+def test_an_uninstalled_app_is_dropped_and_nobody_gets_repeats(mock_frappe, mock_send):
+    import io
+    from urllib.error import HTTPError
+
+    _login(mock_frappe)
+    store = _cache_store(mock_frappe)
+    key = "bude_api:notifications:devices:operator@example.com"
+    store[key] = {"a": {"token": "gone", "app": "hr"}, "b": {"token": "live", "app": "hr"}}
+    mock_frappe.get_list.return_value = [_leave_log()]
+
+    def send(token, payload):
+        if token == "gone":
+            raise HTTPError("u", 404, "x", {}, io.BytesIO(b'"errorCode": "UNREGISTERED"'))
+
+    mock_send.side_effect = send
+    notifications_api.fan_out_notification_logs()
+    notifications_api.fan_out_notification_logs()
+
+    assert list(store[key]) == ["b"]
+    assert [c.args[0] for c in mock_send.call_args_list] == ["gone", "live"]
+
+
+@patch("bude_api.api.notifications.frappe")
+def test_device_list_is_capped(mock_frappe):
+    _login(mock_frappe)
+    store = _cache_store(mock_frappe)
+    for n in range(55):
+        mock_frappe.utils.now.return_value = f"2026-07-07 10:{n:02d}:00"
+        notifications_api.register_device(f"t{n}", f"d{n}")
+    devices = store["bude_api:notifications:devices:operator@example.com"]
+    assert len(devices) == 50 and "d54" in devices and "d0" not in devices

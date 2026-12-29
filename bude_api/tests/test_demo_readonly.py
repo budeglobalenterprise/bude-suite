@@ -29,7 +29,10 @@ def _request(path, method="GET", user="demo@budeglobal.in", **form):
 
 def test_it_runs_after_token_sign_in():
     # before_request runs too early: token users still look like Guest there.
-    assert hooks.auth_hooks == ["bude_api.services.common.demo_readonly.enforce"]
+    assert hooks.auth_hooks == [
+        "bude_api.services.common.device_auth.enforce",
+        "bude_api.services.common.demo_readonly.enforce",
+    ]
     assert not hasattr(hooks, "before_request")
 
 
@@ -39,6 +42,8 @@ def test_it_runs_after_token_sign_in():
         (READ, "GET", {}),
         (READ, "POST", {}),
         ("/api/method/logout", "POST", {}),
+        ("/api/method/bude_api.api.notifications.register_device", "POST", {}),
+        ("/api/method/bude_api.api.hr.clear_push_token", "POST", {}),
         ("/api/resource/Item", "GET", {}),
         ("/api/resource/Stock%20Entry/X", "GET", {}),
         ("/", "GET", {}),

@@ -4,7 +4,7 @@ import json
 import math
 from datetime import datetime, timedelta
 
-from ..common.idempotency import age_seconds, find_result, save_result
+from ..common.idempotency import age_seconds, find_result, is_yes, request_lock, save_result
 from ._mobile_shared import *  # noqa: F401,F403
 
 MAX_VISIT_NOTE_AGE_HOURS = 14 * 24
@@ -77,6 +77,7 @@ def visit_check_in(
     longitude,
     accuracy=None,
     client_request_id: str | None = None,
+    mock_location=0,
 ) -> dict:
     denied = require_sales_role(frappe)
     if denied:
@@ -89,7 +90,7 @@ def visit_check_in(
         return failure("Customer not found.", code="VALIDATION_UNKNOWN_CUSTOMER")
 
     def action():
-        verification = _visit_verification(customer, coordinates, accuracy)
+        verification = _visit_verification(customer, coordinates, accuracy, mock_location)
         now = frappe.utils.now_datetime() if frappe else datetime.now()
         event = _insert_doc(
             {
@@ -123,6 +124,7 @@ def visit_check_out(
     accuracy=None,
     notes: str | None = None,
     client_request_id: str | None = None,
+    mock_location=0,
 ) -> dict:
     denied = require_sales_role(frappe)
     if denied:
@@ -142,7 +144,7 @@ def visit_check_out(
         if getattr(doc, "owner", _current_user()) != _current_user() and not _is_sales_manager():
             return permission_denied("Only the visit owner can check out.")
         customer = str(getattr(doc, "subject", "")).removeprefix("Field visit - ").strip()
-        verification = _visit_verification(customer, coordinates, accuracy)
+        verification = _visit_verification(customer, coordinates, accuracy, mock_location)
         now = frappe.utils.now_datetime() if frappe else datetime.now()
         line = _location_line("Check-out", coordinates, accuracy, verification)
         current = str(getattr(doc, "description", "") or "").strip()
@@ -178,7 +180,7 @@ def _coordinates(latitude, longitude):
     return lat, lng
 
 
-def _visit_verification(customer, coordinates, accuracy):
+def _visit_verification(customer, coordinates, accuracy, mock_location=0):
     try:
         accuracy_value = float(accuracy) if accuracy not in (None, "") else None
     except (TypeError, ValueError):
@@ -196,10 +198,13 @@ def _visit_verification(customer, coordinates, accuracy):
     )
     accurate = accuracy_value is not None and accuracy_value <= max_accuracy
     within = distance is None or distance <= radius
-    verified = accurate and within
+    mocked = is_yes(mock_location)
+    verified = accurate and within and not mocked
     reason = (
         "verified"
         if verified
+        else "mock_location"
+        if mocked
         else "low_accuracy"
         if not accurate
         else "outside_customer_geofence"
@@ -273,11 +278,12 @@ def _location_line(label, coordinates, accuracy, verification):
 
 def _idempotent_visit(action_name, request_id, action):
     service = f"bude_sales_visit:{action_name}"
-    earlier = find_result(frappe, service, request_id)
-    if earlier is not None:
-        return success(earlier)
-    result = action()
-    if isinstance(result, dict) and result.get("ok") is False:
-        return result
-    save_result(frappe, service, request_id, result)
-    return success(result)
+    with request_lock(frappe, request_id):
+        earlier = find_result(frappe, service, request_id)
+        if earlier is not None:
+            return success(earlier)
+        result = action()
+        if isinstance(result, dict) and result.get("ok") is False:
+            return result
+        save_result(frappe, service, request_id, result)
+        return success(result)

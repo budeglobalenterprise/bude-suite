@@ -215,3 +215,73 @@ def test_travel_requests_without_permission_say_what_to_ask_for(mock):
     result = hr_api.travel_requests()
     assert result["code"] == "PERMISSION_DENIED"
     assert "Employee Self Service" in result["message"]
+
+
+def test_two_copies_at_once_are_written_once(monkeypatch):
+    """The phone resends while the first copy is still being saved."""
+    import threading
+    import time
+    from contextlib import contextmanager
+
+    from bude_api.services.common import idempotency
+
+    lock, stored, writes = threading.Lock(), [], []
+
+    @contextmanager
+    def filelock(_name):
+        with lock:
+            yield
+
+    monkeypatch.setattr(idempotency, "filelock", filelock)
+    fake = MagicMock()
+    fake.session.user = "alice"
+    fake.get_all.side_effect = lambda *a, **kw: list(stored)
+    fake.get_doc.side_effect = lambda data: SimpleNamespace(insert=lambda **kw: stored.append(data))
+
+    def write():
+        writes.append(1)
+        time.sleep(0.05)
+        return {"ok": True, "data": {"name": "STE-1"}}
+
+    results = []
+    copies = [
+        threading.Thread(
+            target=lambda: results.append(idempotency.run_once(fake, "svc", "r1", write))
+        )
+        for _ in range(2)
+    ]
+    [copy.start() for copy in copies]
+    [copy.join() for copy in copies]
+    assert len(writes) == 1
+    assert [r["data"]["name"] for r in results] == ["STE-1", "STE-1"]
+
+
+def test_a_request_inside_a_request_does_not_wait_for_itself(monkeypatch):
+    from contextlib import contextmanager
+
+    from bude_api.services.common import idempotency
+
+    names = []
+
+    @contextmanager
+    def filelock(name):
+        names.append(name)
+        yield
+
+    monkeypatch.setattr(idempotency, "filelock", filelock)
+    fake = MagicMock()
+    with idempotency.request_lock(fake, "r1"), idempotency.request_lock(fake, "r1"):
+        pass
+    assert len(names) == 1
+
+
+@pytest.mark.parametrize(("sent", "flagged"), [(True, True), ("1", True), (0, False), ("false", False)])
+def test_a_faked_location_is_recorded_but_not_refused(sent, flagged):
+    with patch("bude_api.api.hr.frappe") as mock:
+        _hr(mock)
+        result = hr_api.check_in("IN", 11.0, 77.0, accuracy=8.5, mock_location=sent)
+        payload = mock.get_doc.call_args.args[0]
+    assert result["ok"] is True
+    # HRMS has no "accuracy" field: a value under that name is silently lost.
+    assert payload["bude_accuracy"] == 8.5
+    assert payload.get("bude_mock_location") == (1 if flagged else None)

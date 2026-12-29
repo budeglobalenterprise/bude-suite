@@ -7,9 +7,44 @@ a second document. Bypassing is safe because every lookup is limited to rows the
 same user created.
 """
 
+import hashlib
 import json
+from contextlib import contextmanager
+from contextvars import ContextVar
+
+try:
+    from frappe.utils.synchronization import filelock
+except ImportError:  # tests run without Frappe
+    filelock = None
 
 from ...utils.response import success
+
+_holding = ContextVar("bude_request_lock", default=False)
+
+
+@contextmanager
+def request_lock(frappe, request_id):
+    """Let only one copy of a request run at a time.
+
+    On a weak signal the phone gives up waiting and resends while the first copy
+    is still being saved. Look for an earlier result inside this block.
+    """
+    request_id = str(request_id or "").strip()
+    if not request_id or filelock is None or _holding.get():
+        yield
+        return
+    # ponytail: 256 shared lock files instead of one per request, so the folder
+    # cannot grow. Two unrelated requests may briefly wait for each other.
+    key = hashlib.sha256(f"{frappe.session.user}|{request_id}".encode()).hexdigest()[:2]
+    with filelock(f"bude_request_{key}"):
+        # The database still shows this request the data from when it started.
+        # Start again, or the result the first copy just saved stays invisible.
+        frappe.db.rollback()
+        token = _holding.set(True)
+        try:
+            yield
+        finally:
+            _holding.reset(token)
 
 
 def find_result(frappe, service: str, request_id) -> dict | None:
@@ -38,8 +73,6 @@ def find_result(frappe, service: str, request_id) -> dict | None:
     return data if isinstance(data, dict) else None
 
 
-# ponytail: two copies of a request running at the same instant can still both
-# write. Phones retry one at a time; add a lock on request_id if that changes.
 def save_result(frappe, service: str, request_id, data) -> None:
     """Remember a finished request. Never fails the write that already happened."""
     request_id = str(request_id or "").strip()
@@ -66,13 +99,19 @@ def run_once(frappe, service: str, request_id, write) -> dict:
 
     Only successes are remembered, so a rejected request can be fixed and resent.
     """
-    earlier = find_result(frappe, service, request_id)
-    if earlier is not None:
-        return success(earlier)
-    result = write()
-    if isinstance(result, dict) and result.get("ok") is True:
-        save_result(frappe, service, request_id, result.get("data") or {})
-    return result
+    with request_lock(frappe, request_id):
+        earlier = find_result(frappe, service, request_id)
+        if earlier is not None:
+            return success(earlier)
+        result = write()
+        if isinstance(result, dict) and result.get("ok") is True:
+            save_result(frappe, service, request_id, result.get("data") or {})
+        return result
+
+
+def is_yes(value) -> bool:
+    """Phones send true, "true", 1 or "1", depending on the request format."""
+    return str(value).strip().lower() in {"1", "true"}
 
 
 def age_seconds(value, max_hours: float) -> float | None:

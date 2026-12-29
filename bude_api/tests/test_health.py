@@ -27,3 +27,10 @@ def test_ping_tolerates_version_helper_raising(mock_get_versions):
     result = ping()
     assert result["status"] == "ok"
     assert result["erpnext_version"] is None
+
+
+def test_ping_tells_apps_which_versions_fit():
+    result = ping()
+    # Both are vYYYY.M.N without the v, so apps can compare them as numbers.
+    for key in ("version", "min_app_version"):
+        assert len([int(part) for part in result[key].split(".")]) == 3

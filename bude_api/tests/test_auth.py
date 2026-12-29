@@ -16,6 +16,7 @@ def test_login_returns_session_dict_with_api_keys(mock_frappe):
     user_doc.api_key = "existing_key"
     user_doc.get_password.return_value = "existing_secret"
     user_doc.full_name = "Alice Example"
+    user_doc.user_image = "/files/alice.png"
     mock_frappe.get_doc.return_value = user_doc
     mock_frappe.get_roles.return_value = ["Stock Manager", "System Manager"]
     mock_frappe.db.get_value.return_value = "Stores - A"
@@ -27,6 +28,7 @@ def test_login_returns_session_dict_with_api_keys(mock_frappe):
     assert result == {
         "user": "alice@example.com",
         "full_name": "Alice Example",
+        "user_image": "/files/alice.png",
         "api_key": "existing_key",
         "api_secret": "existing_secret",
         "roles": ["Stock Manager", "System Manager"],
@@ -193,6 +195,7 @@ def test_login_with_google_returns_session_for_existing_user(mock_frappe, _verif
     user_doc.api_key = "existing_key"
     user_doc.get_password.return_value = "existing_secret"
     user_doc.full_name = "Alice Example"
+    user_doc.user_image = "/files/alice.png"
     mock_frappe.get_doc.return_value = user_doc
     mock_frappe.get_roles.return_value = ["Stock User"]
 

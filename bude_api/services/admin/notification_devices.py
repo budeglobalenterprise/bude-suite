@@ -2,7 +2,13 @@
 
 from ._notifications_shared import *  # noqa: F401,F403
 
-def register_device(token: str, device_id: str, platform: str | None = None) -> dict:
+# Phones kept per user. The public demo logins are shared, so without a limit
+# anyone could grow the list forever.
+MAX_DEVICES = 50
+
+def register_device(
+    token: str, device_id: str, platform: str | None = None, app: str | None = None
+) -> dict:
     if frappe is None:
         return failure("Frappe not available.", code="ENV_NO_FRAPPE")
     user = _user()
@@ -18,8 +24,12 @@ def register_device(token: str, device_id: str, platform: str | None = None) -> 
     devices[device_id] = {
         "token": token,
         "platform": (platform or "").strip() or None,
+        "app": app,
         "last_seen": frappe.utils.now(),
     }
+    for old in sorted(devices, key=lambda d: str(devices[d].get("last_seen") or ""))[:-MAX_DEVICES]:
+        devices.pop(old)
+        _remove_registry_device(user, old)
     _cache_set(_devices_key(user), devices)
     _upsert_registry_device(user, device_id, devices[device_id])
     return success({"device_id": device_id, "registered": True})

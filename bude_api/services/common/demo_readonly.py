@@ -51,6 +51,12 @@ _ALWAYS_ALLOWED_METHODS = frozenset({
     "bude_api.api.auth.login",
     "bude_api.api.auth.login_with_google",
     "bude_api.api.auth.logout",
+    # A phone signing up for, or leaving, push messages. These only touch the
+    # demo account's own capped device list in the cache, never a record.
+    "bude_api.api.notifications.register_device",
+    "bude_api.api.notifications.unregister_device",
+    "bude_api.api.hr.register_push_token",
+    "bude_api.api.hr.clear_push_token",
 })
 
 # admin_onboarding stays out: it lists every real user to a stock manager.

@@ -68,8 +68,8 @@ def attendance_summary(days: int=30):
     return _call("attendance_summary", days)
 
 @_whitelist(["POST"])
-def check_in(type: str='IN', latitude: float | None=None, longitude: float | None=None, accuracy: float | None=None, age=0, client_request_id: str | None=None):
-    return _call("check_in", type, latitude, longitude, accuracy, age, client_request_id)
+def check_in(type: str='IN', latitude: float | None=None, longitude: float | None=None, accuracy: float | None=None, age=0, client_request_id: str | None=None, mock_location=0):
+    return _call("check_in", type, latitude, longitude, accuracy, age, client_request_id, mock_location)
 
 @_whitelist(["POST"])
 def upload_checkin_selfie(checkin_name: str, file_name: str, content_base64: str):

@@ -1,9 +1,10 @@
+from . import __version__ as app_version  # noqa: F401
+
 app_name = "bude_api"
 app_title = "Bude Global Enterprises"
 app_publisher = "Bude Global Enterprises"
 app_description = "Unified operations platform for Bude Global Enterprises."
 app_license = "GPL-3.0-or-later"
-app_version = "0.1.0"
 
 # The Bude styles in public/css are opt-in per site, so installing this app never
 # restyles a customer's Desk or login page. To turn them on:
@@ -41,7 +42,10 @@ _bump_version = "bude_api.services.mobile_permissions.versioning.bump_app_versio
 # of exact bude_api.api.* paths, GET-only on the generic REST API): a
 # has_permission hook was tried first and does not work for this, see that
 # module's docstring for why.
-auth_hooks = ["bude_api.services.common.demo_readonly.enforce"]
+auth_hooks = [
+    "bude_api.services.common.device_auth.enforce",
+    "bude_api.services.common.demo_readonly.enforce",
+]
 
 doc_events = {
     "Lead": {"on_update": "bude_api.services.sales_crm.reminders.on_crm_record_update"},

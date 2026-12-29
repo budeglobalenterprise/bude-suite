@@ -897,45 +897,22 @@ def test_mark_notification_read_sets_read_flag(mock_frappe):
     mock_frappe.db.set_value.assert_called_once_with("Notification Log", "NOTIF-001", "read", 1)
 
 
+@patch("bude_api.services.hr.notifications.register_device")
 @patch("bude_api.api.hr.frappe")
-def test_register_push_token_inserts_owned_device_token(mock_frappe):
+def test_register_push_token_joins_the_list_the_sender_reads(mock_frappe, register):
     _wire(mock_frappe)
-    mock_frappe.db.exists.return_value = True
-    mock_frappe.get_list.side_effect = [[_employee()], []]
-    doc = MagicMock()
-    doc.name = "PUSH-001"
-    mock_frappe.get_doc.return_value = doc
-
-    result = hr_api.register_push_token(
-        token="fcm-token",
-        platform="android",
-        device_id="device-1",
-    )
-
-    assert result["ok"] is True
-    payload = mock_frappe.get_doc.call_args.args[0]
-    assert payload["doctype"] == "Bude HR Push Token"
-    assert payload["user"] == "employee@example.com"
-    assert payload["employee"] == "EMP-001"
-    assert payload["token"] == "fcm-token"
-    assert payload["enabled"] == 1
-    doc.insert.assert_called_once_with(ignore_permissions=False)
+    hr_api.register_push_token(token="fcm-token", platform="android", device_id="device-1")
+    register.assert_called_once_with("fcm-token", "device-1", "android", app="hr")
 
 
+@patch("bude_api.services.hr.notifications.unregister_device")
 @patch("bude_api.api.hr.frappe")
-def test_clear_push_token_only_disables_current_user_token(mock_frappe):
+def test_clear_push_token_only_drops_this_phone(mock_frappe, unregister):
     _wire(mock_frappe)
-    mock_frappe.db.exists.return_value = True
-    mock_frappe.get_list.return_value = [{"name": "PUSH-001"}]
-
-    result = hr_api.clear_push_token(token="fcm-token")
-
-    assert result["ok"] is True
-    assert result["data"]["cleared"] == 1
-    _, kwargs = mock_frappe.get_list.call_args
-    assert ["user", "=", "employee@example.com"] in kwargs["filters"]
-    assert ["token", "=", "fcm-token"] in kwargs["filters"]
-    mock_frappe.db.set_value.assert_called_once_with("Bude HR Push Token", "PUSH-001", "enabled", 0)
+    hr_api.clear_push_token(token="fcm-token", device_id="device-1")
+    unregister.assert_called_once_with("device-1")
+    assert hr_api.clear_push_token(token="fcm-token")["code"] == "HR_PUSH_TOKEN_REQUIRED"
+    unregister.assert_called_once()
 
 
 # Every HR endpoint plus the args needed to reach its permission guard.
@@ -1572,17 +1549,31 @@ def test_attendance_anomalies_flags_absent_late_and_missing_checkout(mock_frappe
                 "creation": "2026-07-01 14:30:00",
             }
         ],
+        [
+            {
+                "name": "CHK-2",
+                "employee": "EMP-002",
+                "log_type": "OUT",
+                "time": "2026-06-30 18:02:00",
+            }
+        ],
     ]
 
     result = hr_api.attendance_anomalies(
         from_date="2026-07-01",
         to_date="2026-07-03",
-        limit=3,
+        limit=4,
         offset=1,
     )
 
     assert result["ok"] is True
-    assert [row["type"] for row in result["data"]] == ["late", "absent", "synced_late"]
+    assert [row["type"] for row in result["data"]] == [
+        "late",
+        "absent",
+        "synced_late",
+        "mock_location",
+    ]
+    assert result["data"][3]["reason"] == "Punched OUT at 18:02 with a location set by another app."
     assert result["data"][2]["reason"] == (
         "Punched IN offline at 09:05. Received 2026-07-01 14:30."
     )

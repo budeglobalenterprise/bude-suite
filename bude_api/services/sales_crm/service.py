@@ -19,7 +19,7 @@ from datetime import date, datetime, timedelta
 
 from ...utils.pagination import parse_page
 from ...utils.response import failure, success
-from ..common.idempotency import find_result, save_result
+from ..common.idempotency import find_result, request_lock, save_result
 from ..common.permissions import has_any_role, permission_denied, require_sales_role
 from .erpnext import ErpnextCrmProvider, _doc_dict
 from .frappe_crm import FrappeCrmProvider
@@ -1673,17 +1673,18 @@ class SalesCrmService:
 
     def _idempotent(self, action_name: str, request_id: str | None, action: Callable[[], dict]) -> dict:
         service = f"bude_sales_crm:{action_name}"
-        earlier = find_result(self.frappe, service, request_id)
-        if earlier is not None:
-            return success(earlier, message="Request already completed.")
-        try:
-            data = action()
-        except Exception as exc:
-            return self._exception(exc)
-        if isinstance(data, dict) and data.get("ok") is False:
-            return data
-        save_result(self.frappe, service, request_id, data)
-        return success(data)
+        with request_lock(self.frappe, request_id):
+            earlier = find_result(self.frappe, service, request_id)
+            if earlier is not None:
+                return success(earlier, message="Request already completed.")
+            try:
+                data = action()
+            except Exception as exc:
+                return self._exception(exc)
+            if isinstance(data, dict) and data.get("ok") is False:
+                return data
+            save_result(self.frappe, service, request_id, data)
+            return success(data)
 
     def _read_row(self, doctype, name, fields):
         rows = self._safe_list(doctype, fields, filters=[["name", "=", name]], limit=1)
