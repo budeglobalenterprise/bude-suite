@@ -216,18 +216,15 @@ def _ticket_attachments(ticket_name: str) -> list[dict]:
 
 
 def _visible_ticket(ticket_name: str) -> tuple[dict | None, dict | None]:
-    """Fetch a ticket the caller may see: their own, or any if agent.
+    """Fetch a ticket the caller may see: their own, or for an agent any that
+    Helpdesk's own rules (team restriction, User Permissions) let them read.
 
     Foreign tickets return TICKET_NOT_FOUND (not PERMISSION_DENIED) so
     requesters cannot probe other users' ticket names.
     """
-    filters = [["name", "=", ticket_name]]
-    if not _is_agent():
-        filters.append(["raised_by", "=", _current_user()])
-    rows = frappe.get_list(
-        "HD Ticket",
-        filters=filters,
-        fields=_ticket_fields(
+    query = {
+        "filters": [["name", "=", ticket_name]],
+        "fields": _ticket_fields(
             "description",
             "resolution_details",
             "feedback",
@@ -238,9 +235,14 @@ def _visible_ticket(ticket_name: str) -> tuple[dict | None, dict | None]:
             "total_hold_time",
             "template",
         ),
-        limit_page_length=1,
-        ignore_permissions=True,
-    )
+        "limit_page_length": 1,
+    }
+    rows = []
+    if _is_agent() and frappe.has_permission("HD Ticket", "read"):
+        rows = frappe.get_list("HD Ticket", **query)
+    if not rows:
+        query["filters"] = [*query["filters"], ["raised_by", "=", _current_user()]]
+        rows = frappe.get_list("HD Ticket", ignore_permissions=True, **query)
     if not rows:
         return None, failure("Ticket not found.", code="TICKET_NOT_FOUND")
     return rows[0], None
@@ -253,8 +255,9 @@ def _set_ticket_status(ticket_name: str, status: str) -> dict:
     try:
         doc = frappe.get_doc("HD Ticket", ticket["name"])
         doc.status = status
-        # save (not db.set_value) so helpdesk's SLA/activity controller runs
-        doc.save(ignore_permissions=True)
+        # save (not db.set_value) so helpdesk's SLA/activity controller runs.
+        # A requester has no write role; an agent follows their own permissions.
+        doc.save(ignore_permissions=not _is_agent())
         frappe.db.commit()
     except frappe.PermissionError:
         frappe.db.rollback()

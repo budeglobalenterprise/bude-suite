@@ -1238,3 +1238,20 @@ def test_ticket_organization_context_hides_contacts_from_requester(mock_frappe):
     assert result["data"]["customer_name"] == "Acme Ltd"
     assert result["data"]["members"] == []
     assert result["data"]["members_visible"] is False
+
+
+@patch("bude_api.api.helpdesk.frappe")
+def test_agent_opens_only_tickets_helpdesk_lets_them_read(mock_frappe):
+    _wire(mock_frappe, roles=["Agent"], user="agent@example.com")
+    mock_frappe.db.exists.return_value = True
+    # Another team's ticket: hidden by the permission-aware read, and not theirs.
+    mock_frappe.get_list.return_value = []
+
+    assert helpdesk_api.ticket_detail("HD-0001")["code"] == "TICKET_NOT_FOUND"
+    assert helpdesk_api.close_ticket("HD-0001")["code"] == "TICKET_NOT_FOUND"
+    assert (
+        helpdesk_api.assign_ticket("HD-0001", "agent@example.com")["code"] == "TICKET_NOT_FOUND"
+    )
+    for call in mock_frappe.get_list.call_args_list:
+        own_only = ["raised_by", "=", "agent@example.com"] in call.kwargs["filters"]
+        assert own_only or "ignore_permissions" not in call.kwargs

@@ -19,6 +19,9 @@ def item_price(
 
     price_list = (price_list or "Standard Selling").strip()
     warehouse = (warehouse or "").strip() or None
+    if not _exists("Item", item_code):
+        return failure(f"Item '{item_code}' not found.", code="VALIDATION_NOT_FOUND")
+
     # Selling prices: read like ERPNext's own get_item_details, which does not need
     # Item Price permission; the caller already passed the sales-role check.
     price_rows = frappe.get_all(

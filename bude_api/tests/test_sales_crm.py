@@ -620,3 +620,25 @@ def test_timeline_comments_need_read_permission_on_the_record(mock_frappe):
 
     mock_frappe.has_permission.return_value = False
     assert crm_api.timeline("deal", "OPP-001")["data"]["timeline"] == []
+
+
+def test_crm_permission_check_refuses_when_unsure():
+    from bude_api.services.sales_crm.service import SalesCrmService
+
+    service = SalesCrmService.__new__(SalesCrmService)
+    service.frappe = MagicMock()
+    for answer in (0, None, False):  # Frappe may answer 0, not False
+        service.frappe.has_permission.return_value = answer
+        assert service._has_permission("Lead", "write", "L-1") is False
+    service.frappe.has_permission.side_effect = RuntimeError
+    assert service._has_permission("Lead", "write", "L-1") is False
+
+
+def test_crm_pick_lists_follow_user_permissions():
+    from bude_api.services.sales_crm.service import SalesCrmService
+
+    service = SalesCrmService.__new__(SalesCrmService)
+    service.frappe = MagicMock()
+    service.frappe.get_list.return_value = ["India"]
+    assert service._names("Territory") == ["India"]
+    service.frappe.get_all.assert_not_called()

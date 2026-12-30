@@ -60,6 +60,7 @@ def test_set_epc_saves_with_permissions(mock_frappe):
         [{"name": "AST-001"}],
         [],
     ]
+    mock_frappe.get_all.return_value = []
     doc = MagicMock()
     mock_frappe.get_doc.return_value = doc
 
@@ -80,6 +81,7 @@ def test_set_epc_permission_error_returns_clean_envelope(mock_frappe):
         [{"name": "AST-001"}],
         [],
     ]
+    mock_frappe.get_all.return_value = []
     doc = MagicMock()
     doc.save.side_effect = _FakePermissionError("no write")
     mock_frappe.get_doc.return_value = doc
@@ -544,3 +546,17 @@ def test_movements_the_user_cannot_read_are_left_out(mock_frappe):
     result = assets_api.get_asset_movements("AST-001")
 
     assert [row["parent"] for row in result["data"]] == ["MOV-1"]
+
+
+@patch("bude_api.api.assets.frappe")
+def test_set_epc_refuses_a_tag_on_a_record_the_user_cannot_see(mock_frappe):
+    _wire_exceptions(mock_frappe)
+    _grant_stock_role(mock_frappe)
+    mock_frappe.get_list.side_effect = [[{"name": "AST-001"}], []]
+    mock_frappe.get_all.return_value = [{"name": "AST-SECRET"}]
+
+    result = assets_api.set_epc("Asset", "AST-001", "EPC-001")
+
+    assert result["code"] == "VALIDATION_EPC_TAKEN"
+    assert "AST-SECRET" not in str(result)
+    mock_frappe.get_doc.assert_not_called()

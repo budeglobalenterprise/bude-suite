@@ -62,8 +62,10 @@ def test_masters_returns_standard_sales_masters(mock_frappe):
 @patch("bude_api.api.sales_mobile.frappe")
 def test_customers_paginates_searches_and_counts(mock_frappe):
     _grant_sales_role(mock_frappe)
-    mock_frappe.get_list.return_value = [{"name": "CUST-001", "customer_name": "Acme"}]
-    mock_frappe.db.count.return_value = 4
+    rows = [{"name": "CUST-001", "customer_name": "Acme"}]
+    mock_frappe.get_list.side_effect = lambda doctype, **kwargs: (
+        [{"name": str(n)} for n in range(4)] if kwargs.get("limit_page_length") == 0 else rows
+    )
 
     result = sales_api.customers(
         search="ac", territory="India", assigned_to_me=True, limit=25, offset=5

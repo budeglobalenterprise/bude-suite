@@ -24,6 +24,7 @@ except ImportError:
 
 from ...utils.response import failure, success
 
+from ._tickets_shared import _visible_ticket
 from .tickets import _require_helpdesk, _set_ticket_status
 
 from ..common.permissions import require_helpdesk_agent_role
@@ -91,16 +92,7 @@ def _employee_or_failure() -> tuple[dict | None, dict | None]:
     return employee, None
 
 def _job_ticket(ticket_name: str) -> tuple[dict | None, dict | None]:
-    rows = frappe.get_list(
-        "HD Ticket",
-        filters=[["name", "=", ticket_name]],
-        fields=["name", "subject", "status", "contact", "customer", "raised_by"],
-        limit_page_length=1,
-        ignore_permissions=True,
-    )
-    if not rows:
-        return None, failure("Ticket not found.", code="TICKET_NOT_FOUND")
-    return rows[0], None
+    return _visible_ticket(ticket_name)
 
 def _device_tag(ticket_name: str) -> str:
     return f"HD Ticket {ticket_name}"

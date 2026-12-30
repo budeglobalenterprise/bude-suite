@@ -17,6 +17,7 @@ except ImportError:
     frappe = None
 
 from ...utils.response import failure, success
+from ..common.permissions import permission_denied
 
 _ITEM_FIELDS = [
     "name",
@@ -66,12 +67,21 @@ def _whitelist(allow_guest: bool = False):
     return frappe.whitelist(allow_guest=allow_guest, methods=["GET", "POST"])
 
 
+def _readable(doctype: str, filters: list, fields: list[str]) -> dict | None:
+    """The first match this user's own ERPNext permissions let them read."""
+    if not frappe.has_permission(doctype, "read"):
+        return None
+    rows = frappe.get_list(doctype, filters=filters, fields=fields, limit=1)
+    return rows[0] if rows else None
+
+
 @_whitelist()
 def resolve_epc(epc: str) -> dict:
     """Resolve a scanned EPC to an asset, serial, or item.
 
     Returns {match_type, asset?|serial?|item?}. match_type is null when the
     tag isn't registered anywhere — the client can then offer to bind it.
+    Reads follow the user's own ERPNext permissions.
     """
     epc = (epc or "").strip()
     if not epc:
@@ -79,48 +89,38 @@ def resolve_epc(epc: str) -> dict:
     if frappe is None:
         return failure("Frappe not available.", code="ENV_NO_FRAPPE")
 
-    asset = frappe.get_all("Asset", filters=[["bude_epc", "=", epc]], fields=_ASSET_FIELDS, limit=1)
-    if asset:
-        return success({"match_type": "asset", "asset": asset[0]})
+    # A tag stays with one record, so a tag on a record this user may not see is
+    # reported as such: "not registered" would invite them to bind it again.
+    for match_type, doctype, fields in (
+        ("asset", "Asset", _ASSET_FIELDS),
+        ("serial", "Serial No", _SERIAL_FIELDS),
+        ("item", "Item", _ITEM_FIELDS),
+    ):
+        tagged = [["bude_epc", "=", epc]]
+        record = _readable(doctype, tagged, fields)
+        if record:
+            return success({"match_type": match_type, match_type: record})
+        if frappe.get_all(doctype, filters=tagged, fields=["name"], limit=1):
+            return permission_denied(
+                "This tag belongs to a record you do not have permission to see."
+            )
 
-    serial = frappe.get_all(
-        "Serial No", filters=[["bude_epc", "=", epc]], fields=_SERIAL_FIELDS, limit=1
-    )
-    if serial:
-        return success({"match_type": "serial", "serial": serial[0]})
-
-    item = frappe.get_all("Item", filters=[["bude_epc", "=", epc]], fields=_ITEM_FIELDS, limit=1)
-    if item:
-        return success({"match_type": "item", "item": item[0]})
-
-    # Fallback: a plain barcode stored on the Item Barcode child table.
+    # Fallback: a plain barcode stored on the Item Barcode child table, which
+    # has no permissions of its own. The Item read below decides.
     barcode_rows = frappe.get_all(
         "Item Barcode", filters=[["barcode", "=", epc]], fields=["parent"], limit=1
     )
-    if barcode_rows:
-        item = frappe.get_all(
-            "Item",
-            filters=[["item_code", "=", barcode_rows[0]["parent"]]],
-            fields=_ITEM_FIELDS,
-            limit=1,
-        )
-        if item:
-            return success({"match_type": "item", "item": item[0]})
-
-    # A typed item code — the Lookup box offers "EPC, barcode, or item
+    # Then a typed item code — the Lookup box offers "EPC, barcode, or item
     # code", and without this an item code was offered for binding as a tag.
-    item = frappe.get_all("Item", filters=[["item_code", "=", epc]], fields=_ITEM_FIELDS, limit=1)
-    if item:
-        return success({"match_type": "item", "item": item[0]})
+    for item_code in [row["parent"] for row in barcode_rows] + [epc]:
+        item = _readable("Item", [["item_code", "=", item_code]], _ITEM_FIELDS)
+        if item:
+            return success({"match_type": "item", "item": item})
 
-    # Last: a typed or scanned serial number. Unlike a tag, it can be guessed,
-    # so this read follows the user's own ERPNext permissions.
-    if frappe.has_permission("Serial No", "read"):
-        serial = frappe.get_list(
-            "Serial No", filters=[["name", "=", epc]], fields=_SERIAL_FIELDS, limit=1
-        )
-        if serial:
-            return success({"match_type": "serial", "serial": serial[0]})
+    # Last: a typed or scanned serial number.
+    serial = _readable("Serial No", [["name", "=", epc]], _SERIAL_FIELDS)
+    if serial:
+        return success({"match_type": "serial", "serial": serial})
 
     return success({"match_type": None})
 

@@ -18,7 +18,12 @@ from ...utils.pagination import Page, parse_page
 from ...utils.response import failure, success
 
 from ..common.fields import STANDARD_COLUMNS
-from ..common.permissions import has_any_role, permission_denied, require_sales_role
+from ..common.permissions import (
+    count_readable,
+    has_any_role,
+    permission_denied,
+    require_sales_role,
+)
 
 SALES_MANAGER_ROLES = {"Sales Manager", "System Manager"}
 
@@ -505,12 +510,7 @@ def _missing_items(codes: list[str]) -> list[str]:
 
 
 def _count(doctype: str, filters: list) -> int:
-    try:
-        return int(frappe.db.count(doctype, filters=filters))
-    except Exception:
-        return len(
-            frappe.get_list(doctype, filters=filters, fields=["name"], limit_page_length=5000)
-        )
+    return count_readable(frappe, doctype, filters)
 
 
 def _sum(doctype: str, field: str, filters: list) -> float:

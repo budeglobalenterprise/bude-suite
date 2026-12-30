@@ -55,6 +55,8 @@ def test_item_price_returns_rate_and_available_qty(mock_frappe):
                 {"warehouse": "Stores - A", "actual_qty": 3, "projected_qty": 4},
                 {"warehouse": "Stores - B", "actual_qty": 2, "projected_qty": 2},
             ]
+        if doctype == "Item":
+            return [{"name": "ITEM-001"}]
         return []
 
     mock_frappe.get_list.side_effect = get_list
@@ -69,9 +71,18 @@ def test_item_price_returns_rate_and_available_qty(mock_frappe):
 
 
 @patch("bude_api.api.sales.frappe")
+def test_item_price_is_refused_for_an_item_the_user_cannot_read(mock_frappe):
+    _grant_sales_role(mock_frappe)
+    mock_frappe.get_list.return_value = []
+
+    assert sales_api.item_price("ITEM-001")["code"] == "VALIDATION_NOT_FOUND"
+    mock_frappe.get_all.assert_not_called()
+
+
+@patch("bude_api.api.sales.frappe")
 def test_list_customers_paginates_and_searches(mock_frappe):
     _grant_sales_role(mock_frappe)
-    mock_frappe.get_list.return_value = [
+    rows = [
         {
             "name": "CUST-001",
             "customer_name": "Acme",
@@ -79,21 +90,21 @@ def test_list_customers_paginates_and_searches(mock_frappe):
             "territory": "India",
         }
     ]
-    mock_frappe.db.count.return_value = 3
+    mock_frappe.get_list.side_effect = lambda doctype, **kwargs: (
+        [{"name": str(n)} for n in range(3)] if kwargs["limit_page_length"] == 0 else rows
+    )
 
     result = sales_api.list_customers(search="ac", limit=25, offset=5)
 
     assert result["ok"] is True
     assert result["data"]["customers"][0]["name"] == "CUST-001"
     assert result["data"]["total"] == 3
-    _, kwargs = mock_frappe.get_list.call_args
-    assert kwargs["limit_start"] == 5
-    assert kwargs["limit_page_length"] == 25
-    assert ["customer_name", "like", "%ac%"] in kwargs["filters"]
-    mock_frappe.db.count.assert_called_once_with(
-        "Customer",
-        filters=[["customer_name", "like", "%ac%"]],
-    )
+    page, count = (call.kwargs for call in mock_frappe.get_list.call_args_list)
+    assert page["limit_start"] == 5
+    assert page["limit_page_length"] == 25
+    assert ["customer_name", "like", "%ac%"] in page["filters"]
+    assert count["filters"] == [["customer_name", "like", "%ac%"]]
+    mock_frappe.db.count.assert_not_called()  # it ignores User Permissions
 
 
 @patch("bude_api.api.sales.frappe")
@@ -147,18 +158,21 @@ def test_create_order_inserts_standard_sales_order(mock_frappe):
 @patch("bude_api.api.sales.frappe")
 def test_my_orders_scopes_to_current_user(mock_frappe):
     _grant_sales_role(mock_frappe)
-    mock_frappe.get_list.return_value = [{"name": "SO-001", "status": "Draft"}]
-    mock_frappe.db.count.return_value = 7
+    rows = [{"name": "SO-001", "status": "Draft"}]
+    mock_frappe.get_list.side_effect = lambda doctype, **kwargs: (
+        [{"name": str(n)} for n in range(7)] if kwargs["limit_page_length"] == 0 else rows
+    )
 
     result = sales_api.my_orders(limit=10, offset=3)
 
     assert result["ok"] is True
     assert result["data"]["total"] == 7
-    _, kwargs = mock_frappe.get_list.call_args
-    assert ["owner", "=", "sales.user@example.com"] in kwargs["filters"]
-    assert kwargs["limit_start"] == 3
-    assert kwargs["limit_page_length"] == 10
-    mock_frappe.db.count.assert_called_once()
+    page, count = (call.kwargs for call in mock_frappe.get_list.call_args_list)
+    assert ["owner", "=", "sales.user@example.com"] in page["filters"]
+    assert ["owner", "=", "sales.user@example.com"] in count["filters"]
+    assert page["limit_start"] == 3
+    assert page["limit_page_length"] == 10
+    mock_frappe.db.count.assert_not_called()  # it ignores User Permissions
 
 
 @patch("bude_api.api.sales.frappe")

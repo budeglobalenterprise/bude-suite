@@ -180,12 +180,15 @@ def set_epc(doctype: str, name: str, epc: str) -> dict:
     if not existing:
         return failure(f"{doctype} '{name}' not found.", code="VALIDATION_NOT_FOUND")
 
-    taken = frappe.get_list(
-        doctype,
-        filters=[["bude_epc", "=", epc], ["name", "!=", name]],
-        fields=["name"],
-        limit=1,
-    )
+    # Checked against every record, not only those this user may see: otherwise
+    # one tag could end up on two records.
+    others = [["bude_epc", "=", epc], ["name", "!=", name]]
+    taken = frappe.get_list(doctype, filters=others, fields=["name"], limit=1)
+    if not taken and frappe.get_all(doctype, filters=others, fields=["name"], limit=1):
+        return failure(
+            f"EPC already bound to a {doctype} you do not have permission to see.",
+            code="VALIDATION_EPC_TAKEN",
+        )
     if taken:
         return failure(
             f"EPC already bound to {doctype} '{taken[0]['name']}'.",

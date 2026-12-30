@@ -441,7 +441,8 @@ def related_tickets(ticket_name: str, limit: int = 5) -> dict:
             fields=_ticket_fields(),
             order_by="modified desc",
             limit_page_length=limit,
-            ignore_permissions=True,
+            # A requester's own tickets; an agent gets what Helpdesk lets them read.
+            ignore_permissions=requester == _current_user(),
         )
     except Exception:
         return success([])

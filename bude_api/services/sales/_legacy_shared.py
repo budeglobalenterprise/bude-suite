@@ -13,7 +13,7 @@ from ...utils.pagination import Page, parse_page
 
 from ...utils.response import failure, success
 
-from ..common.permissions import permission_denied, require_sales_role
+from ..common.permissions import count_readable, permission_denied, require_sales_role
 
 _CLOSED_STATUSES = {"Closed", "Completed", "Cancelled"}
 
@@ -58,16 +58,7 @@ def _missing_items(codes: list[str]) -> list[str]:
     return [code for code in codes if code not in found]
 
 def _count_rows(doctype: str, filters: list) -> int:
-    try:
-        return int(frappe.db.count(doctype, filters=filters))
-    except Exception:
-        rows = frappe.get_list(
-            doctype,
-            filters=filters,
-            fields=["name"],
-            limit_page_length=1000,
-        )
-        return len(rows)
+    return count_readable(frappe, doctype, filters)
 
 def _insert_doc(doc_data: dict) -> dict:
     doc = frappe.get_doc(doc_data)
