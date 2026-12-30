@@ -56,9 +56,9 @@ def movers(
             "days_of_cover": days_of_cover,
             "suggested_reorder_qty": suggested_qty,
             "explanation": (
-                f"{round(daily_velocity, 2)} per day x "
+                f"{round(daily_velocity, 2):.10g} per day x "
                 f"{lead_time_days + safety_stock_days} days - "
-                f"{round(actual_qty, 2)} on hand"
+                f"{round(actual_qty, 2):.10g} on hand"
             ),
         })
 

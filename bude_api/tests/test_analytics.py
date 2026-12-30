@@ -256,7 +256,7 @@ def test_movers_returns_explainable_reorder_quantities(mock_frappe):
     assert result["data"]["fast"][0]["daily_velocity"] == 1
     assert result["data"]["fast"][0]["suggested_reorder_qty"] == 13
     assert (
-        "1.0 per day x 15 days - 2.0 on hand" ==
+        "1 per day x 15 days - 2 on hand" ==
         result["data"]["fast"][0]["explanation"]
     )
     assert result["data"]["dead"][0]["item_code"] == "DEAD"
