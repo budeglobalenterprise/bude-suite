@@ -52,8 +52,14 @@ def _insert_and_submit(doc_data: dict, comment: str | None = None) -> dict:
         return failure(_erpnext_message(exc), code="VALIDATION_ERPNEXT")
     except frappe.PermissionError:
         frappe.db.rollback()
-        return permission_denied()
+        return _cannot_create(doc_data["doctype"])
     return success({"name": doc.name, "docstatus": doc.docstatus})
+
+def _cannot_create(doctype: str) -> dict:
+    return permission_denied(
+        f"Your ERPNext role does not allow creating a {doctype}. "
+        "Ask your ERPNext administrator for access."
+    )
 
 def _insert_draft(doc_data: dict) -> dict:
     doc = frappe.get_doc(doc_data)
@@ -64,7 +70,7 @@ def _insert_draft(doc_data: dict) -> dict:
         return failure(_erpnext_message(exc), code="VALIDATION_ERPNEXT")
     except frappe.PermissionError:
         frappe.db.rollback()
-        return permission_denied()
+        return _cannot_create(doc_data["doctype"])
     return success({"name": doc.name, "docstatus": doc.docstatus})
 
 def _erpnext_message(exc: Exception) -> str:

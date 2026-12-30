@@ -429,6 +429,8 @@ def test_get_supply_demand_calculates_open_commitments(mock_frappe):
     mock_frappe.db.exists.return_value = True
 
     def get_list(doctype, **kwargs):
+        # ERPNext refuses a child table without its parent.
+        assert f"{kwargs['parent_doctype']} Item" == doctype
         if doctype == "Purchase Order Item":
             return [
                 {

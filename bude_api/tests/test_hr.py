@@ -52,6 +52,15 @@ def test_profile_returns_linked_employee(mock_frappe):
 
 
 @patch("bude_api.api.hr.frappe")
+def test_profile_names_the_manager_staff_cannot_open(mock_frappe):
+    _wire(mock_frappe)
+    mock_frappe.get_list.return_value = [{**_employee(), "reports_to": "EMP-009"}]
+    mock_frappe.db.get_value.return_value = "Asha"
+
+    assert hr_api.profile()["data"]["reports_to_name"] == "Asha"
+
+
+@patch("bude_api.api.hr.frappe")
 def test_profile_scoped_to_current_employee(mock_frappe):
     _wire(mock_frappe)
     mock_frappe.get_list.return_value = [_employee()]

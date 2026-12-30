@@ -15,6 +15,11 @@ def collections_queue(
     denied = require_sales_role(frappe)
     if denied:
         return denied
+    if not frappe.has_permission("Sales Invoice", "read"):
+        return permission_denied(
+            "Your account cannot read Sales Invoices, so payments due cannot be shown."
+            " Ask your ERPNext administrator for access."
+        )
     page = _page(limit, offset)
     if not isinstance(page, Page):
         return page

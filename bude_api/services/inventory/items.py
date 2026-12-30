@@ -598,6 +598,9 @@ def get_supply_demand(
                 filters.append(["warehouse", "=", warehouse])
             rows = frappe.get_list(
                 doctype,
+                # Without the parent ERPNext refuses a child table, and the refusal
+                # below read as "no open orders".
+                parent_doctype=doctype.removesuffix(" Item"),
                 filters=filters,
                 fields=fields,
                 order_by=f"{date_fields[0]} asc"

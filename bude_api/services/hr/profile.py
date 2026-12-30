@@ -64,6 +64,11 @@ def profile() -> dict:
         limit_page_length=1,
     )
     detail = dict(rows[0] if rows else employee)
+    # Staff can't always open their manager's record, and an ID helps nobody.
+    if detail.get("reports_to"):
+        detail["reports_to_name"] = frappe.db.get_value(
+            "Employee", detail["reports_to"], "employee_name"
+        )
     detail["education"] = _employee_child_rows(
         employee["name"],
         "Employee Education",
