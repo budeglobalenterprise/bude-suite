@@ -28,7 +28,7 @@ _service = AuthService()
 
 
 def _device(device_id, device_name, platform, app) -> dict | None:
-    """Apps before v2026.12.9 send none of this and get the user's shared key."""
+    """Apps before v2027.1.1 send none of this and get the user's shared key."""
     if not device_id:
         return None
     return {"device_id": device_id, "device_name": device_name, "platform": platform, "app": app}
