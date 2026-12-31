@@ -158,7 +158,8 @@ def commercial_preview(
     company = company or raw.get("company")
     net_total = float(raw.get("net_total") or raw.get("total") or 0)
     grand_total = float(raw.get("grand_total") or net_total)
-    outstanding = float(_outstanding(customer) or 0)
+    owed = _outstanding(customer)
+    outstanding = owed or 0.0
     credit_limits = _customer_credit_limits(customer)
     company_limit = next(
         (
@@ -201,9 +202,9 @@ def commercial_preview(
                 for row in (raw.get("taxes") or [])
             ],
             "credit": {
-                "outstanding": outstanding,
+                "outstanding": owed,
                 "credit_limit": company_limit,
-                "projected_outstanding": projected,
+                "projected_outstanding": None if owed is None else projected,
                 "bypass": bypass,
                 "within_limit": bypass or company_limit <= 0 or projected <= company_limit,
             },

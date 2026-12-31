@@ -19,8 +19,13 @@ from datetime import date, datetime, timedelta
 
 from ...utils.pagination import parse_page
 from ...utils.response import failure, success
-from ..common.idempotency import find_result, save_result
-from ..common.permissions import has_any_role, permission_denied, require_sales_role
+from ..common.idempotency import find_result, request_lock, save_result
+from ..common.permissions import (
+    count_readable,
+    has_any_role,
+    permission_denied,
+    require_sales_role,
+)
 from .erpnext import ErpnextCrmProvider, _doc_dict
 from .frappe_crm import FrappeCrmProvider
 from .provider import CrmProvider, _serial
@@ -1673,17 +1678,18 @@ class SalesCrmService:
 
     def _idempotent(self, action_name: str, request_id: str | None, action: Callable[[], dict]) -> dict:
         service = f"bude_sales_crm:{action_name}"
-        earlier = find_result(self.frappe, service, request_id)
-        if earlier is not None:
-            return success(earlier, message="Request already completed.")
-        try:
-            data = action()
-        except Exception as exc:
-            return self._exception(exc)
-        if isinstance(data, dict) and data.get("ok") is False:
-            return data
-        save_result(self.frappe, service, request_id, data)
-        return success(data)
+        with request_lock(self.frappe, request_id):
+            earlier = find_result(self.frappe, service, request_id)
+            if earlier is not None:
+                return success(earlier, message="Request already completed.")
+            try:
+                data = action()
+            except Exception as exc:
+                return self._exception(exc)
+            if isinstance(data, dict) and data.get("ok") is False:
+                return data
+            save_result(self.frappe, service, request_id, data)
+            return success(data)
 
     def _read_row(self, doctype, name, fields):
         rows = self._safe_list(doctype, fields, filters=[["name", "=", name]], limit=1)
@@ -1714,10 +1720,9 @@ class SalesCrmService:
 
     def _has_permission(self, doctype, permission, name=None):
         try:
-            result = self.frappe.has_permission(doctype, ptype=permission, doc=name)
-            return bool(result) if isinstance(result, bool) else True
+            return bool(self.frappe.has_permission(doctype, ptype=permission, doc=name))
         except Exception:
-            return True
+            return False
 
     def _safe_list(self, doctype, fields, *, filters=None, order_by=None, limit=50, parent_doctype=None):
         if not self._doctype_exists(doctype):
@@ -1749,27 +1754,24 @@ class SalesCrmService:
 
     def _count(self, doctype, filters, or_filters):
         try:
-            if or_filters:
-                return len(
-                    self.frappe.get_list(
-                        doctype,
-                        filters=filters,
-                        or_filters=or_filters,
-                        fields=["name"],
-                        limit_page_length=5000,
-                    )
-                )
-            return int(self.frappe.db.count(doctype, filters=filters) or 0)
+            return count_readable(self.frappe, doctype, filters, or_filters)
         except Exception:
             return 0
 
     def _names(self, doctype):
-        """Dropdown option names (sources, territories, stages). Sales roles
-        often have only 'select' on these masters, which get_list rejects."""
+        """Dropdown option names (sources, territories, stages), limited by the
+        user's own User Permissions, such as one territory."""
         if not self._doctype_exists(doctype):
             return []
+        query = {"pluck": "name", "order_by": "name asc", "limit_page_length": 500}
         try:
-            return list(self.frappe.get_all(doctype, pluck="name", order_by="name asc", limit_page_length=500))
+            return list(self.frappe.get_list(doctype, **query))
+        except Exception:
+            pass
+        try:
+            # Some setup lists, such as sales stages, give sales roles no access
+            # at all, yet the deal form needs the option names.
+            return list(self.frappe.get_all(doctype, **query))
         except Exception:
             return []
 

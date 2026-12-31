@@ -15,6 +15,9 @@ TECH = "tech@example.com"
 
 
 def _wire(mock_fs, mock_hd=None, roles=None, user=TECH, missing_doctypes=()):
+    if mock_hd is not None:
+        # One frappe on a real site: ticket reads live in the helpdesk module.
+        mock_hd.get_list.side_effect = lambda *args, **kwargs: mock_fs.get_list(*args, **kwargs)
     modules = [mock_fs] + ([mock_hd] if mock_hd is not None else [])
     for module in modules:
         module.PermissionError = _FakePermissionError

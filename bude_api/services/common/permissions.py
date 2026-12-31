@@ -65,6 +65,27 @@ def require_helpdesk_agent_role(frappe_module) -> dict | None:
     )
 
 
+def require_read(frappe_module, doctype: str) -> dict | None:
+    """The user's own ERPNext read permission, as an envelope the apps can show."""
+    if _session_expired(frappe_module):
+        return auth_expired()
+    if frappe_module.has_permission(doctype, "read"):
+        return None
+    return permission_denied(f"You do not have permission to read {doctype} records.")
+
+
+def count_readable(frappe_module, doctype: str, filters=None, or_filters=None) -> int:
+    """How many records this user may read. ``frappe.db.count`` counts them all."""
+    if not frappe_module.has_permission(doctype, "read"):
+        return 0
+    # ponytail: fetches the names, because the COUNT syntax get_list accepts
+    # differs between Frappe 15 and 16. Use COUNT if a site proves slow.
+    query = {"filters": filters or [], "fields": ["name"], "limit_page_length": 0}
+    if or_filters:
+        query["or_filters"] = or_filters
+    return len(frappe_module.get_list(doctype, **query))
+
+
 def _session_user(frappe_module) -> str | None:
     try:
         return getattr(getattr(frappe_module, "session", None), "user", None)

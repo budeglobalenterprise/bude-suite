@@ -62,8 +62,10 @@ def test_masters_returns_standard_sales_masters(mock_frappe):
 @patch("bude_api.api.sales_mobile.frappe")
 def test_customers_paginates_searches_and_counts(mock_frappe):
     _grant_sales_role(mock_frappe)
-    mock_frappe.get_list.return_value = [{"name": "CUST-001", "customer_name": "Acme"}]
-    mock_frappe.db.count.return_value = 4
+    rows = [{"name": "CUST-001", "customer_name": "Acme"}]
+    mock_frappe.get_list.side_effect = lambda doctype, **kwargs: (
+        [{"name": str(n)} for n in range(4)] if kwargs.get("limit_page_length") == 0 else rows
+    )
 
     result = sales_api.customers(
         search="ac", territory="India", assigned_to_me=True, limit=25, offset=5
@@ -1202,3 +1204,33 @@ def test_record_payment_explains_a_mode_without_an_account(mock_frappe):
 
     assert result["code"] == "VALIDATION_PAYMENT_ACCOUNT"
     mock_frappe.get_doc.assert_not_called()
+
+
+@patch("bude_api.api.sales_mobile.frappe")
+def test_plain_sales_user_without_invoice_access_can_still_work(mock_frappe):
+    _grant_sales_role(mock_frappe)
+    refused = {"Sales Invoice", "Payment Entry", "Mode of Payment"}
+    mock_frappe.has_permission.side_effect = lambda doctype, *a, **k: doctype not in refused
+
+    def get_list(doctype, **kwargs):
+        if doctype in refused:
+            raise _FakePermissionError(doctype)
+        return [{"name": f"{doctype}-001", "grand_total": 10}]
+
+    mock_frappe.get_list.side_effect = get_list
+
+    masters = sales_api.masters()
+    assert masters["ok"] is True
+    assert masters["data"]["companies"] == ["Company-001"]
+    assert masters["data"]["modes_of_payment"] == []
+
+    assert sales_api.dashboard()["ok"] is True
+
+    detail = sales_api.customer_detail("Customer-001")
+    assert detail["ok"] is True
+    assert detail["data"]["recent_invoices"] == []
+    assert detail["data"]["outstanding"] is None
+
+    collections = sales_api.collections_queue()
+    assert collections["code"] == "PERMISSION_DENIED"
+    assert "Sales Invoices" in collections["message"]

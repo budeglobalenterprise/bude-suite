@@ -144,6 +144,11 @@ def build_cases(samples: dict, *, write_checks: bool = True) -> list[ApiCase]:
             {"barcode": barcode},
         ),
         ApiCase(
+            "items.offline_catalog",
+            "GET",
+            "/api/method/bude_api.api.items.get_offline_catalog",
+        ),
+        ApiCase(
             "items.ledger",
             "GET",
             "/api/method/bude_api.api.items.get_ledger",
@@ -160,6 +165,12 @@ def build_cases(samples: dict, *, write_checks: bool = True) -> list[ApiCase]:
         ),
         ApiCase(
             "scan.resolve_epc", "GET", "/api/method/bude_api.api.scan.resolve_epc", {"epc": epc}
+        ),
+        ApiCase(
+            "scan.resolve_epcs",
+            "GET",
+            "/api/method/bude_api.api.scan.resolve_epcs",
+            {"epcs": json.dumps([epc])},
         ),
         ApiCase(
             "analytics.stock_aging",

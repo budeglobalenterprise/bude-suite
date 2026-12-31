@@ -1,6 +1,6 @@
 [project]
 name = "bude_api"
-version = "0.1.0"
+dynamic = ["version"]  # from bude_api.__version__
 description = "API layer for the Bude RFID Inventory mobile platform — runs as a Frappe app on top of ERPNext."
 authors = [{ name = "Bude" }]
 license = { text = "GPL-3.0-or-later" }

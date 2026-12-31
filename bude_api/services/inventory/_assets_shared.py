@@ -17,7 +17,7 @@ except ImportError:
 
 from ...utils.response import failure, success
 
-from ..common.permissions import require_stock_execution_role
+from ..common.permissions import require_read, require_stock_execution_role
 
 _EPC_DOCTYPES = {"Asset", "Item", "Serial No"}
 

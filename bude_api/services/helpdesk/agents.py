@@ -11,8 +11,9 @@ def assign_ticket(ticket_name: str, agent_email: str) -> dict:
         return missing
     if not ticket_name or not agent_email:
         return failure("ticket_name and agent_email are required.", code="VALIDATION_REQUIRED")
-    if not frappe.db.exists("HD Ticket", ticket_name):
-        return failure("Ticket not found.", code="TICKET_NOT_FOUND")
+    _, error = _visible_ticket(ticket_name)
+    if error:
+        return error
     if not frappe.db.exists("User", agent_email):
         return failure("Agent user not found.", code="USER_NOT_FOUND")
     try:

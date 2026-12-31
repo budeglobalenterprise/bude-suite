@@ -126,7 +126,9 @@ def _dead_stock_value(warehouse: str | None, from_date: str) -> float:
         2,
     )
 
-def _sales_velocity_qty(warehouse: str | None, from_date: str) -> float:
+def _sales_velocity_qty(warehouse: str | None, from_date: str) -> float | None:
+    if not frappe.has_permission("Sales Invoice", "read"):
+        return None  # store staff rarely may; the other KPIs still apply
     # posting_date/docstatus live on the invoice, not the line: query the
     # parent and join the lines (permission is checked on Sales Invoice).
     filters = [["posting_date", ">=", from_date], ["docstatus", "=", 1]]
@@ -148,6 +150,8 @@ def _sales_velocity_qty(warehouse: str | None, from_date: str) -> float:
     return round(total, 6)
 
 def _pick_accuracy(from_date: str) -> float | None:
+    if not frappe.has_permission("Delivery Note", "read"):
+        return None
     rows = frappe.get_list(
         "Delivery Note",
         filters=[["posting_date", ">=", from_date], ["docstatus", "=", 1]],

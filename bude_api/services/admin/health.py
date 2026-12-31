@@ -19,7 +19,7 @@ except ImportError:
     frappe = None
     get_versions = None
 
-from ... import __version__
+from ... import MIN_APP_VERSION, __version__
 
 
 def _whitelist(allow_guest: bool = False):
@@ -36,6 +36,7 @@ def ping() -> dict:
         "status": "ok",
         "service": "bude_api",
         "version": __version__,
+        "min_app_version": MIN_APP_VERSION,
         "erpnext_version": _erpnext_version(),
         "timestamp": datetime.now(timezone.utc).isoformat(),
     }

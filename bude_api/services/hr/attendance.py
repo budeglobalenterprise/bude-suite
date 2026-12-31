@@ -1,6 +1,6 @@
 """Grouped mobile endpoints: attendance."""
 
-from ..common.idempotency import age_seconds
+from ..common.idempotency import age_seconds, is_yes, request_lock
 from ._mobile_shared import *  # noqa: F401,F403
 
 # Below this, a punch counts as live and gets the server's own time.
@@ -159,12 +159,24 @@ def check_in(
     accuracy: float | None = None,
     age=0,
     client_request_id: str | None = None,
+    mock_location=0,
 ) -> dict:
     """Record a punch. ``age`` is how many seconds ago the phone captured it.
 
     ``device_id`` keeps the phone's request id, so a retry returns the first
     punch instead of adding another, and marks punches that synced late.
+    ``mock_location`` is Android saying that an app set the position. It is
+    recorded for managers and never blocks the punch.
     """
+    with request_lock(frappe, client_request_id):
+        return _check_in(
+            type, latitude, longitude, accuracy, age, client_request_id, mock_location
+        )
+
+
+def _check_in(
+    type, latitude, longitude, accuracy, age, client_request_id, mock_location
+) -> dict:
     employee, error = _employee_or_failure()
     if error:
         return error
@@ -218,7 +230,9 @@ def check_in(
             payload["latitude"] = latitude
             payload["longitude"] = longitude
         if accuracy is not None:
-            payload["accuracy"] = accuracy
+            payload["bude_accuracy"] = accuracy
+        if is_yes(mock_location):
+            payload["bude_mock_location"] = 1
         doc = frappe.get_doc(payload)
         doc.insert(ignore_permissions=False)
         frappe.db.commit()
@@ -474,17 +488,19 @@ def attendance_anomalies(
             )
     if wanted in {"all", "synced_late"}:
         anomalies.extend(_late_synced_punches(report_names, start, end))
+    if wanted in {"all", "mock_location"}:
+        anomalies.extend(_mock_location_punches(report_names, start, end))
+    if wanted in {"all", "synced_late", "mock_location"}:
         anomalies.sort(key=lambda row: row["date"], reverse=True)
     return success(anomalies[page_offset : page_offset + page_limit])
 
 
-def _late_synced_punches(report_names: list, start: date, end: date) -> list[dict]:
-    """Punches the phone stored offline, so managers know the time is the phone's."""
-    rows = frappe.get_list(
+def _punches(report_names: list, start: date, end: date, *extra) -> list[dict]:
+    return frappe.get_list(
         "Employee Checkin",
         filters=[
             ["employee", "in", report_names],
-            ["device_id", "like", "bude-offline:%"],
+            *extra,
             ["time", ">=", start.isoformat()],
             ["time", "<", (end + timedelta(days=1)).isoformat()],
         ],
@@ -492,6 +508,11 @@ def _late_synced_punches(report_names: list, start: date, end: date) -> list[dic
         order_by="time desc",
         limit_page_length=MAX_WIDE_PAGE_LIMIT,
     )
+
+
+def _late_synced_punches(report_names: list, start: date, end: date) -> list[dict]:
+    """Punches the phone stored offline, so managers know the time is the phone's."""
+    rows = _punches(report_names, start, end, ["device_id", "like", "bude-offline:%"])
     return [
         {
             "type": "synced_late",
@@ -504,4 +525,24 @@ def _late_synced_punches(report_names: list, start: date, end: date) -> list[dic
             f"Received {str(row.get('creation') or '')[:16]}.",
         }
         for row in rows
+    ]
+
+
+def _mock_location_punches(report_names: list, start: date, end: date) -> list[dict]:
+    """Punches where Android said another app set the position."""
+    # The field is added on migrate, so it is missing if HRMS came later.
+    if not frappe.get_meta("Employee Checkin").has_field("bude_mock_location"):
+        return []
+    return [
+        {
+            "type": "mock_location",
+            "name": row.get("name"),
+            "employee": row.get("employee"),
+            "employee_name": row.get("employee_name") or "",
+            "date": str(row.get("time") or "")[:10],
+            "status": row.get("log_type") or "",
+            "reason": f"Punched {row.get('log_type') or ''} at {str(row.get('time') or '')[11:16]} "
+            "with a location set by another app.",
+        }
+        for row in _punches(report_names, start, end, ["bude_mock_location", "=", 1])
     ]

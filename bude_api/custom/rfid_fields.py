@@ -60,8 +60,33 @@ CUSTOM_FIELDS = {
 }
 
 
+# Only on sites with HRMS, which owns this DocType.
+CHECKIN_FIELDS = {
+    "Employee Checkin": [
+        {
+            "fieldname": "bude_accuracy",
+            "label": "Location Accuracy (m)",
+            "fieldtype": "Float",
+            "insert_after": "longitude",
+            "read_only": 1,
+            "description": "How exact the phone said the position was (bude_api).",
+        },
+        {
+            "fieldname": "bude_mock_location",
+            "label": "Location Set by Another App",
+            "fieldtype": "Check",
+            "insert_after": "bude_accuracy",
+            "read_only": 1,
+            "description": "Android reported a mock location. A hint, not proof (bude_api).",
+        },
+    ],
+}
+
+
 def ensure_custom_fields() -> None:
-    """Create/update the bude_epc Custom Fields. Idempotent — safe to re-run."""
+    """Create/update the Custom Fields. Idempotent — safe to re-run."""
     if create_custom_fields is None:
         return
     create_custom_fields(CUSTOM_FIELDS, ignore_validate=True)
+    if frappe.db.exists("DocType", "Employee Checkin"):
+        create_custom_fields(CHECKIN_FIELDS, ignore_validate=True)

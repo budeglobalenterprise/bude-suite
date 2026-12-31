@@ -127,12 +127,12 @@ def create_visit(customer: str, contact: str | None=None, notes: str | None=None
     return _call("create_visit", customer, contact, notes, next_follow_up, latitude, longitude, age, client_request_id)
 
 @_whitelist(["POST"])
-def visit_check_in(customer: str, latitude, longitude, accuracy=None, client_request_id: str | None=None):
-    return _call("visit_check_in", customer, latitude, longitude, accuracy, client_request_id)
+def visit_check_in(customer: str, latitude, longitude, accuracy=None, client_request_id: str | None=None, mock_location=0):
+    return _call("visit_check_in", customer, latitude, longitude, accuracy, client_request_id, mock_location)
 
 @_whitelist(["POST"])
-def visit_check_out(event: str, latitude, longitude, accuracy=None, notes: str | None=None, client_request_id: str | None=None):
-    return _call("visit_check_out", event, latitude, longitude, accuracy, notes, client_request_id)
+def visit_check_out(event: str, latitude, longitude, accuracy=None, notes: str | None=None, client_request_id: str | None=None, mock_location=0):
+    return _call("visit_check_out", event, latitude, longitude, accuracy, notes, client_request_id, mock_location)
 
 @_whitelist(["POST"])
 def create_quotation(customer: str, items: list, valid_till: str | None=None, price_list: str | None=None, company: str | None=None, client_request_id: str | None=None):

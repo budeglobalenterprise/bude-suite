@@ -2,8 +2,10 @@
 
 Returns API key/secret pairs so the mobile client can authenticate subsequent
 requests via `Authorization: token <key>:<secret>` without storing passwords.
+Apps that say which device they are get a key of their own (`device_auth`).
 """
 
+from .common import device_auth
 
 try:
     import frappe
@@ -28,12 +30,13 @@ def default_warehouse_for(user: str) -> str:
 
 
 class AuthService:
-    def login(self, username: str, password: str) -> dict:
+    def login(self, username: str, password: str, device: dict | None = None) -> dict:
         """Authenticate against Frappe and return a session dict.
 
         Returns: {
             "user": str,
             "full_name": str,
+            "user_image": str,
             "api_key": str,
             "api_secret": str,
             "roles": list[str],
@@ -53,13 +56,13 @@ class AuthService:
         user_name = frappe.session.user
         user_doc = frappe.get_doc("User", user_name)
 
-        api_key, api_secret = self._ensure_api_keys(user_doc)
+        keys = self._keys(user_doc, device)
 
         return {
             "user": user_name,
             "full_name": user_doc.full_name,
-            "api_key": api_key,
-            "api_secret": api_secret,
+            "user_image": user_doc.user_image or "",
+            **keys,
             "roles": frappe.get_roles(user_name),
             "default_warehouse": default_warehouse_for(user_name),
         }
@@ -71,7 +74,7 @@ class AuthService:
         client_id = self._google_client_id()
         return {"enabled": bool(client_id), "client_id": client_id}
 
-    def login_with_google(self, id_token: str) -> dict:
+    def login_with_google(self, id_token: str, device: dict | None = None) -> dict:
         """Verify a Google ID token and return the same session dict as
         password login. Existing, enabled ERPNext users only — never creates a
         user, and never trusts the client's claimed identity."""
@@ -87,12 +90,12 @@ class AuthService:
             raise AuthError("No active ERPNext account is linked to this Google account.")
 
         user_doc = frappe.get_doc("User", user_name)
-        api_key, api_secret = self._ensure_api_keys(user_doc)
+        keys = self._keys(user_doc, device)
         return {
             "user": user_name,
             "full_name": user_doc.full_name,
-            "api_key": api_key,
-            "api_secret": api_secret,
+            "user_image": user_doc.user_image or "",
+            **keys,
             "roles": frappe.get_roles(user_name),
             "default_warehouse": default_warehouse_for(user_name),
         }
@@ -143,6 +146,7 @@ class AuthService:
     def logout(self) -> None:
         if frappe is None:
             raise RuntimeError("Frappe is not available — run inside a Frappe bench.")
+        device_auth.sign_out()
         frappe.local.login_manager.logout()
         frappe.db.commit()
 
@@ -153,6 +157,13 @@ class AuthService:
         if user in (None, "Guest"):
             return None
         return user
+
+    def _keys(self, user_doc, device: dict | None) -> dict:
+        own = device_auth.issue_key(user_doc.name, device) if device else None
+        if own:
+            return own
+        api_key, api_secret = self._ensure_api_keys(user_doc)
+        return {"api_key": api_key, "api_secret": api_secret}
 
     def _ensure_api_keys(self, user_doc) -> tuple[str, str]:
         api_key = user_doc.api_key

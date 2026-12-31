@@ -9,7 +9,7 @@ try:
     import frappe
 except ImportError:
     frappe = None
-_PUBLIC_NAMES = {'resolve_epc'}
+_PUBLIC_NAMES = {'resolve_epc', 'resolve_epcs'}
 from ..services.inventory import scans as _service
 def _whitelist(methods=None, allow_guest: bool = False):
     if frappe is None:
@@ -49,3 +49,6 @@ def _call(name, *args, **kwargs):
 @_whitelist()
 def resolve_epc(epc: str):
     return _call("resolve_epc", epc)
+@_whitelist()
+def resolve_epcs(epcs):
+    return _call("resolve_epcs", epcs)

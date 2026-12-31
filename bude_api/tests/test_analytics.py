@@ -210,6 +210,31 @@ def test_kpi_summary_uses_cache_and_rolls_up_standard_doctypes(mock_frappe):
 
 
 @patch("bude_api.api.analytics.frappe")
+def test_kpi_summary_leaves_out_figures_the_user_may_not_read(mock_frappe):
+    _grant_stock_role(mock_frappe)
+    mock_frappe.utils.nowdate.return_value = "2026-07-07"
+    mock_frappe.utils.add_days.return_value = "2026-04-08"
+    mock_frappe.cache.return_value.get_value.return_value = None
+    hidden = {"Sales Invoice", "Delivery Note"}
+    mock_frappe.has_permission.side_effect = lambda doctype, *_: doctype not in hidden
+
+    def get_list(doctype, **kwargs):
+        assert doctype not in hidden
+        if doctype == "Bin":
+            return [{"item_code": "FAST", "actual_qty": 10, "valuation_rate": 5}]
+        return []
+
+    mock_frappe.get_list.side_effect = get_list
+
+    result = analytics_api.kpi_summary()
+
+    assert result["ok"] is True
+    assert result["data"]["stock_value"] == 50
+    assert result["data"]["sales_velocity_qty"] is None
+    assert result["data"]["pick_accuracy"] is None
+
+
+@patch("bude_api.api.analytics.frappe")
 def test_kpi_summary_returns_cached_value(mock_frappe):
     _grant_stock_role(mock_frappe)
     cache = mock_frappe.cache.return_value
@@ -256,7 +281,7 @@ def test_movers_returns_explainable_reorder_quantities(mock_frappe):
     assert result["data"]["fast"][0]["daily_velocity"] == 1
     assert result["data"]["fast"][0]["suggested_reorder_qty"] == 13
     assert (
-        "1.0 per day x 15 days - 2.0 on hand" ==
+        "1 per day x 15 days - 2 on hand" ==
         result["data"]["fast"][0]["explanation"]
     )
     assert result["data"]["dead"][0]["item_code"] == "DEAD"

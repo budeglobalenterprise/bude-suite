@@ -9,8 +9,10 @@ FORBIDDEN_DOCTYPES = {"DocType", "Custom DocType"}
 # bude_api extends ERPNext without forking its data model. The ONLY sanctioned
 # custom DocTypes are the mobile screen-permission config, which needs Desk-
 # managed rows, filters and per-user override records that a JSON singleton
-# cannot provide. Any doctype folder not listed here is still a violation.
+# cannot provide, and the signed-in device list: Frappe checks a device's key
+# only on a DocType with api_key, api_secret, enabled and user. Any doctype folder not listed here is still a violation.
 ALLOWED_CUSTOM_DOCTYPES = {
+    "bude_device",
     "mobile_application",
     "mobile_app_screen",
     "mobile_screen_role_permission",

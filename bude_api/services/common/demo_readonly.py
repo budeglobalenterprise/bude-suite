@@ -51,6 +51,12 @@ _ALWAYS_ALLOWED_METHODS = frozenset({
     "bude_api.api.auth.login",
     "bude_api.api.auth.login_with_google",
     "bude_api.api.auth.logout",
+    # A phone signing up for, or leaving, push messages. These only touch the
+    # demo account's own capped device list in the cache, never a record.
+    "bude_api.api.notifications.register_device",
+    "bude_api.api.notifications.unregister_device",
+    "bude_api.api.hr.register_push_token",
+    "bude_api.api.hr.clear_push_token",
 })
 
 # admin_onboarding stays out: it lists every real user to a stock manager.
@@ -156,6 +162,7 @@ ALLOWED_METHODS = frozenset({
     "bude_api.api.items.search",
     "bude_api.api.items.list_groups",
     "bude_api.api.items.get_by_barcode",
+    "bude_api.api.items.get_offline_catalog",
     "bude_api.api.items.get_ledger",
     "bude_api.api.items.get_stock",
     "bude_api.api.items.get_storage_locations",
@@ -231,6 +238,7 @@ ALLOWED_METHODS = frozenset({
     "bude_api.api.sales_orders.list_open",
     "bude_api.api.sales_orders.get",
     "bude_api.api.scan.resolve_epc",
+    "bude_api.api.scan.resolve_epcs",
     "bude_api.api.tracking.batches",
     "bude_api.api.tracking.serials",
     "bude_api.api.warehouses.get_stock",

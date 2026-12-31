@@ -13,6 +13,9 @@ def list_assets(
     """List assets with optional filters. Standard Asset DocType only."""
     if frappe is None:
         return failure("Frappe not available.", code="ENV_NO_FRAPPE")
+    permission_error = require_read(frappe, "Asset")
+    if permission_error is not None:
+        return permission_error
 
     limit = max(1, min(int(limit), 200))
     filters: list = []
@@ -34,7 +37,7 @@ def list_assets(
             ["item_code", "like", f"%{search}%"],
         ]
 
-    rows = frappe.get_all(
+    rows = frappe.get_list(
         "Asset",
         filters=filters,
         or_filters=or_filters,
@@ -53,7 +56,10 @@ def get_asset(name: str) -> dict:
         return failure("name is required.", code="VALIDATION_REQUIRED")
     if frappe is None:
         return failure("Frappe not available.", code="ENV_NO_FRAPPE")
-    asset_rows = frappe.get_all(
+    permission_error = require_read(frappe, "Asset")
+    if permission_error is not None:
+        return permission_error
+    asset_rows = frappe.get_list(
         "Asset",
         filters=[["name", "=", name]],
         fields=["name"],
@@ -110,8 +116,11 @@ def get_asset(name: str) -> dict:
 def list_locations(limit: int = 200) -> dict:
     if frappe is None:
         return failure("Frappe not available.", code="ENV_NO_FRAPPE")
+    permission_error = require_read(frappe, "Location")
+    if permission_error is not None:
+        return permission_error
     limit = max(1, min(int(limit), 500))
-    rows = frappe.get_all(
+    rows = frappe.get_list(
         "Location",
         fields=[
             "name",
@@ -129,8 +138,11 @@ def list_locations(limit: int = 200) -> dict:
 def list_asset_categories(limit: int = 200) -> dict:
     if frappe is None:
         return failure("Frappe not available.", code="ENV_NO_FRAPPE")
+    permission_error = require_read(frappe, "Asset Category")
+    if permission_error is not None:
+        return permission_error
     limit = max(1, min(int(limit), 500))
-    rows = frappe.get_all(
+    rows = frappe.get_list(
         "Asset Category",
         fields=["name"],
         order_by="name asc",
@@ -168,12 +180,15 @@ def set_epc(doctype: str, name: str, epc: str) -> dict:
     if not existing:
         return failure(f"{doctype} '{name}' not found.", code="VALIDATION_NOT_FOUND")
 
-    taken = frappe.get_list(
-        doctype,
-        filters=[["bude_epc", "=", epc], ["name", "!=", name]],
-        fields=["name"],
-        limit=1,
-    )
+    # Checked against every record, not only those this user may see: otherwise
+    # one tag could end up on two records.
+    others = [["bude_epc", "=", epc], ["name", "!=", name]]
+    taken = frappe.get_list(doctype, filters=others, fields=["name"], limit=1)
+    if not taken and frappe.get_all(doctype, filters=others, fields=["name"], limit=1):
+        return failure(
+            f"EPC already bound to a {doctype} you do not have permission to see.",
+            code="VALIDATION_EPC_TAKEN",
+        )
     if taken:
         return failure(
             f"EPC already bound to {doctype} '{taken[0]['name']}'.",

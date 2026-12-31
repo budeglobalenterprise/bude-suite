@@ -1,6 +1,7 @@
 """Grouped mobile endpoints: manager."""
 
 from ._mobile_shared import *  # noqa: F401,F403
+from ..common.permissions import count_readable
 
 def manager_summary() -> dict:
     denied = _require_manager()
@@ -10,7 +11,8 @@ def manager_summary() -> dict:
     if missing:
         return missing
     user = _current_user()
-    pending_leaves = frappe.db.count(
+    pending_leaves = count_readable(
+        frappe,
         "Leave Application",
         filters={
             "leave_approver": user,
@@ -18,7 +20,8 @@ def manager_summary() -> dict:
             "status": "Open",
         },
     )
-    pending_expenses = frappe.db.count(
+    pending_expenses = count_readable(
+        frappe,
         "Expense Claim",
         filters={"expense_approver": user, "approval_status": "Draft"},
     )

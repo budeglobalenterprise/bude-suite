@@ -60,6 +60,7 @@ def test_set_epc_saves_with_permissions(mock_frappe):
         [{"name": "AST-001"}],
         [],
     ]
+    mock_frappe.get_all.return_value = []
     doc = MagicMock()
     mock_frappe.get_doc.return_value = doc
 
@@ -80,6 +81,7 @@ def test_set_epc_permission_error_returns_clean_envelope(mock_frappe):
         [{"name": "AST-001"}],
         [],
     ]
+    mock_frappe.get_all.return_value = []
     doc = MagicMock()
     doc.save.side_effect = _FakePermissionError("no write")
     mock_frappe.get_doc.return_value = doc
@@ -300,7 +302,7 @@ def test_create_asset_repair_unknown_asset(mock_frappe):
 
 @patch("bude_api.api.assets.frappe")
 def test_list_maintenance_logs_filters_by_status_and_asset(mock_frappe):
-    mock_frappe.get_all.return_value = [
+    mock_frappe.get_list.return_value = [
         {
             "name": "LOG-001",
             "asset_name": "AST-001",
@@ -316,7 +318,7 @@ def test_list_maintenance_logs_filters_by_status_and_asset(mock_frappe):
 
     assert result["ok"] is True
     assert result["data"][0]["due_date"] == ""
-    filters = mock_frappe.get_all.call_args.kwargs["filters"]
+    filters = mock_frappe.get_list.call_args.kwargs["filters"]
     assert ["maintenance_status", "=", "Planned"] in filters
     assert ["asset_name", "=", "AST-001"] in filters
 
@@ -360,7 +362,7 @@ def test_complete_maintenance_log_not_found(mock_frappe):
 
 @patch("bude_api.api.assets.frappe")
 def test_list_assets_builds_filters_and_clamps_limit(mock_frappe):
-    mock_frappe.get_all.return_value = [
+    mock_frappe.get_list.return_value = [
         {
             "name": "AST-001",
             "asset_name": "Forklift 1",
@@ -385,7 +387,7 @@ def test_list_assets_builds_filters_and_clamps_limit(mock_frappe):
 
     assert result["ok"] is True
     assert result["data"][0]["gross_purchase_amount"] == 1000
-    kwargs = mock_frappe.get_all.call_args.kwargs
+    kwargs = mock_frappe.get_list.call_args.kwargs
     assert kwargs["limit_page_length"] == 200
     assert ["location", "=", "Yard"] in kwargs["filters"]
     assert ["status", "=", "Submitted"] in kwargs["filters"]
@@ -407,6 +409,7 @@ def test_get_asset_returns_detail_with_custodian_and_schedule(mock_frappe):
         return []
 
     mock_frappe.get_all.side_effect = get_list
+    mock_frappe.get_list.side_effect = get_list
     doc = MagicMock()
     doc.name = "AST-001"
     doc.get.side_effect = lambda key, default=None: {
@@ -452,7 +455,7 @@ def test_get_asset_returns_detail_with_custodian_and_schedule(mock_frappe):
 
 @patch("bude_api.api.assets.frappe")
 def test_get_asset_not_found(mock_frappe):
-    mock_frappe.get_all.return_value = []
+    mock_frappe.get_list.return_value = []
 
     result = assets_api.get_asset("AST-999")
 
@@ -485,6 +488,7 @@ def test_get_asset_movements_decorates_rows_with_parent_meta(mock_frappe):
         return []
 
     mock_frappe.get_all.side_effect = get_list
+    mock_frappe.get_list.side_effect = get_list
 
     result = assets_api.get_asset_movements("AST-001")
 
@@ -495,19 +499,64 @@ def test_get_asset_movements_decorates_rows_with_parent_meta(mock_frappe):
 
 @patch("bude_api.api.assets.frappe")
 def test_list_locations_clamps_limit(mock_frappe):
-    mock_frappe.get_all.return_value = []
+    mock_frappe.get_list.return_value = []
 
     result = assets_api.list_locations(limit=9999)
 
     assert result["ok"] is True
-    assert mock_frappe.get_all.call_args.kwargs["limit_page_length"] == 500
+    assert mock_frappe.get_list.call_args.kwargs["limit_page_length"] == 500
 
 
 @patch("bude_api.api.assets.frappe")
 def test_list_asset_categories_returns_name_list(mock_frappe):
-    mock_frappe.get_all.return_value = [{"name": "Vehicles"}, {"name": "IT"}]
+    mock_frappe.get_list.return_value = [{"name": "Vehicles"}, {"name": "IT"}]
 
     result = assets_api.list_asset_categories()
 
     assert result["ok"] is True
     assert result["data"] == ["Vehicles", "IT"]
+
+
+@patch("bude_api.api.assets.frappe")
+def test_asset_reads_need_erpnext_read_permission(mock_frappe):
+    mock_frappe.session.user = "helpdesk.user@example.com"
+    mock_frappe.has_permission.return_value = False
+
+    for result in (
+        assets_api.list_assets(),
+        assets_api.get_asset("AST-001"),
+        assets_api.get_asset_movements("AST-001"),
+        assets_api.list_maintenance_logs(),
+        assets_api.list_locations(),
+        assets_api.list_asset_categories(),
+    ):
+        assert result["code"] == "PERMISSION_DENIED"
+    mock_frappe.get_all.assert_not_called()
+    mock_frappe.get_list.assert_not_called()
+    mock_frappe.get_doc.assert_not_called()
+
+
+@patch("bude_api.api.assets.frappe")
+def test_movements_the_user_cannot_read_are_left_out(mock_frappe):
+    mock_frappe.get_all.return_value = [{"parent": "MOV-1"}, {"parent": "MOV-2"}]
+    mock_frappe.get_list.return_value = [
+        {"name": "MOV-1", "transaction_date": "2026-06-01", "purpose": "Transfer"}
+    ]
+
+    result = assets_api.get_asset_movements("AST-001")
+
+    assert [row["parent"] for row in result["data"]] == ["MOV-1"]
+
+
+@patch("bude_api.api.assets.frappe")
+def test_set_epc_refuses_a_tag_on_a_record_the_user_cannot_see(mock_frappe):
+    _wire_exceptions(mock_frappe)
+    _grant_stock_role(mock_frappe)
+    mock_frappe.get_list.side_effect = [[{"name": "AST-001"}], []]
+    mock_frappe.get_all.return_value = [{"name": "AST-SECRET"}]
+
+    result = assets_api.set_epc("Asset", "AST-001", "EPC-001")
+
+    assert result["code"] == "VALIDATION_EPC_TAKEN"
+    assert "AST-SECRET" not in str(result)
+    mock_frappe.get_doc.assert_not_called()

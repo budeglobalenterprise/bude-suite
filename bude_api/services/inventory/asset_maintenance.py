@@ -52,13 +52,16 @@ def list_maintenance_logs(
     """Scheduled maintenance tasks (standard Asset Maintenance Log)."""
     if frappe is None:
         return failure("Frappe not available.", code="ENV_NO_FRAPPE")
+    permission_error = require_read(frappe, "Asset Maintenance Log")
+    if permission_error is not None:
+        return permission_error
     limit = max(1, min(int(limit), 200))
     filters: list = []
     if status:
         filters.append(["maintenance_status", "=", status])
     if asset:
         filters.append(["asset_name", "=", asset])
-    rows = frappe.get_all(
+    rows = frappe.get_list(
         "Asset Maintenance Log",
         filters=filters,
         fields=[

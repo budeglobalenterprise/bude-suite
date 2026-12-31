@@ -65,3 +65,18 @@ def test_require_sales_role_denies_stock_only_user():
 
     assert result["ok"] is False
     assert result["code"] == "PERMISSION_DENIED"
+
+
+def test_count_readable_counts_only_what_the_user_may_read():
+    from unittest.mock import MagicMock
+
+    from bude_api.services.common.permissions import count_readable
+
+    frappe = MagicMock()
+    frappe.get_list.return_value = [{"name": "A"}, {"name": "B"}]
+    assert count_readable(frappe, "Customer", [["disabled", "=", 0]]) == 2
+    assert "ignore_permissions" not in frappe.get_list.call_args.kwargs
+
+    frappe.has_permission.return_value = False
+    assert count_readable(frappe, "Customer") == 0
+    frappe.db.count.assert_not_called()

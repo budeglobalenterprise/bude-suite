@@ -429,6 +429,8 @@ def test_get_supply_demand_calculates_open_commitments(mock_frappe):
     mock_frappe.db.exists.return_value = True
 
     def get_list(doctype, **kwargs):
+        # ERPNext refuses a child table without its parent.
+        assert f"{kwargs['parent_doctype']} Item" == doctype
         if doctype == "Purchase Order Item":
             return [
                 {
@@ -887,3 +889,62 @@ def test_production_status_includes_job_card_execution_summary(mock_frappe):
     assert job_card["last_activity"] == "2026-07-18 09:30:00"
     assert job_card["paused"] is True
     assert "employee" not in job_card
+
+
+def _catalog_frappe(mock_frappe, items, barcodes):
+    mock_frappe.has_permission.return_value = True
+    mock_frappe.get_list.return_value = items
+    mock_frappe.get_all.return_value = barcodes
+
+
+@patch("bude_api.api.items.frappe")
+def test_offline_catalog_groups_barcodes_and_skips_items_without_one(mock_frappe):
+    _catalog_frappe(
+        mock_frappe,
+        [
+            {"name": "A", "item_code": "A", "item_name": "Widget"},
+            {"name": "B", "item_code": "B", "item_name": "No barcode"},
+        ],
+        [{"parent": "A", "barcode": "111"}, {"parent": "A", "barcode": "222"}],
+    )
+
+    data = items_api.get_offline_catalog(limit=10)["data"]
+
+    assert [i["item_code"] for i in data["items"]] == ["A"]
+    assert data["items"][0]["barcodes"] == ["111", "222"]
+    assert data["next"] is None
+    filters = mock_frappe.get_list.call_args.kwargs["filters"]
+    assert filters == [["disabled", "=", 0]]
+
+
+@patch("bude_api.api.items.frappe")
+def test_offline_catalog_full_page_continues_even_when_nothing_has_a_barcode(mock_frappe):
+    _catalog_frappe(mock_frappe, [{"name": "A"}, {"name": "B"}], [])
+
+    data = items_api.get_offline_catalog(after="0", limit=2)["data"]
+
+    assert data == {"items": [], "next": "B"}
+    assert ["name", ">", "0"] in mock_frappe.get_list.call_args.kwargs["filters"]
+
+
+@patch("bude_api.api.items.frappe")
+def test_offline_catalog_bounds_the_page_size(mock_frappe):
+    _catalog_frappe(mock_frappe, [], [])
+    items_api.get_offline_catalog(limit=99999)
+    assert mock_frappe.get_list.call_args.kwargs["limit"] == 1000
+    items_api.get_offline_catalog(limit=0)
+    assert mock_frappe.get_list.call_args.kwargs["limit"] == 1
+
+
+@patch("bude_api.api.items.frappe")
+def test_offline_catalog_needs_item_read_and_sends_no_stock_or_prices(mock_frappe):
+    _catalog_frappe(mock_frappe, [], [])
+    items_api.get_offline_catalog()
+    fields = mock_frappe.get_list.call_args.kwargs["fields"]
+    assert not {"valuation_rate", "standard_rate", "safety_stock"} & set(fields)
+
+    mock_frappe.get_list.reset_mock()
+    mock_frappe.has_permission.return_value = False
+    result = items_api.get_offline_catalog()
+    assert result["code"] == "PERMISSION_DENIED"
+    mock_frappe.get_list.assert_not_called()

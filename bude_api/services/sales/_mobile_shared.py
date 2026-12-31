@@ -18,7 +18,12 @@ from ...utils.pagination import Page, parse_page
 from ...utils.response import failure, success
 
 from ..common.fields import STANDARD_COLUMNS
-from ..common.permissions import has_any_role, permission_denied, require_sales_role
+from ..common.permissions import (
+    count_readable,
+    has_any_role,
+    permission_denied,
+    require_sales_role,
+)
 
 SALES_MANAGER_ROLES = {"Sales Manager", "System Manager"}
 
@@ -78,17 +83,26 @@ def _existing_fields(doctype: str, fields: list[str]) -> list[str]:
     return fields
 
 
+def _list_or_empty(doctype: str, **query) -> list:
+    """Rows the user may read, or none. A plain Sales User cannot read invoices
+    or payment modes, and that must not break the rest of the answer."""
+    try:
+        return frappe.get_list(doctype, **query)
+    except frappe.PermissionError:
+        return []
+
+
 def _names(doctype: str, filters: list | None = None) -> list[str]:
     return [
         row.get("name")
-        for row in frappe.get_list(
+        for row in _list_or_empty(
             doctype, filters=filters or [], fields=["name"], limit_page_length=MAX_LIMIT
         )
     ]
 
 
 def _sales_persons() -> list[dict]:
-    return frappe.get_list(
+    return _list_or_empty(
         "Sales Person",
         filters=[["enabled", "=", 1]],
         fields=["name", "sales_person_name", "employee"],
@@ -184,16 +198,19 @@ def _linked_addresses(customer: str) -> list[dict]:
 
 def _recent_docs(doctype: str, customer: str) -> list[dict]:
     date_field = "posting_date" if doctype == "Sales Invoice" else "transaction_date"
-    return frappe.get_list(
+    return _list_or_empty(
         doctype,
         filters=[["customer", "=", customer]],
-        fields=["name", date_field, "status", "grand_total", "docstatus"],
+        fields=["name", date_field, "status", "grand_total", "currency", "docstatus"],
         order_by="modified desc",
         limit_page_length=5,
     )
 
 
-def _outstanding(customer: str) -> float:
+def _outstanding(customer: str) -> float | None:
+    """None when the user may not read invoices: "0 owed" would be wrong."""
+    if not frappe.has_permission("Sales Invoice", "read"):
+        return None
     rows = frappe.get_list(
         "Sales Invoice",
         filters=[
@@ -505,16 +522,11 @@ def _missing_items(codes: list[str]) -> list[str]:
 
 
 def _count(doctype: str, filters: list) -> int:
-    try:
-        return int(frappe.db.count(doctype, filters=filters))
-    except Exception:
-        return len(
-            frappe.get_list(doctype, filters=filters, fields=["name"], limit_page_length=5000)
-        )
+    return count_readable(frappe, doctype, filters)
 
 
 def _sum(doctype: str, field: str, filters: list) -> float:
-    rows = frappe.get_list(doctype, filters=filters, fields=[field], limit_page_length=5000)
+    rows = _list_or_empty(doctype, filters=filters, fields=[field], limit_page_length=5000)
     return sum(float(row.get(field) or 0) for row in rows)
 
 
