@@ -32,7 +32,7 @@
 | GET  | `/api/method/bude_api.api.helpdesk.support_pulse` | Agent / Agent Manager | Permission-scoped SLA risk, workload metrics, and next-work queue |
 
 The complete public facade is defined in the corresponding modules under
-`backend/bude_api/bude_api/api/`; this table records stable integration entry
+`bude_api/api/`; this table records stable integration entry
 points and is expanded as product releases are documented.
 
 ## Response envelope (custom endpoints)
