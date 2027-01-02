@@ -2,8 +2,8 @@
 
 **💬 [Join the Bude Suite community on WhatsApp](https://chat.whatsapp.com/KzGshLXYeaM9elVDAH1GaO)** for setup help, questions and contributing.
 
-[![Latest Release](https://img.shields.io/github/v/release/BUDEGlobalEnterprise/bude-suite?color=orange&label=Latest%20Release)](https://github.com/BUDEGlobalEnterprise/bude-suite/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/BUDEGlobalEnterprise/bude-suite/total?color=blue&label=Downloads)](https://github.com/BUDEGlobalEnterprise/bude-suite/releases)
+[![Latest Release](https://img.shields.io/github/v/release/budeglobal/bude-suite?color=orange&label=Latest%20Release)](https://github.com/budeglobal/bude-suite/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/budeglobal/bude-suite/total?color=blue&label=Downloads)](https://github.com/budeglobal/bude-suite/releases)
 [![License: GPLv3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Platform: ERPNext](https://img.shields.io/badge/Platform-ERPNext%20%2F%20Frappe-0089FF?logo=python&logoColor=white)](https://erpnext.com/)
 [![Apps: Flutter](https://img.shields.io/badge/Mobile%20Apps-Flutter-02569B?logo=flutter&logoColor=white)](#product-preview)
@@ -25,7 +25,7 @@ entries, attendance and orders is saved in standard ERPNext records.
 > [!NOTE]
 > **What is open source:** the backend in this repository (GPL-3.0). The source
 > of the four Flutter apps is not public. You can download the apps as builds
-> from [Releases](https://github.com/BUDEGlobalEnterprise/bude-suite/releases/latest).
+> from [Releases](https://github.com/budeglobal/bude-suite/releases/latest).
 
 ---
 
@@ -270,7 +270,7 @@ ERPNext order-to-cash, notification scheduling, and deployment diagnostics.
 
 ```bash
 # from your frappe-bench directory
-bench get-app bude_api https://github.com/BUDEGlobalEnterprise/bude-suite.git
+bench get-app bude_api https://github.com/budeglobal/bude-suite.git
 bench --site <site> install-app bude_api
 bench restart
 ```
@@ -428,8 +428,8 @@ for rollout, permissions, acceptance criteria, support, and packaging.
 
 ## Help and contributing
 
-- **Stuck or have a question?** Ask in [Discussions](https://github.com/BUDEGlobalEnterprise/bude-suite/discussions).
-- **Found a bug or want a feature?** [Open an issue](https://github.com/BUDEGlobalEnterprise/bude-suite/issues/new/choose).
+- **Stuck or have a question?** Ask in [Discussions](https://github.com/budeglobal/bude-suite/discussions).
+- **Found a bug or want a feature?** [Open an issue](https://github.com/budeglobal/bude-suite/issues/new/choose).
 - **Want to contribute?** Read [CONTRIBUTING.md](CONTRIBUTING.md). You can run the tests without a Frappe bench.
 
 ---

@@ -6,7 +6,7 @@ Questions before you start? [Join the Bude Suite community on WhatsApp](https://
 
 ## What you can work on
 
-This repository contains the backend, `bude_api`, a Frappe app for ERPNext. The source of the four Flutter apps is not public, so app changes can't be made here. You can still report app bugs and request app features in [Issues](https://github.com/BUDEGlobalEnterprise/bude-suite/issues).
+This repository contains the backend, `bude_api`, a Frappe app for ERPNext. The source of the four Flutter apps is not public, so app changes can't be made here. You can still report app bugs and request app features in [Issues](https://github.com/budeglobal/bude-suite/issues).
 
 For anything larger than a small fix, open an issue first so we can agree on the approach before you spend time on it.
 
@@ -15,7 +15,7 @@ For anything larger than a small fix, open an issue first so we can agree on the
 You need Git and Python 3.10 or later. You don't need a Frappe bench, because the unit tests use stand-ins for Frappe.
 
 ```bash
-git clone https://github.com/BUDEGlobalEnterprise/bude-suite.git
+git clone https://github.com/budeglobal/bude-suite.git
 cd bude-suite
 python -m venv .venv
 ```
@@ -39,7 +39,7 @@ All tests should pass. Tests that need the private app source are skipped automa
 Use a test site, never a production one. Install the app on a Frappe bench that already has ERPNext 15 or 16:
 
 ```bash
-bench get-app bude_api https://github.com/BUDEGlobalEnterprise/bude-suite.git
+bench get-app bude_api https://github.com/budeglobal/bude-suite.git
 bench --site <test-site> install-app bude_api
 bench restart
 ```

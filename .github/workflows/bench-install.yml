@@ -65,7 +65,7 @@ jobs:
         id: install
         run: |
           # The branch under test; on main this is the README command.
-          bench get-app bude_api https://github.com/BUDEGlobalEnterprise/bude-suite.git --branch "$GITHUB_REF_NAME"
+          bench get-app bude_api https://github.com/budeglobal/bude-suite.git --branch "$GITHUB_REF_NAME"
           bench --site $SITE install-app bude_api
           bench --site $SITE list-apps
           git -C apps/bude_api log -1 --format='installed commit %h %s'
